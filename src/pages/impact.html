@@ -14,7 +14,7 @@
   <div class="wrap">
     <span class="mega" {{live_attrs}}>{{fact:meals_served}}</span>
     <p>meals served since December 2017</p>
-    <span class="src">{{src:meals_served}}: the latest issue on our website. Updated with each new Samachar.</span>
+    <span class="src">{{src:meals_served}}. The latest Samachar on our website, {{src:meals_samachar}}, records {{fact:meals_samachar}}.</span>
   </div>
 </section>
 
@@ -22,7 +22,7 @@
   <div class="wrap">
     <div class="chart-card reveal">
       <div class="sec-head" style="margin-bottom:20px">
-        <div><p class="eyebrow">The record</p><h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">From 1 million to {{fact:meals_served}} meals.</h2></div>
+        <div><p class="eyebrow">The record</p><h2 style="font-size:clamp(1.6rem,3vw,2.4rem)">From 1 million to {{fact:meals_samachar}} meals.</h2></div>
         <p class="fine">Cumulative meals served, as printed on Samachar covers. Hover or tab to a point to see the issue.</p>
       </div>
       {{chart:record}}

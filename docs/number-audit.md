@@ -14,7 +14,8 @@ is not in the fact sheet.
 
 | Figure on the site | Value | Source (checked in the PDF) |
 |---|---|---|
-| Meals served since 2017 (headline) | **28,334,399** | Samachar Issue 88, June 2026, cover: "28,334,399+" ([PDF](https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf)) |
+| Meals served since 2017 (headline) | **31,192,574** | Roti Foundation Mumbai's own website, "Total Meals Served" counter on [rotibankfoundation.org](https://rotibankfoundation.org/) (checked 1 Dec 2026). Agrees with the Issue 92 total quoted in our proposal (31,192,568) to within 6 meals. |
+| Latest Samachar total (end of the meals chart) | **28,334,399** | Samachar Issue 88, June 2026, cover: "28,334,399+" ([PDF](https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf)) |
 | School children fed every day | **18,000+** | Issue 88: "18000+ school children" |
 | Schools in Mumbai | **53** | Issue 88: "53 schools" |
 | Patients fed every day | **1,000+** | Issue 88: "1000+ patients everyday" |
@@ -103,7 +104,7 @@ is not in the fact sheet.
 | What was on the site | Why it was removed |
 |---|---|
 | Meals counter that kept ticking up past the published total (≈31.78 million) | An estimate, not a published figure. The counter now counts up to the verified total and stops. |
-| 31,192,568 meals and the October 2026 city split | From Samachar Issue 92, which is not on the website yet, so it could not be checked. Kept in `facts.json` under `pending_verification`. |
+| 31,192,568 meals and the October 2026 city split | From Samachar Issue 92, which is not on the website (checked 1 Dec 2026: not linked, not in the media library, not at the usual file addresses). The headline uses the website's own counter instead; the October city split stays in `facts.json` under `pending_verification`. |
 | "7.1 lakh meals a month", "23,500 meals a day" | Worked out from the October figure above. Replaced by the Samachar's own "nearly 15,000 meals a day". |
 | ₹8,360 a child a year, ₹28.4 lakh a school a year, ₹2.86 crore a month, "209 school days" | Pricing assumptions from the sample build, not Roti Foundation figures. Replaced by ₹40 arithmetic. |
 | "Two hospitals" | The "2" in the Samachar is a page number. |
@@ -128,7 +129,8 @@ is not in the fact sheet.
 
 ## 5. Waiting for the client
 
-1. **Samachar Issue 92 (October 2026).** With the PDF, the headline can move to 31,192,568 meals and the October city split, by editing `facts.json` only.
+1. **Samachar Issues 89 to 92 (July to October 2026).** They are not on the website yet. Once uploaded, the October city split can replace May's, by editing `facts.json` only.
+1. **The current site's About page** says "31.1 million meals across seven states" and "28,000 nutritious meals daily". The Samachar says seven cities in five states and nearly 15,000 meals a day from the Mumbai kitchen. The demo follows the Samachar; the client may want to correct their current About page.
 2. **The school map.** The client's map has 44 unique locations, against 53 schools in Issue 88. One school (Pratiksha Nagar BMC School) also had pins in both Sion and Goregaon.
 3. **Registrations.** 80G and CSR-1 are stated on the current site and in the proposal. Their registration numbers and dates should be added to the Transparency section from the certificates.
 4. **Average school size (340).** This is arithmetic. If the team has actual enrolment per school, the CSR figures can use it instead.
