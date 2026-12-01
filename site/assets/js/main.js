@@ -449,10 +449,26 @@
     }));
   }
 
+  /* ================= Samachar cover fallback ================= */
+  const coverFail = img => {
+    const t = img.closest(".issue")?.querySelector("b")?.textContent || "";
+    const ph = document.createElement("span");
+    ph.className = "issue-ph"; ph.setAttribute("aria-hidden", "true");
+    ph.innerHTML = "Roti Bank<br>Samachar<small></small>"; ph.querySelector("small").textContent = t;
+    img.replaceWith(ph);
+  };
+  $$(".issue img").forEach(img => {
+    if (img.complete && img.naturalWidth === 0) coverFail(img);
+    else img.addEventListener("error", () => coverFail(img), { once: true });
+  });
+
   /* ================= Samachar search ================= */
   const sq = $("#sam-q");
   if (sq) sq.addEventListener("input", () => {
     const q = sq.value.toLowerCase();
-    $$(".issue").forEach(i => { i.hidden = q && !i.textContent.toLowerCase().includes(q); });
+    $$(".issue").forEach(i => { i.hidden = q && !(i.textContent + " " + (i.closest(".sam-year")?.id || "")).toLowerCase().includes(q); });
+    let any = false;
+    $$(".sam-year").forEach(y => { const v = $$(".issue", y).some(i => !i.hidden); y.hidden = !v; any = any || v; });
+    const e = $(".sam-empty"); if (e) e.hidden = any;
   });
 })();
