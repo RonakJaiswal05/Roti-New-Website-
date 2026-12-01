@@ -1,329 +1,69 @@
 {
-  "_about": "The Roti Foundation Mumbai fact sheet. Every figure on the site is read from this file at build time. In WordPress this becomes the 'Fact sheet' admin screen, approved by the Managing Trustee.",
-  "edition": "October 2026",
-  "approved_by": "Managing Trustee",
-  "approved_on": "5 November 2026",
+  "_about": "The Roti Foundation Mumbai fact sheet. Every figure on the site is read from this file at build time, and every figure here was checked against the source named next to it (see docs/number-audit.md). In WordPress this becomes the 'Fact sheet' admin screen. Nothing on the site may show a number that is not in this file or derived from it by simple arithmetic.",
+  "edition": "June 2026 (Roti Bank Samachar, Issue 88)",
+  "status": "Draft for the Managing Trustee's approval",
   "facts": {
-    "meals_served": {
-      "value": 31192568,
-      "fmt": "int",
-      "label": "meals served since 2017",
-      "as_of": "Oct 2026",
-      "source": "Roti Bank Samachar, Issue 92",
-      "group": "Roti Foundation Mumbai"
-    },
-    "meals_served_short": {
-      "value": "31.19M",
-      "label": "meals served since 2017",
-      "as_of": "Oct 2026",
-      "source": "Roti Bank Samachar, Issue 92",
-      "group": "Roti Foundation Mumbai"
-    },
-    "children_daily": {
-      "value": "18,000+",
-      "label": "children fed every school day",
-      "as_of": "Jun 2026",
-      "source": "Roti Bank Samachar, June 2026",
-      "group": "Roti Foundation Mumbai"
-    },
-    "schools": {
-      "value": 53,
-      "fmt": "int",
-      "label": "Mumbai schools",
-      "as_of": "Jun 2026",
-      "source": "Roti Bank Samachar, June 2026",
-      "group": "Roti Foundation Mumbai"
-    },
-    "hospital_daily": {
-      "value": "1,000+",
-      "label": "patients and families fed daily, outside two hospitals",
-      "as_of": "Jun 2026",
-      "source": "Roti Bank Samachar, June 2026",
-      "group": "Roti Foundation Mumbai"
-    },
-    "meal_cost": {
-      "value": 40,
-      "fmt": "inr",
-      "label": "cost of one nutritious meal for a child",
-      "as_of": "Oct 2026",
-      "source": "Roti Bank Samachar, Issue 92",
-      "group": "Roti Foundation Mumbai"
-    },
-    "cities": {
-      "value": 7,
-      "fmt": "int",
-      "label": "cities",
-      "as_of": "Oct 2026",
-      "source": "Roti Bank Samachar, Issue 92",
-      "group": "Roti Foundation Mumbai"
-    },
-    "states": {
-      "value": 5,
-      "fmt": "int",
-      "label": "states",
-      "as_of": "Oct 2026",
-      "source": "Roti Bank Samachar, Issue 92",
-      "group": "Roti Foundation Mumbai"
-    },
-    "meals_month": {
-      "value": "7.1 lakh",
-      "label": "meals a month, across all cities",
-      "as_of": "Jun–Oct 2026 average",
-      "source": "Samachar meals counter",
-      "group": "Roti Foundation Mumbai"
-    },
-    "meals_day": {
-      "value": "23,500",
-      "label": "meals a day, across all cities",
-      "as_of": "Jun–Oct 2026 average",
-      "source": "Samachar meals counter",
-      "group": "Roti Foundation Mumbai"
-    },
-    "founded": {
-      "value": "December 2017",
-      "label": "founded by Shri D. Sivanandhan",
-      "as_of": "",
-      "source": "Trust records",
-      "group": "Roti Foundation Mumbai"
-    },
-    "own_kitchen": {
-      "value": "January 2020",
-      "label": "every meal cooked in our own kitchen since",
-      "as_of": "",
-      "source": "Trust records",
-      "group": "Roti Foundation Mumbai"
-    },
-    "school_days": {
-      "value": 209,
-      "fmt": "int",
-      "label": "school days in a year, used for CSR pricing",
-      "as_of": "2026–27",
-      "source": "Roti Foundation Mumbai CSR pricing",
-      "group": "CSR"
-    },
-    "child_year": {
-      "value": 8360,
-      "fmt": "inr",
-      "label": "feeds one child every school day for a year",
-      "as_of": "2026–27",
-      "source": "₹40 × 209 school days",
-      "group": "CSR"
-    },
-    "school_year": {
-      "value": "₹28.4 lakh",
-      "label": "adopts a school of 340 children for a year",
-      "as_of": "2026–27",
-      "source": "₹40 × 340 children × 209 days",
-      "group": "CSR"
-    },
-    "crore_meals": {
-      "value": "2,50,000",
-      "label": "meals funded by ₹1 crore, about 1,196 children for a year",
-      "as_of": "2026–27",
-      "source": "₹1 crore ÷ ₹40",
-      "group": "CSR"
-    },
-    "network_month": {
-      "value": "₹2.86 crore",
-      "label": "runs the whole network for a month",
-      "as_of": "2026–27",
-      "source": "7.1 lakh meals × ₹40",
-      "group": "CSR"
-    },
-    "ghi_rank": {
-      "value": "100th",
-      "label": "India's rank of 122 countries, Global Hunger Index",
-      "as_of": "Oct 2026",
-      "source": "Global Hunger Index 2026",
-      "group": "Hunger"
-    },
-    "ghi_score": {
-      "value": "24.1",
-      "label": "India's GHI score, rated 'serious'",
-      "as_of": "Oct 2026",
-      "source": "Global Hunger Index 2026",
-      "group": "Hunger"
-    },
-    "stunting": {
-      "value": "29.3%",
-      "label": "of children under five are stunted, nearly 3 in 10",
-      "as_of": "2023–24",
-      "source": "NFHS-6 (provisional)",
-      "group": "Hunger"
-    },
-    "wasting": {
-      "value": "19.0%",
-      "label": "of children under five are wasted, nearly 1 in 5",
-      "as_of": "2023–24",
-      "source": "NFHS-6 (provisional)",
-      "group": "Hunger"
-    },
-    "underweight": {
-      "value": "31.8%",
-      "label": "of children under five are underweight",
-      "as_of": "2023–24",
-      "source": "NFHS-6 (provisional)",
-      "group": "Hunger"
-    },
-    "severe_wasting": {
-      "value": "5.2%",
-      "label": "of children under five are severely wasted",
-      "as_of": "2023–24",
-      "source": "NFHS-6 (provisional)",
-      "group": "Hunger"
-    },
-    "undernourished": {
-      "value": "142.5 million",
-      "label": "people in India are undernourished (9.8%)",
-      "as_of": "2023–25",
-      "source": "FAO et al., SOFI 2026",
-      "group": "Hunger"
-    },
-    "india_waste": {
-      "value": "78.1 million t",
-      "label": "of food wasted by Indian households each year, 55 kg a person",
-      "as_of": "2022",
-      "source": "UNEP Food Waste Index Report 2024",
-      "group": "Food waste"
-    },
-    "global_waste": {
-      "value": "1.05 billion t",
-      "label": "of food wasted worldwide in a year, 19% of all food",
-      "as_of": "2022",
-      "source": "UNEP Food Waste Index Report 2024",
-      "group": "Food waste"
-    },
-    "mumbai_waste": {
-      "value": "6,300 t",
-      "label": "of solid waste a day in Mumbai, 72.6% of it food and wet waste",
-      "as_of": "latest",
-      "source": "BMC Environment Status Report",
-      "group": "Food waste"
-    },
-    "post_harvest": {
-      "value": "₹1.53 lakh crore",
-      "label": "of farm produce lost after harvest every year",
-      "as_of": "2022",
-      "source": "NABCONS study for MoFPI",
-      "group": "Food waste"
-    }
+    "meals_served":       { "value": 28334399, "fmt": "int", "label": "meals served since 2017", "as_of": "Jun 2026", "source": "Roti Bank Samachar, Issue 88", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "meals_served_short": { "value": "28.33M", "label": "meals served since 2017", "as_of": "Jun 2026", "source": "Roti Bank Samachar, Issue 88", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "children_daily":     { "value": "18,000+", "label": "school children fed every day", "as_of": "Jun 2026", "source": "Roti Bank Samachar, Issue 88", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "schools":            { "value": 53, "fmt": "int", "label": "schools in Mumbai", "as_of": "Jun 2026", "source": "Roti Bank Samachar, Issue 88", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "hospital_daily":     { "value": "1,000+", "label": "patients fed every day", "as_of": "Jun 2026", "source": "Roti Bank Samachar, Issue 88", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "mumbai_month":       { "value": "2,18,330", "label": "meals served in Mumbai in June 2026", "as_of": "Jun 2026", "source": "Roti Bank Samachar, Issue 88", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "kitchen_daily":      { "value": "~15,000", "label": "meals cooked in our Mumbai kitchen every day (nearly 15,000)", "as_of": "Mar 2026", "source": "Roti Bank Samachar, Issue 85", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-March-2026.pdf", "group": "Roti Foundation Mumbai" },
+    "meal_cost":          { "value": 40, "fmt": "inr", "label": "cost of a nutritious meal for a child", "as_of": "Dec 2025", "source": "Roti Bank Samachar, Issue 82", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/01/Roti-Bank-Samachar-December-2025_compressed.pdf", "group": "Roti Foundation Mumbai" },
+    "cities":             { "value": 7, "fmt": "int", "label": "cities: Mumbai, Nagpur, Coimbatore, Chennai, Hyderabad, Cuttack, Ahmedabad", "as_of": "May 2026", "source": "Roti Bank Samachar, Issue 87", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-May-2026-1.pdf", "group": "Roti Foundation Mumbai" },
+    "states":             { "value": 5, "fmt": "int", "label": "states: Maharashtra, Tamil Nadu, Telangana, Odisha, Gujarat (from the seven cities)", "as_of": "May 2026", "source": "Roti Bank Samachar, Issue 87", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-May-2026-1.pdf", "group": "Roti Foundation Mumbai" },
+    "founded":            { "value": "23 December 2017", "label": "Mumbai Roti Bank launched", "as_of": "", "source": "IANS via Business Standard, 23 Dec 2017", "url": "https://www.business-standard.com/article/news-ians/ex-top-cop-uk-nri-dabbawalas-set-up-mumbai-roti-bank-117122300578_1.html", "group": "Roti Foundation Mumbai" },
+    "own_kitchen":        { "value": "January 2020", "label": "every meal cooked in our own kitchen since", "as_of": "", "source": "rotibankfoundation.org, home page", "url": "https://rotibankfoundation.org/", "group": "Roti Foundation Mumbai" },
+
+    "school_avg":         { "value": "340", "label": "children in an average partner school (18,000+ children ÷ 53 schools)", "as_of": "Jun 2026", "source": "Arithmetic on Samachar Issue 88 figures", "group": "Giving and CSR arithmetic" },
+    "school_day":         { "value": "₹13,600", "label": "feeds an average school (about 340 children) for one day", "as_of": "", "source": "340 children × ₹40", "group": "Giving and CSR arithmetic" },
+    "lakh_meals":         { "value": "2,500", "label": "meals funded by ₹1 lakh", "as_of": "", "source": "₹1,00,000 ÷ ₹40", "group": "Giving and CSR arithmetic" },
+    "crore_meals":        { "value": "2,50,000", "label": "meals funded by ₹1 crore", "as_of": "", "source": "₹1,00,00,000 ÷ ₹40", "group": "Giving and CSR arithmetic" },
+
+    "ghi_rank":           { "value": "100th", "label": "India's rank of 122 countries, Global Hunger Index", "as_of": "Oct 2026", "source": "Global Hunger Index 2026", "url": "https://www.globalhungerindex.org/india.html", "group": "Hunger" },
+    "ghi_score":          { "value": "24.1", "label": "India's GHI score, rated 'serious'", "as_of": "Oct 2026", "source": "Global Hunger Index 2026", "url": "https://www.globalhungerindex.org/india.html", "group": "Hunger" },
+    "stunting":           { "value": "29.3%", "label": "of children under five are stunted, nearly 3 in 10", "as_of": "2023–24", "source": "NFHS-6", "url": "https://www.globalhungerindex.org/india.html", "group": "Hunger" },
+    "wasting":            { "value": "19.0%", "label": "of children under five are wasted, nearly 1 in 5", "as_of": "2023–24", "source": "NFHS-6", "url": "https://www.globalhungerindex.org/india.html", "group": "Hunger" },
+    "underweight":        { "value": "31.8%", "label": "of children under five are underweight", "as_of": "2023–24", "source": "NFHS-6", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266600", "group": "Hunger" },
+    "severe_wasting":     { "value": "5.2%", "label": "of children under five are severely wasted", "as_of": "2023–24", "source": "NFHS-6", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266600", "group": "Hunger" },
+    "undernourished":     { "value": "142.5 million", "label": "people in India are undernourished (9.8%)", "as_of": "2023–25", "source": "FAO et al., SOFI 2026", "url": "https://www.globalhungerindex.org/india.html", "group": "Hunger" },
+    "india_waste":        { "value": "78.1 million t", "label": "of food wasted by Indian households in a year, 55 kg a person", "as_of": "2022 data", "source": "UNEP Food Waste Index Report 2024", "url": "https://www.unep.org/resources/publication/food-waste-index-report-2024", "group": "Food waste" },
+    "global_waste":       { "value": "1.05 billion t", "label": "of food wasted worldwide in a year, 19% of food available to consumers", "as_of": "2022", "source": "UNEP Food Waste Index Report 2024", "url": "https://www.unep.org/resources/publication/food-waste-index-report-2024", "group": "Food waste" },
+    "mumbai_waste":       { "value": "6,300 t", "label": "of solid waste a day in Mumbai, 72.6% of it wet (food) waste", "as_of": "2021–22", "source": "BMC Environment Status Report", "url": "https://www.praja.org/praja_docs/praja_downloads/Report%20of%20Status%20of%20Civic%20Issues%20in%20Mumbai%202023.pdf", "group": "Food waste" },
+    "post_harvest":       { "value": "₹1.53 lakh crore", "label": "of farm produce lost after harvest every year", "as_of": "2020–22 data", "source": "NABCONS study for MoFPI (2022)", "url": "https://icrier.org/pdf/Policy_Brief_20.pdf", "group": "Food waste" }
   },
   "cities": [
-    {
-      "name": "Mumbai",
-      "state": "Maharashtra",
-      "meals": 20622782,
-      "lat": 19.076,
-      "lon": 72.8777
-    },
-    {
-      "name": "Nagpur",
-      "state": "Maharashtra",
-      "meals": 6679350,
-      "lat": 21.1458,
-      "lon": 79.0882
-    },
-    {
-      "name": "Coimbatore",
-      "state": "Tamil Nadu",
-      "meals": 2005149,
-      "lat": 11.0168,
-      "lon": 76.9558
-    },
-    {
-      "name": "Chennai",
-      "state": "Tamil Nadu",
-      "meals": 864544,
-      "lat": 13.0827,
-      "lon": 80.2707
-    },
-    {
-      "name": "Hyderabad",
-      "state": "Telangana",
-      "meals": 516400,
-      "lat": 17.385,
-      "lon": 78.4867
-    },
-    {
-      "name": "Cuttack",
-      "state": "Odisha",
-      "meals": 350343,
-      "lat": 20.4625,
-      "lon": 85.883
-    },
-    {
-      "name": "Ahmedabad",
-      "state": "Gujarat",
-      "meals": 154000,
-      "lat": 23.0225,
-      "lon": 72.5714
-    }
+    { "name": "Mumbai",     "state": "Maharashtra", "meals": 18748488, "lat": 19.076,  "lon": 72.8777 },
+    { "name": "Nagpur",     "state": "Maharashtra", "meals": 5825850,  "lat": 21.1458, "lon": 79.0882 },
+    { "name": "Coimbatore", "state": "Tamil Nadu",  "meals": 1621875,  "lat": 11.0168, "lon": 76.9558 },
+    { "name": "Chennai",    "state": "Tamil Nadu",  "meals": 831224,   "lat": 13.0827, "lon": 80.2707 },
+    { "name": "Hyderabad",  "state": "Telangana",   "meals": 490800,   "lat": 17.385,  "lon": 78.4867 },
+    { "name": "Cuttack",    "state": "Odisha",      "meals": 346632,   "lat": 20.4625, "lon": 85.883 },
+    { "name": "Ahmedabad",  "state": "Gujarat",     "meals": 154000,   "lat": 23.0225, "lon": 72.5714 }
+  ],
+  "cities_source": { "as_of": "May 2026", "total": 28018869, "source": "Roti Bank Samachar, Issue 87 (meals by city chart)", "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-May-2026-1.pdf" },
+  "outreach": [
+    { "name": "Kashipur", "state": "Odisha", "district": "Rayagada", "lat": 19.38, "lon": 83.15, "note": "school nutrition at Agragamee School (Samachar, April 2026)" }
   ],
   "record": [
-    {
-      "date": "2019-12",
-      "label": "Dec 2019",
-      "meals": 1000000,
-      "note": "1 million meals"
-    },
-    {
-      "date": "2022-09",
-      "label": "Sep 2022",
-      "meals": 10005998,
-      "note": "10 million meals"
-    },
-    {
-      "date": "2023-05",
-      "label": "May 2023",
-      "meals": 11751567
-    },
-    {
-      "date": "2023-08",
-      "label": "Aug 2023",
-      "meals": 12417129
-    },
-    {
-      "date": "2025-12",
-      "label": "Dec 2025",
-      "meals": 25026494,
-      "note": "25 million meals"
-    },
-    {
-      "date": "2026-03",
-      "label": "Mar 2026",
-      "meals": 27168137
-    },
-    {
-      "date": "2026-04",
-      "label": "Apr 2026",
-      "meals": 27818604
-    },
-    {
-      "date": "2026-06",
-      "label": "Jun 2026",
-      "meals": 28334399
-    },
-    {
-      "date": "2026-10",
-      "label": "Oct 2026",
-      "meals": 31192568,
-      "note": "31.19 million meals"
-    }
+    { "date": "2019-12", "label": "Dec 2019", "meals": 1000000,  "note": "1 million meals", "source": "Samachar, Dec 2019 ('1 million strong in 2019')" },
+    { "date": "2022-08", "label": "Aug 2022", "meals": 9749932,  "source": "Samachar Issue 45" },
+    { "date": "2022-09", "label": "Sep 2022", "meals": 10005998, "note": "10 million meals", "source": "Samachar Issue 46" },
+    { "date": "2023-05", "label": "May 2023", "meals": 11751567, "source": "Samachar, May 2023" },
+    { "date": "2023-08", "label": "Aug 2023", "meals": 12417129, "source": "Samachar Issue 58" },
+    { "date": "2024-05", "label": "May 2024", "meals": 14000000, "source": "Samachar Issue 63 ('14,000,000+')" },
+    { "date": "2024-11", "label": "Nov 2024", "meals": 18000000, "source": "Samachar Issue 69 ('18,000,000+')" },
+    { "date": "2025-04", "label": "Apr 2025", "meals": 20954639, "source": "Samachar Issue 74" },
+    { "date": "2025-12", "label": "Dec 2025", "meals": 25026494, "note": "25 million meals", "source": "Samachar Issue 82" },
+    { "date": "2026-03", "label": "Mar 2026", "meals": 27168137, "source": "Samachar Issue 85" },
+    { "date": "2026-04", "label": "Apr 2026", "meals": 27818604, "source": "Samachar Issue 86" },
+    { "date": "2026-05", "label": "May 2026", "meals": 28018869, "source": "Samachar Issue 87" },
+    { "date": "2026-06", "label": "Jun 2026", "meals": 28334399, "note": "28.33 million meals", "source": "Samachar Issue 88" }
   ],
-  "outreach": [
-    {
-      "name": "Kashipur",
-      "state": "Odisha",
-      "district": "Rayagada",
-      "lat": 19.38,
-      "lon": 83.15,
-      "note": "school nutrition in remote Kashipur"
-    }
-  ],
-  "live_counter": {
-    "_about": "The meals counter ticks up from the last published total at the recent daily average. It is an estimate until the kitchen log feeds it directly.",
-    "base_fact": "meals_served",
-    "base_time": "2026-10-31T23:59:59+05:30",
-    "per_day": 23500
+  "pending_verification": {
+    "_about": "Figures from Samachar Issue 92 (October 2026), as quoted in Zik Digital's proposal. Issue 92 is not yet on rotibankfoundation.org, so these are NOT used on the site. Send the Issue 92 PDF to verify them, then move them into 'facts' and 'cities'.",
+    "meals_served": 31192568,
+    "cities": { "Mumbai": 20622782, "Nagpur": 6679350, "Coimbatore": 2005149, "Chennai": 864544, "Hyderabad": 516400, "Cuttack": 350343, "Ahmedabad": 154000 }
   }
 }

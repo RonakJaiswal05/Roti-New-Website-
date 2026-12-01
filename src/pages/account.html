@@ -1,64 +1,73 @@
-<!--{"title":"My account · Your impact · Roti Foundation Mumbai","desc":"Your Roti Foundation Mumbai impact dashboard: meals funded, children fed, receipts, monthly giving and photos from the schools you support.","nav":"account"}-->
+<!--{"title":"My account · Your impact · Roti Foundation Mumbai","desc":"Your Roti Foundation Mumbai impact dashboard: meals funded, receipts and monthly giving.","nav":"account"}-->
 
-<section class="page-hero" style="padding-bottom:24px">
+<section class="page-hero" style="padding-bottom:24px" id="acct">
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> / My account</p>
     <p class="eyebrow">My account · Donor dashboard preview</p>
-    <h1>Namaste, Priya. <em>Here's what you've done.</em></h1>
-    <p class="lede">One sign-in by mobile number and OTP, for giving, volunteering and drives. <b>Donor and figures on this page are illustrative.</b></p>
+    <h1>Namaste. <em>Here's what you've done.</em></h1>
+    <p class="lede">One sign-in by mobile number and OTP, for giving, volunteering and drives. In this preview the dashboard shows only the demo gifts you make yourself, in this browser. It never shows sample figures.</p>
   </div>
 </section>
 
 <section class="section-tight" style="padding-top:0">
   <div class="wrap">
-    <div class="dash">
-      <div class="dash-top"><b>Priya S. · Monthly donor since March 2026</b><span style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill pill-green">Monthly gift active</span><span class="pill">Volunteer · 6 shifts</span></span></div>
-      <div class="dash-body">
-        <div class="tiles">
-          <div class="tile"><span>Meals funded</span><b>225</b><small>+25 this month</small></div>
-          <div class="tile"><span>Children fed</span><b>225</b><small>across 3 schools</small></div>
-          <div class="tile"><span>Given this year</span><b>₹9,000</b><small>80G receipts ready</small></div>
-          <div class="tile"><span>Volunteer hours</span><b>14</b><small>4 shifts to Bronze</small></div>
-        </div>
-        <div class="grid-2" style="gap:16px">
-          <div class="tile">
-            <span>Your monthly gift</span>
-            <b style="font-size:1.5rem">₹1,000 a month · 25 children</b>
-            <p class="fine" style="margin:6px 0 14px">UPI Autopay · next on 5 December 2026</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-primary btn-sm" onclick="rbToast('Gift increased to ₹2,000 a month (demo)')">Increase to ₹2,000</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="rbToast('Monthly gift paused for one month (demo)')">Pause a month</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="rbToast('Mandate cancelled. No more payments will be taken (demo)')">Cancel</button>
+
+    <!-- Before any demo gift -->
+    <div class="card" id="acct-empty" style="text-align:center;padding:clamp(28px,5vw,56px)">
+      <span class="kicker">No gifts yet</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Your meals, receipts and monthly plan <em>will appear here.</em></h2>
+      <p class="lede" style="margin:0 auto 22px">Make a demo gift to see how the dashboard works. No money is taken.</p>
+      <a class="btn btn-primary btn-lg" href="/give">Make a demo gift</a>
+    </div>
+
+    <!-- After at least one demo gift -->
+    <div id="acct-full" hidden>
+      <div class="dash">
+        <div class="dash-top"><b>Your demo gifts</b><span class="pill pill-grey">Stored only in this browser</span></div>
+        <div class="dash-body">
+          <div class="tiles">
+            <div class="tile"><span>Meals funded</span><b data-a="meals">0</b><small>at ₹40 a meal</small></div>
+            <div class="tile"><span>Gifts made</span><b data-a="gifts">0</b><small>in this demo</small></div>
+            <div class="tile"><span>Given in total</span><b data-a="given">₹0</b><small>80G receipt for every gift</small></div>
+            <div class="tile"><span>Monthly gifts</span><b data-a="monthly">0</b><small>UPI Autopay</small></div>
+          </div>
+          <div class="grid-2" style="gap:16px">
+            <div class="tile" id="acct-plan" hidden>
+              <span>Your monthly gift</span>
+              <b style="font-size:1.5rem" data-a="plan"></b>
+              <p class="fine" style="margin:6px 0 14px">UPI Autopay. Change, pause or cancel at any time.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-primary btn-sm" onclick="rbToast('Monthly gift changed (demo)')">Change amount</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="rbToast('Monthly gift paused for one month (demo)')">Pause a month</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="rbToast('Mandate cancelled. No more payments will be taken (demo)')">Cancel</button>
+              </div>
+            </div>
+            <div class="tile">
+              <span>Receipts</span>
+              <ul class="list" data-a="receipts"></ul>
             </div>
           </div>
-          <div class="tile">
-            <span>Receipts</span>
-            <ul class="list">
-              <li><span>November 2026 · ₹1,000<small>RB/2026-27/0841 · 80G</small></span><span class="pill">PDF</span></li>
-              <li><span>October 2026 · ₹1,000<small>RB/2026-27/0712 · 80G</small></span><span class="pill">PDF</span></li>
-              <li><span>Birthday meals · ₹2,000<small>RB/2026-27/0533 · 80G</small></span><span class="pill">PDF</span></li>
-              <li><span>Annual tax statement 2026–27<small>Form 10BE, sent before 31 May</small></span><span class="pill pill-grey">Soon</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="grid-2" style="gap:16px">
-          <div class="tile">
-            <span>From the schools you support · October</span>
-            <div class="grid-3" style="gap:8px;margin-top:10px">
-              <img src="/assets/img/snack-boxes.webp" alt="Volunteers handing snack boxes to children" loading="lazy" style="border-radius:8px;aspect-ratio:1;object-fit:cover">
-              <img src="/assets/img/classroom-meal.webp" alt="Children in class during a meal" loading="lazy" style="border-radius:8px;aspect-ratio:1;object-fit:cover">
-              <img src="/assets/img/child-eating.webp" alt="A child eating a meal" loading="lazy" style="border-radius:8px;aspect-ratio:1;object-fit:cover">
+          <div class="grid-2" style="gap:16px">
+            <div class="tile">
+              <span>Recent photos from our schools and kitchen</span>
+              <div class="grid-3" style="gap:8px;margin-top:10px">
+                <img src="/assets/img/p-school-meal-rows.webp" alt="Schoolchildren eating in rows" loading="lazy" style="border-radius:8px;aspect-ratio:1;object-fit:cover">
+                <img src="/assets/img/p-kitchen-cook.webp" alt="A cook in our kitchen" loading="lazy" style="border-radius:8px;aspect-ratio:1;object-fit:cover">
+                <img src="/assets/img/p-children-plates-banner.webp" alt="Children holding plates of food" loading="lazy" style="border-radius:8px;aspect-ratio:1;object-fit:cover">
+              </div>
             </div>
-          </div>
-          <div class="tile" style="background:var(--saffron);border-color:var(--saffron)">
-            <span style="color:var(--ink)">Your impact card</span>
-            <b style="font-size:2rem">I've fed 225 children with Roti Foundation Mumbai.</b>
-            <p class="fine" style="color:var(--ink);margin:6px 0 14px">Made for WhatsApp and Instagram Stories.</p>
-            <button type="button" class="btn btn-sm" data-copy="I've fed 225 children with Roti Foundation Mumbai. ₹40 feeds a child: rotibankfoundation.org/give">Share my card</button>
+            <div class="tile" style="background:var(--saffron);border-color:var(--saffron)">
+              <span style="color:var(--ink)">Your impact card</span>
+              <b style="font-size:2rem" data-a="share"></b>
+              <p class="fine" style="color:var(--ink);margin:6px 0 14px">Made for WhatsApp and Instagram Stories.</p>
+              <button type="button" class="btn btn-sm" data-a="share-btn" data-copy="">Share my card</button>
+            </div>
           </div>
         </div>
       </div>
+      <p class="fine" style="margin-top:14px">These are the demo gifts you made on this site, saved only in this browser. <button type="button" class="copy" id="acct-clear">Clear them</button></p>
     </div>
+
     <p class="fine" style="margin-top:14px">Sign-in, receipts and dashboards arrive with the Donor Portal (Phase 2). Your data stays in India, and you can download or delete it at any time.</p>
   </div>
 </section>

@@ -88,20 +88,16 @@
       io.unobserve(el);
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: .12 }) : null;
-  // Live meals counter: last published total + the recent daily average since that date.
-  const liveVal = el => {
-    const since = Date.parse(el.dataset.since), perDay = +el.dataset.perDay;
-    return Math.floor(+el.dataset.live + Math.max(0, Date.now() - since) / 864e5 * perDay);
-  };
-  const keepTicking = el => { if (el.dataset.live !== undefined) setInterval(() => { el.textContent = intl(liveVal(el)); }, 1000); };
+  // Meals counter: counts up to the latest published total (from the fact sheet) and stops there.
+  // It never estimates or projects beyond the published figure.
   const countUp = el => {
-    const end = el.dataset.live !== undefined ? liveVal(el) : +el.dataset.count;
-    if (reduced || !end) { el.textContent = intl(end); keepTicking(el); return; }
-    const dur = 1800, t0 = performance.now();
+    const end = +el.dataset.count;
+    if (reduced || !end) { el.textContent = intl(end); return; }
+    const dur = 2200, t0 = performance.now();
     const tick = now => {
       const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
       el.textContent = intl(end * e);
-      if (p < 1) requestAnimationFrame(tick); else { el.textContent = intl(end); keepTicking(el); }
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = intl(end);
     };
     requestAnimationFrame(tick);
   };
@@ -277,7 +273,14 @@
         $("[data-r=amount]").textContent = "₹" + inr(last.amount) + (last.freq === "monthly" ? " (monthly)" : "");
         $("[data-r=meals]").textContent = inr(last.kids) + " meals";
         $("[data-r=date]").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-        $("[data-r=no]").textContent = "RB/2026-27/DEMO-" + String(Math.floor(Math.random() * 9000) + 1000);
+        const receiptNo = "DEMO-" + String(Math.floor(Math.random() * 9000) + 1000);
+        $("[data-r=no]").textContent = receiptNo;
+        // Keep the visitor's own demo gift in this browser so "My account" can show it.
+        try {
+          const gifts = JSON.parse(localStorage.getItem("rb-demo-gifts") || "[]");
+          gifts.unshift({ amount: last.amount, freq: last.freq, kids: last.kids, date: new Date().toISOString(), no: receiptNo });
+          localStorage.setItem("rb-demo-gifts", JSON.stringify(gifts.slice(0, 20)));
+        } catch (err) { /* storage unavailable: nothing to save */ }
         $("[data-r=mob]").textContent = "+91 ••••• " + mob.value.slice(-5);
         $("[data-r=wa-kids]").textContent = inr(last.kids);
         $("[data-r=wa-name]").textContent = first;
@@ -289,44 +292,24 @@
     $("#again")?.addEventListener("click", () => location.reload());
   }
 
-  /* ================= HUNGER WATCH tickers ================= */
-  const tickers = $$("[data-rate]");
-  if (tickers.length) {
-    const t0 = performance.now();
-    const loop = now => {
-      const s = (now - t0) / 1000;
-      tickers.forEach(el => {
-        const v = s * +el.dataset.rate;
-        const d = +(el.dataset.dec || 0);
-        el.textContent = d ? v.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }) : inr(v);
-      });
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
-    const since = $("#since");
-    if (since) setInterval(() => {
-      const s = Math.floor((performance.now() - t0) / 1000);
-      since.textContent = s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60} s`;
-    }, 1000);
-  }
-
   /* ================= CSR proposal builder ================= */
+  // Only ₹40-a-meal arithmetic. SCHOOL is the average partner school size:
+  // 18,000+ children across 53 schools (Samachar Issue 88) ≈ 340.
   const bld = $("#builder");
   if (bld) {
-    const DAYS = 209, SCHOOL = 340;
+    const SCHOOL = 340;
     const amt = $("#b-amount"), city = $("#b-city"), co = $("#b-company"), lbl = $("#b-amount-l");
     const P = k => $$(`[data-p="${k}"]`, bld);
     const set = (k, v) => P(k).forEach(el => el.textContent = v);
     const fmtCr = n => n >= 1e7 ? `₹${(n / 1e7).toFixed(n % 1e7 ? 2 : 0)} crore` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1).replace(/\.0$/, "")} lakh` : "₹" + inr(n);
-    const steps = [8360, 25000, 50000, 100000, 250000, 500000, 1000000, 1500000, 2842400, 5000000, 7500000, 10000000, 25000000, 50000000, 100000000];
+    const steps = [SCHOOL * MEAL, 100000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000, 50000000, 100000000];
     const upd = () => {
       const v = steps[+amt.value];
-      const meals = Math.floor(v / MEAL), kids = Math.floor(meals / DAYS), schools = kids / SCHOOL;
+      const meals = Math.floor(v / MEAL);
       lbl.textContent = fmtCr(v);
       set("amount", fmtCr(v));
       set("meals", inr(meals));
-      set("children", inr(kids));
-      set("schools", schools >= 1 ? schools.toFixed(1).replace(/\.0$/, "") : "—");
+      set("schooldays", inr(Math.floor(meals / SCHOOL)));
       set("company", co.value.trim() || "Your company");
       set("city", city.value);
       set("date", new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }));
@@ -347,36 +330,30 @@
   const cal = $("#shift-cal");
   if (cal) {
     const list = $("#shift-list");
+    // Kinds of shift only. Real places, times and seat counts come from the Volunteer Hub;
+    // the demo never shows invented seat numbers or timings.
     const places = [
-      ["New Sion Municipal School No. 2", "Sion", "School distribution", "11:30 am – 1:00 pm"],
-      ["Hospital gate meals", "Central Mumbai", "Hospital meals", "12:00 – 1:30 pm"],
-      ["Roti Foundation Mumbai kitchen", "Kitchen", "Kitchen and packing", "7:00 – 10:00 am"],
-      ["Lokmanya Tilak English High School", "Sion", "School distribution", "11:30 am – 1:00 pm"],
-      ["Cancer centre gate meals", "Central Mumbai", "Hospital meals", "12:30 – 2:00 pm"]
+      ["School meal distribution", "A partner school in Mumbai"],
+      ["Hospital meals", "Outside a Mumbai hospital"],
+      ["Kitchen and packing", "Our Mumbai kitchen"]
     ];
     const days = [];
     const d = new Date();
     while (days.length < 14) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) days.push(new Date(d)); }
-    const seed = n => { const x = Math.sin(n) * 10000; return x - Math.floor(x); };
     let sel = 0;
     const draw = () => {
       cal.innerHTML = days.map((x, i) => `<button type="button" aria-pressed="${i === sel}"><small>${x.toLocaleDateString("en-IN", { weekday: "short" })}</small><b>${x.getDate()}</b></button>`).join("");
       $$("button", cal).forEach((b, i) => b.addEventListener("click", () => { sel = i; draw(); }));
       const day = days[sel];
-      list.innerHTML = places.filter((_, i) => seed(day.getDate() * 7 + i) > .25).map((p, i) => {
-        const cap = 8 + Math.floor(seed(day.getDate() + i) * 8), left = Math.floor(seed(day.getDate() * 3 + i) * (cap + 1));
-        const cls = left === 0 ? "full" : left <= 2 ? "low" : "";
-        const txt = left === 0 ? "Full · join waitlist" : `${left} of ${cap} seats left`;
-        return `<div class="shift"><div><b>${p[0]}</b><small>${p[2]} · ${p[1]} · ${p[3]}</small><br><span class="seats ${cls}">${txt}</span></div>
-          <button type="button" class="btn btn-sm ${left ? "btn-primary" : "btn-ghost"}" data-book="${p[0]}|${p[3]}">${left ? "Book" : "Waitlist"}</button></div>`;
-      }).join("") || `<p class="fine">No shifts on this day. Pick another date.</p>`;
+      list.innerHTML = places.map(p => `<div class="shift"><div><b>${p[0]}</b><small>${p[1]}</small></div>
+          <button type="button" class="btn btn-sm btn-primary" data-book="${p[0]}|${p[1]}">Book</button></div>`).join("");
       $$("[data-book]", list).forEach(b => b.addEventListener("click", () => {
-        const [place, time] = b.dataset.book.split("|");
+        const [kind, where] = b.dataset.book.split("|");
         const when = day.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
         $("#shift-confirm").hidden = false;
-        $("#sc-text").innerHTML = `✅ You're booked: <b>${place}</b>, ${when}, ${time}.<br>📍 Location pin and dress code attached. We'll remind you the day before and 2 hours before. Reply CANCEL to free your seat.`;
+        $("#sc-text").innerHTML = `✅ Request received: <b>${kind}</b>, ${when}. ${where}.<br>📍 We'll confirm the place, timing and dress code on WhatsApp, and remind you before your shift.`;
         b.textContent = "Booked ✓"; b.disabled = true;
-        toast("Shift booked (demo). Confirmation sent on WhatsApp.");
+        toast("Shift request sent (demo).");
       }));
     };
     draw();
@@ -392,16 +369,44 @@
       P("name").textContent = fd.get("name") || "Your society's ration drive";
       P("place").textContent = fd.get("place") || "Your building, Mumbai";
       P("kg").textContent = inr(kg);
-      P("meals").textContent = inr(kg * 4);
       const end = fd.get("end");
       P("end").textContent = end ? new Date(end).toLocaleDateString("en-IN", { day: "numeric", month: "long" }) : "the closing date";
-      const got = Math.round(kg * .38);
-      P("got").textContent = inr(got);
-      $("#drive-bar").style.width = kg ? "38%" : "0";
+      // A new drive starts at zero; the kitchen's weigh-in fills this in.
+      P("got").textContent = "0";
+      $("#drive-bar").style.width = "0";
     };
     df.addEventListener("input", upd);
     df.addEventListener("submit", e => { e.preventDefault(); toast("Drive page created (demo). Share it on WhatsApp to start collecting."); });
     upd();
+  }
+
+  /* ================= My account (only the visitor's own demo gifts) ================= */
+  const acct = $("#acct");
+  if (acct) {
+    let gifts = [];
+    try { gifts = JSON.parse(localStorage.getItem("rb-demo-gifts") || "[]"); } catch (err) { gifts = []; }
+    const has = gifts.length > 0;
+    $("#acct-empty").hidden = has;
+    $("#acct-full").hidden = !has;
+    if (has) {
+      const meals = gifts.reduce((a, g) => a + (g.kids || 0), 0);
+      const given = gifts.reduce((a, g) => a + (g.amount || 0), 0);
+      const monthly = gifts.filter(g => g.freq === "monthly");
+      const fmtDate = iso => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+      $("[data-a=meals]").textContent = inr(meals);
+      $("[data-a=gifts]").textContent = inr(gifts.length);
+      $("[data-a=given]").textContent = "₹" + inr(given);
+      $("[data-a=monthly]").textContent = inr(monthly.length);
+      $("[data-a=share]").textContent = `I've fed ${inr(meals)} ${meals === 1 ? "child" : "children"} with Roti Foundation Mumbai.`;
+      $("[data-a=share-btn]").dataset.copy = `I've fed ${inr(meals)} ${meals === 1 ? "child" : "children"} with Roti Foundation Mumbai. ₹40 feeds a child: rotibankfoundation.org/give`;
+      $("[data-a=receipts]").innerHTML = gifts.map(g => `<li><span>${fmtDate(g.date)} · ₹${inr(g.amount)}${g.freq === "monthly" ? " a month" : ""}<small>${g.no} · ${inr(g.kids)} meals · 80G</small></span><span class="pill">PDF</span></li>`).join("");
+      const plan = $("#acct-plan");
+      if (monthly.length) {
+        plan.hidden = false;
+        $("[data-a=plan]").textContent = `₹${inr(monthly[0].amount)} a month · ${inr(monthly[0].kids)} children`;
+      }
+    }
+    $("#acct-clear")?.addEventListener("click", () => { localStorage.removeItem("rb-demo-gifts"); location.reload(); });
   }
 
   /* ================= Mumbai schools map ================= */

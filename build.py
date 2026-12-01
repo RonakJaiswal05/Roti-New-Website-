@@ -16,6 +16,7 @@ ROOT = Path(__file__).parent
 SRC, OUT = ROOT / "src", ROOT / "site"
 FACTS = json.loads((SRC / "data" / "facts.json").read_text(encoding="utf-8"))
 F = FACTS["facts"]
+CS = FACTS["cities_source"]
 
 
 def fmt_int(n):
@@ -87,7 +88,7 @@ def chart_cities():
             f'<li><span class="city">{c["name"]}<small>{c["state"]}</small></span>'
             f'<span class="bar"><i style="--w:{pct:.1f}%"></i></span>'
             f'<span class="num">{fmt_int(c["meals"])}<small>{share:.1f}%</small></span></li>')
-    return f'<ol class="city-bars">{"".join(rows)}</ol><p class="fine">Total {fmt_int(total)} meals. {src_line("meals_served")}.</p>'
+    return f'<ol class="city-bars">{"".join(rows)}</ol><p class="fine">Total {fmt_int(total)} meals to {CS["as_of"]}. {CS["source"]}.</p>'
 
 
 INDIA = json.loads((SRC / "data" / "india.json").read_text(encoding="utf-8"))
@@ -130,7 +131,7 @@ def chapter_list():
     rows = [f'<li><b>{c["name"]}</b><span>{c["state"]}</span><em>{fmt_int(c["meals"])}</em></li>' for c in FACTS["cities"]]
     for o in FACTS.get("outreach", []):
         rows.append(f'<li class="outreach"><b>{o["name"]}</b><span>{o["district"]}, {o["state"]}</span><em>School nutrition</em></li>')
-    return f'<ul class="chapters">{"".join(rows)}</ul><p class="fine">Meals served to {F["meals_served"]["as_of"]}, total {fmt_int(total)}. {src_line("meals_served")}.</p>'
+    return f'<ul class="chapters">{"".join(rows)}</ul><p class="fine">Meals served to {CS["as_of"]}, total {fmt_int(total)}. {CS["source"]}.</p>'
 
 
 MUMBAI = json.loads((SRC / "data" / "mumbai.json").read_text(encoding="utf-8"))
@@ -172,14 +173,14 @@ def map_mumbai():
     return (f'<div class="mmap"><div class="mm-map">{"".join(svg)}'
             f'<div class="mm-tip" role="status" aria-live="polite" hidden></div>'
             f'<p class="mm-legend"><i></i>Partner school · hover or tap a pin</p></div>'
-            f'<div class="mm-side"><div class="mm-stats"><b>{len(SCHOOLS)}</b><span>partner school locations, in {len(groups)} areas</span></div>'
+            f'<div class="mm-side"><div class="mm-stats"><b>{len(SCHOOLS)}</b><span>schools on our map so far, in {len(groups)} areas. We serve {fmt("schools")} schools in all ({F["schools"]["as_of"]}).</span></div>'
             f'<div class="mm-list">{"".join(lst)}</div></div></div>')
 
 
 def live_attrs():
-    lc = FACTS["live_counter"]
-    return (f'data-count="{F[lc["base_fact"]]["value"]}" data-live="{F[lc["base_fact"]]["value"]}" '
-            f'data-since="{lc["base_time"]}" data-per-day="{lc["per_day"]}"')
+    # Counts up to the latest verified total when it scrolls into view. No extrapolation:
+    # the number shown is always the published figure.
+    return f'data-count="{F["meals_served"]["value"]}"'
 
 
 def facts_table():
@@ -191,15 +192,16 @@ def facts_table():
         html.append(f'<h3 class="fs-group">{g}</h3><div class="table-wrap"><table class="fs-table"><thead><tr>'
                     '<th>Figure</th><th>What it means</th><th>As of</th><th>Source</th><th>Key</th></tr></thead><tbody>')
         for k, f in items:
+            src = f'<a href="{f["url"]}" rel="noopener">{f["source"]}</a>' if f.get("url") else f["source"]
             html.append(f'<tr><td class="v">{fmt(k)}</td><td>{f["label"]}</td><td>{f.get("as_of","")}</td>'
-                        f'<td>{f["source"]}</td><td><code>{k}</code></td></tr>')
+                        f'<td>{src}</td><td><code>{k}</code></td></tr>')
         html.append("</tbody></table></div>")
     return "".join(html)
 
 
 TOKENS = {
     "edition": lambda: FACTS["edition"],
-    "approved_on": lambda: FACTS["approved_on"],
+    "status": lambda: FACTS["status"],
     "year": lambda: str(date.today().year),
 }
 
@@ -214,7 +216,7 @@ def render(text):
     text = re.sub(r"\{\{live_attrs\}\}", lambda m: live_attrs(), text)
     text = re.sub(r"\{\{src:([a-z_]+)\}\}", lambda m: src_line(m.group(1)), text)
     text = re.sub(r"\{\{fact:([a-z_]+)(?:\|([a-z_]+))?\}\}", lambda m: fmt(m.group(1), m.group(2) or "value"), text)
-    text = re.sub(r"\{\{(edition|approved_on|year)\}\}", lambda m: TOKENS[m.group(1)](), text)
+    text = re.sub(r"\{\{(edition|status|year)\}\}", lambda m: TOKENS[m.group(1)](), text)
     left = re.findall(r"\{\{[^}]+\}\}", text)
     if left:
         raise ValueError(f"Unresolved tokens: {left}")
@@ -224,8 +226,11 @@ def render(text):
 def main():
     partial = lambda n: (SRC / "partials" / f"{n}.html").read_text(encoding="utf-8")
     head, header, footer = partial("head"), partial("header"), partial("footer")
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # Empty site/ rather than deleting it: on Windows and OneDrive the folder itself
+    # is often held open, which makes removing it fail.
+    OUT.mkdir(exist_ok=True)
+    for child in OUT.iterdir():
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
     shutil.copytree(SRC / "assets", OUT / "assets")
     (OUT / "assets" / "data").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "data" / "facts.json").write_text(json.dumps(FACTS, ensure_ascii=False), encoding="utf-8")

@@ -7,14 +7,14 @@
       <p class="eyebrow" data-i18n="hero.eyebrow">Roti Foundation Mumbai · since 2017</p>
       <h1 data-i18n-html="hero.h1">Your <span class="amt">₹40</span> feeds a child <em>today.</em></h1>
       <p class="lede" data-i18n="hero.lede">Every school day, {{fact:children_daily}} children in {{fact:schools}} Mumbai schools eat a fresh meal from Roti Foundation Mumbai, and that meal keeps them coming to class. Be the reason one more child eats, and learns, today.</p>
-      <p class="live-pill"><span class="pulse" aria-hidden="true"></span><b {{live_attrs}}>{{fact:meals_served}}</b> <span data-i18n="hero.live">meals served, and counting</span></p>
+      <p class="live-pill"><b {{live_attrs}}>{{fact:meals_served}}</b> <span data-i18n="hero.live">meals served since 2017</span></p>
       <div class="btn-row hero-btns">
         <a class="btn btn-ghost" href="#journey" data-i18n="hero.how">How a meal reaches a child</a>
         <a class="btn btn-ghost" href="/get-involved#volunteer" data-i18n="hero.vol">Volunteer with us</a>
       </div>
       <ul class="hero-trust">
-        <li data-i18n="hero.t1">80G receipt on WhatsApp in minutes</li>
-        <li data-i18n="hero.t2">UPI in under a minute</li>
+        <li data-i18n="hero.t1">80G receipt on WhatsApp</li>
+        <li data-i18n="hero.t2">UPI, card or net banking</li>
         <li data-i18n="hero.t3">Every meal counted in public</li>
       </ul>
     </div>
@@ -62,7 +62,7 @@
       <div class="proof-item">
         <span class="proof-num" {{live_attrs}}>{{fact:meals_served}}</span>
         <p data-i18n="proof.meals">meals served since 2017</p>
-        <span class="src">Live count from {{src:meals_served}}, at about {{fact:meals_day}} meals a day</span>
+        <span class="src">{{src:meals_served}}</span>
       </div>
       <div class="proof-item">
         <span class="proof-num">{{fact:children_daily}}</span>
@@ -76,7 +76,7 @@
       </div>
       <div class="proof-item">
         <span class="proof-num">{{fact:hospital_daily}}</span>
-        <p data-i18n="proof.hospital">patients' families fed daily at hospital gates</p>
+        <p data-i18n="proof.hospital">patients fed every day</p>
         <span class="src">{{fact:hospital_daily|as_of}}</span>
       </div>
       <div class="proof-item">
@@ -86,7 +86,7 @@
       </div>
     </div>
     <div class="proof-note">
-      <span data-i18n="proof.note">Every figure on this site comes from one fact sheet, approved each month by the Managing Trustee.</span>
+      <span data-i18n="proof.note">Every figure on this site comes from one fact sheet, and each one names its source.</span>
       <a class="link-arrow" href="/fact-sheet" data-i18n="proof.link">See the fact sheet</a>
     </div>
   </div>
@@ -181,7 +181,7 @@
       </a>
       <a class="way reveal" href="/csr">
         <div class="way-img"><img src="/assets/img/p-csr-rations-handover.webp" alt="A corporate partner handing over rations to our team" loading="lazy" width="1120" height="840"></div>
-        <div class="way-body"><span class="way-n">04</span><h3 data-i18n="w4.h">Partner (CSR)</h3><p data-i18n="w4.p">Adopt a school for {{fact:school_year}} a year, with monthly reports for your board.</p><span class="link-arrow" data-i18n="w4.c">Build a proposal</span></div>
+        <div class="way-body"><span class="way-n">04</span><h3 data-i18n="w4.h">Partner (CSR)</h3><p data-i18n="w4.p">Fund a whole school: {{fact:school_day}} feeds about {{fact:school_avg}} children for a day.</p><span class="link-arrow" data-i18n="w4.c">Build a proposal</span></div>
       </a>
     </div>
   </div>
@@ -265,11 +265,11 @@
     <div class="sam reveal">
       <a class="sam-cover" href="/samachar"><img src="/assets/img/samachar-2026-06.webp" alt="Cover of the Roti Bank Samachar, June 2026" loading="lazy" width="445" height="632"></a>
       <div>
-        <p class="eyebrow" data-i18n="sam.eyebrow">Roti Bank Samachar · every month since 2019</p>
+        <p class="eyebrow" data-i18n="sam.eyebrow">Roti Bank Samachar · since 2019</p>
         <h2 data-i18n-html="sam.h">See what your support does, <em>month after month.</em></h2>
         <div class="sam-nums">
           <div><b>{{fact:meals_served_short}}</b><span data-i18n="sam.n1">meals to {{fact:meals_served|as_of}}</span></div>
-          <div><b>{{fact:meals_month}}</b><span data-i18n="sam.n2">meals a month</span></div>
+          <div><b>{{fact:kitchen_daily}}</b><span data-i18n="sam.n2">meals a day from our Mumbai kitchen</span></div>
           <div><b>{{fact:cities}}</b><span data-i18n="sam.n3">cities, five states</span></div>
         </div>
         <form class="sub-row" data-demo-form="Subscribed. The next issue will reach you on email (demo).">

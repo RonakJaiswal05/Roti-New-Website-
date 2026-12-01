@@ -86,13 +86,12 @@
     <div class="reveal">
       <p class="eyebrow">Volunteer Hub</p>
       <h2>Pick a date. <em>Book a shift.</em></h2>
-      <p>Every school and hospital distribution has a set number of volunteer seats. Book one, and we'll send the location pin, timing and dress code on WhatsApp, with a reminder the day before and two hours before.</p>
+      <p>Every school and hospital distribution has a set number of volunteer seats. Book one, and we'll send the location pin, timing and dress code on WhatsApp, with a reminder before your shift.</p>
       <ul class="list" style="margin:22px 0">
         <li><span><b>Check in with a QR code</b><small>Your hours are logged automatically.</small></span></li>
-        <li><span><b>Certificates as you go</b><small>At 10, 25 and 50 shifts. Internship letters from your record.</small></span></li>
-        <li><span><b>Bring your college or company</b><small>Group days for 10 to 40 people, reported for CSR.</small></span></li>
+        <li><span><b>Certificates as you go</b><small>Milestone certificates, and internship letters from your record.</small></span></li>
+        <li><span><b>Bring your college or company</b><small>Group days for colleges and companies, reported for CSR.</small></span></li>
       </ul>
-      <div class="milestones"><span>10 shifts · Bronze</span><span>25 shifts · Silver</span><span>50 shifts · Gold</span></div>
     </div>
     <div class="card reveal">
       <span class="kicker">Shift calendar · next two weeks</span>
@@ -101,7 +100,7 @@
       <div id="shift-confirm" hidden style="margin-top:16px">
         <div class="wa-preview" style="margin:0;max-width:none"><div class="wa-bubble"><span id="sc-text"></span><small>now ✓✓</small></div></div>
       </div>
-      <p class="fine" style="margin:14px 0 0">Demo: places and seats are illustrative.</p>
+      <p class="fine" style="margin:14px 0 0">Demo: this shows how booking will work. Real shifts, places and seats come from the Volunteer Hub.</p>
     </div>
   </div>
 </section>
@@ -109,7 +108,7 @@
 <section class="section" id="drive">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><p class="eyebrow">Ration Drive Kit</p><h2>Start a drive <em>in two minutes.</em></h2></div>
+      <div><p class="eyebrow">Ration Drive Kit</p><h2>Start a drive <em>in a few steps.</em></h2></div>
       <p>Collect dry rations in your building, school or office. You get a drive page and a WhatsApp poster. When it closes, book a pickup: our kitchen weighs in every kilogram and sends you a certificate in kilograms and meals.</p>
     </div>
     <div class="grid-2" style="gap:24px;align-items:start">
@@ -120,7 +119,7 @@
           <div class="field"><label for="d-kg">Target (kg)</label><input id="d-kg" name="kg" type="number" min="10" step="10" value="500"></div>
           <div class="field"><label for="d-end">Closes on</label><input id="d-end" name="end" type="date"></div>
         </div>
-        <div class="note"><b>This month we need:</b> rice, tur dal, wheat flour, cooking oil, jaggery and poha. No cooked food, please.</div>
+        <div class="note"><b>What to collect:</b> dry rations such as rice, dal, atta and oil go straight to our kitchen. The team shares the current list when you start a drive.</div>
         <button class="btn btn-primary" type="submit" style="justify-self:start">Create my drive page</button>
       </form>
       <div>
@@ -128,17 +127,18 @@
           <span class="kicker" style="color:var(--ink)">Ration drive · with Roti Foundation Mumbai</span>
           <h3 data-d="name">Your society's ration drive</h3>
           <p style="margin:0" data-d="place">Your building, Mumbai</p>
-          <div class="progress"><i id="drive-bar" style="width:38%"></i></div>
-          <p style="margin:0;font-weight:600"><span data-d="got">190</span> of <span data-d="kg">500</span> kg collected · about <span data-d="meals">2,000</span> meals at goal</p>
-          <ul class="needs"><li>Rice</li><li>Tur dal</li><li>Atta</li><li>Oil</li><li>Jaggery</li><li>Poha</li></ul>
+          <div class="progress"><i id="drive-bar" style="width:0%"></i></div>
+          <p style="margin:0;font-weight:600"><span data-d="got">0</span> of <span data-d="kg">500</span> kg collected so far</p>
+          <ul class="needs"><li>Rice</li><li>Dal</li><li>Atta</li><li>Oil</li></ul>
           <p class="fine" style="color:var(--ink);margin:0">Drop-off closes <span data-d="end">the closing date</span>. Roti Foundation Mumbai picks up and weighs in.</p>
         </div>
         <div class="card" style="margin-top:16px">
-          <span class="kicker">Leaderboard · kg collected this year (illustrative)</span>
+          <span class="kicker">How a drive works</span>
           <ol class="leader">
-            <li><span>Ashok Tower residents, Parel</span><b>2,140 kg</b></li>
-            <li><span>A school in Andheri</span><b>1,380 kg</b></li>
-            <li><span>An office in Lower Parel</span><b>960 kg</b></li>
+            <li><span>Create your drive page and share it on WhatsApp</span><b></b></li>
+            <li><span>Neighbours or colleagues drop off dry rations</span><b></b></li>
+            <li><span>Book a pickup when the drive closes</span><b></b></li>
+            <li><span>Our kitchen weighs in every kilogram and sends you a certificate</span><b></b></li>
           </ol>
         </div>
       </div>
@@ -250,7 +250,7 @@
     </div>
   </div>
   <div class="wrap foot-base">
-    <p>© 2026 Roti Foundation Mumbai. <span data-i18n="foot.figures">Figures from the fact sheet,</span> October 2026.</p>
+    <p>© 2026 Roti Foundation Mumbai. <span data-i18n="foot.figures">Figures from the fact sheet,</span> June 2026 (Roti Bank Samachar, Issue 88).</p>
     <p><a href="/about#thanks">Acknowledgements</a> · <a href="#">Privacy</a> · <a href="#">Refunds</a> · <span>Website by Zik Digital</span></p>
   </div>
 </footer>
