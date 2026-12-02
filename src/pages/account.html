@@ -1,4 +1,4 @@
-<!--{"title":"My account · Your impact · Roti Foundation Mumbai","desc":"Your Roti Foundation Mumbai impact dashboard: meals funded, receipts and monthly giving.","nav":"account"}-->
+<!--{"title":"My account · Your impact · Roti Foundation Mumbai","desc":"Your Roti Foundation Mumbai impact dashboard: meals funded and receipts.","nav":"account"}-->
 
 <section class="page-hero" style="padding-bottom:24px" id="acct">
   <div class="wrap">
@@ -15,7 +15,7 @@
     <!-- Before any demo gift -->
     <div class="card" id="acct-empty" style="text-align:center;padding:clamp(28px,5vw,56px)">
       <span class="kicker">No gifts yet</span>
-      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Your meals, receipts and monthly plan <em>will appear here.</em></h2>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Your meals and receipts <em>will appear here.</em></h2>
       <p class="lede" style="margin:0 auto 22px">Make a demo gift to see how the dashboard works. No money is taken.</p>
       <a class="btn btn-primary btn-lg" href="/give">Make a demo gift</a>
     </div>
@@ -29,19 +29,9 @@
             <div class="tile"><span>Meals funded</span><b data-a="meals">0</b><small>at ₹40 a meal</small></div>
             <div class="tile"><span>Gifts made</span><b data-a="gifts">0</b><small>in this demo</small></div>
             <div class="tile"><span>Given in total</span><b data-a="given">₹0</b><small>80G receipt for every gift</small></div>
-            <div class="tile"><span>Monthly gifts</span><b data-a="monthly">0</b><small>UPI Autopay</small></div>
+            <div class="tile"><span>80G receipts</span><b data-a="receipts-n">0</b><small>one for every gift</small></div>
           </div>
-          <div class="grid-2" style="gap:16px">
-            <div class="tile" id="acct-plan" hidden>
-              <span>Your monthly gift</span>
-              <b style="font-size:1.5rem" data-a="plan"></b>
-              <p class="fine" style="margin:6px 0 14px">UPI Autopay. Change, pause or cancel at any time.</p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button type="button" class="btn btn-primary btn-sm" onclick="rbToast('Monthly gift changed (demo)')">Change amount</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="rbToast('Monthly gift paused for one month (demo)')">Pause a month</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="rbToast('Mandate cancelled. No more payments will be taken (demo)')">Cancel</button>
-              </div>
-            </div>
+          <div>
             <div class="tile">
               <span>Receipts</span>
               <ul class="list" data-a="receipts"></ul>

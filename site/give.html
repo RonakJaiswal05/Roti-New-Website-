@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Give · Feed a child for ₹40 · Roti Foundation Mumbai</title>
-<meta name="description" content="Feed a child a fresh, nutritious meal for ₹40. Give once or monthly by UPI, card or net banking, and get your 80G receipt on WhatsApp and email.">
+<meta name="description" content="Feed a child a fresh, nutritious meal for ₹40. Give by UPI, card or net banking, and get your 80G receipt on WhatsApp and email.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#14213D">
 <meta property="og:title" content="Give · Feed a child for ₹40 · Roti Foundation Mumbai">
-<meta property="og:description" content="Feed a child a fresh, nutritious meal for ₹40. Give once or monthly by UPI, card or net banking, and get your 80G receipt on WhatsApp and email.">
+<meta property="og:description" content="Feed a child a fresh, nutritious meal for ₹40. Give by UPI, card or net banking, and get your 80G receipt on WhatsApp and email.">
 <meta property="og:image" content="/assets/img/hero-schoolchildren.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="/assets/img/logo.webp">
@@ -83,11 +83,7 @@
 
         <!-- STEP 1 -->
         <div class="gstep">
-          <div class="gstep-h"><span class="n">1</span><div><h2 data-i18n="give.s1">Choose meals</h2><p data-i18n="give.s1p">Once or monthly. Every ₹40 is one meal for one child.</p></div></div>
-          <div class="seg" role="group" aria-label="How often" style="margin-bottom:16px">
-            <button type="button" data-freq="once" aria-pressed="true" data-i18n="calc.once">Once</button>
-            <button type="button" data-freq="monthly" aria-pressed="false"><span data-i18n="calc.monthly">Monthly</span> · UPI Autopay</button>
-          </div>
+          <div class="gstep-h"><span class="n">1</span><div><h2 data-i18n="give.s1">Choose meals</h2><p data-i18n="give.s1p">Every ₹40 is one meal for one child.</p></div></div>
           <div class="chips">
             <button type="button" class="chip" data-amt="40" aria-pressed="false"><b>1</b><small>₹40</small></button>
             <button type="button" class="chip" data-amt="1000" aria-pressed="true"><b>25</b><small>₹1,000</small></button>
@@ -147,10 +143,9 @@
 
         <!-- STEP 3 -->
         <div class="gstep">
-          <div class="gstep-h"><span class="n">3</span><div><h2 data-i18n="give.s3">Pay</h2><p data-i18n="give.s3p">UPI, UPI Autopay, card or net banking.</p></div></div>
-          <div class="pay-methods" role="radiogroup" aria-label="Payment method">
+          <div class="gstep-h"><span class="n">3</span><div><h2 data-i18n="give.s3">Pay</h2><p data-i18n="give.s3p">UPI, card or net banking.</p></div></div>
+          <div class="pay-methods pay-3" role="radiogroup" aria-label="Payment method">
             <label><input type="radio" name="pay" value="upi" id="pm-upi" checked><span>UPI<small>GPay, PhonePe, Paytm</small></span></label>
-            <label><input type="radio" name="pay" value="autopay" id="pm-autopay"><span>UPI Autopay<small>for monthly gifts</small></span></label>
             <label><input type="radio" name="pay" value="card"><span>Card<small>debit or credit</small></span></label>
             <label><input type="radio" name="pay" value="netbanking"><span>Net banking<small>all major banks</small></span></label>
           </div>
@@ -159,7 +154,6 @@
             <div>
               <b>Scan with any UPI app</b><br>
               <span class="fine">Sample code for this demo, not a real payment code. The live site shows Roti Foundation Mumbai's own Razorpay UPI code.</span>
-              <p class="fine" id="autopay-note" hidden style="margin:8px 0 0">UPI Autopay sets up a monthly mandate. Pause or cancel any time from <a href="/account">My account</a>, in one tap.</p>
             </div>
           </div>
           <div id="card-box" hidden class="form" style="margin-bottom:18px">
@@ -180,14 +174,13 @@
         <div class="plates" data-sum="plates" aria-hidden="true"></div>
         <dl>
           <dt>Amount</dt><dd data-sum="amount">₹1,000</dd>
-          <dt>Frequency</dt><dd data-sum="freq">One time</dd>
           <dt>Cost of a meal</dt><dd>₹40</dd>
           <dt class="total">Total</dt><dd class="total" data-sum="total">₹1,000</dd>
         </dl>
         <ul>
           <li>80G receipt on WhatsApp and email for every gift</li>
           <li>A thank-you that tells you how many children you fed</li>
-          <li>Monthly updates from the schools you support</li>
+          <li>Updates from the schools you support</li>
         </ul>
       </aside>
     </form>
@@ -280,7 +273,6 @@
     <div class="faq">
       <details open><summary>Is my donation tax deductible?</summary><p>Yes. Roti Foundation Mumbai is registered under Section 80G, and every donation receives a receipt. We ask every donor for their full name, PAN and address at checkout, and the receipt is sent on WhatsApp and email as soon as your payment goes through. Each year we also file Form 10BD and send you your Form 10BE certificate before 31 May.</p></details>
       <details><summary>Why ₹40?</summary><p>₹40 is what it costs Roti Foundation Mumbai to cook and deliver one fresh, nutritious meal for a child, as published in the Samachar. Your amount is shown in meals so you always know what it became.</p></details>
-      <details><summary>Can I pause or cancel a monthly gift?</summary><p>Any time, in one tap, from My account. You'll never need to call or email us to stop a mandate.</p></details>
       <details><summary>Can I give from outside India?</summary><p>Roti Foundation Mumbai can accept gifts from Indian bank accounts and cards. For gifts from abroad, write to us and we'll guide you.</p></details>
       <details><summary>Can my company match my gift?</summary><p>Yes. See <a href="/csr">CSR partnerships</a> for payroll giving and employee volunteering days.</p></details>
     </div>
@@ -296,7 +288,7 @@
     </div>
     <div class="cta-band-actions">
       <a class="btn btn-saffron btn-lg" href="/give?children=1"><span data-i18n="cta.feed">Feed a child</span> · ₹40</a>
-      <a class="btn btn-ghost-light btn-lg" href="/give?freq=monthly" data-i18n="cta.monthly">Give monthly</a>
+      <a class="btn btn-ghost-light btn-lg" href="/get-involved" data-i18n="hero.vol">Volunteer with us</a>
     </div>
   </div>
 </section>
@@ -317,7 +309,6 @@
       <h3 data-i18n="foot.give">Give</h3>
       <ul>
         <li><a href="/give" data-i18n="cta.feed">Feed a child</a></li>
-        <li><a href="/give?freq=monthly" data-i18n="cta.monthly">Give monthly</a></li>
         <li><a href="/give?occasion=1" data-i18n="foot.occasion">Occasion meals</a></li>
         <li><a href="/give#bank" data-i18n="foot.bank">Bank transfer and 80G</a></li>
       </ul>

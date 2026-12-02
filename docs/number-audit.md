@@ -97,6 +97,16 @@ is not in the fact sheet.
 | 23rd Samaj Shakti Awards, May 2024 | Samachar Issue 63: "honored at Shree Hariharputra Bhajan Samaj's 23rd Samaj Shakti Awards 2024" |
 | Soldierathon 3.0, August 2022 | Samachar Issue 45 |
 
+### Trustees (About page and Home strip)
+
+All from the "Our Trustees" section of [rotibankfoundation.org/about-us](https://rotibankfoundation.org/about-us/), checked 2 Dec 2026.
+
+| Trustee | Facts used |
+|---|---|
+| Shri D. Sivanandhan, Founder & Managing Trustee | DGP Maharashtra (retired March 2011); Commissioner of Police for Mumbai, Thane and Nagpur; 6 years in the Mumbai Crime Branch; 11 years with the IB and CBI; DIG, Naxal-affected Nagpur region; professor at the University of Madras; co-author of *Chanakya's Seven Secrets of Leadership*; President's Distinguished Service Medal (2000), Meritorious Service Medal (1993), Internal Security Medal (1998). "Managing Trustee" from Samachar Issues 45 and 63. |
+| Mr. Sushil Jiwarajka, Trustee | Chairman, Artheon Group (telecom, renewable energy, industrial batteries, e-commerce); Honorary Consul General of Greece in Mumbai; CMD, Essjay Ericsson Pvt. Ltd. (JV with LM Ericsson, Sweden); founder, OMC Power; mentor to entrepreneurs; member of Central and State Government committees. |
+| Prof. Dr. S. Natarajan, Trustee | Padma Shri, 2013, presented by President Shri Pranab Mukherjee; established Aditya Jyot eye care; third-generation ophthalmologist and vitreo-retinal surgeon; President of all Ocular Trauma Societies; research on blindness prevention. |
+
 ---
 
 ## 4. Removed because they were not real or could not be verified

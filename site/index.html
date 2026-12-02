@@ -100,10 +100,6 @@
       <form class="give-card" id="calc" action="/give" method="get" data-calc>
         <div class="gc-head">
           <h2 data-i18n="calc.h">How many children today?</h2>
-          <div class="seg" role="group" aria-label="How often">
-            <button type="button" data-freq="once" aria-pressed="true" data-i18n="calc.once">Once</button>
-            <button type="button" data-freq="monthly" aria-pressed="false" data-i18n="calc.monthly">Monthly</button>
-          </div>
         </div>
         <div class="chips">
           <button type="button" class="chip" data-amt="1000" aria-pressed="true"><b>25</b><small>₹1,000</small></button>
@@ -237,7 +233,7 @@
     <div class="ways">
       <a class="way featured reveal" href="/give">
         <div class="way-img"><img src="/assets/img/p-boy-smiling.webp" alt="A smiling schoolboy holding his meal box" loading="lazy" width="820" height="1007"></div>
-        <div class="way-body"><span class="way-n">01</span><h3 data-i18n="w1.h">Give ₹40</h3><p data-i18n="w1.p">One child, one fresh meal. Give once or monthly, with your 80G receipt on WhatsApp.</p><span class="link-arrow" data-i18n="cta.feed">Feed a child</span></div>
+        <div class="way-body"><span class="way-n">01</span><h3 data-i18n="w1.h">Give ₹40</h3><p data-i18n="w1.p">One child, one fresh meal, with your 80G receipt on WhatsApp.</p><span class="link-arrow" data-i18n="cta.feed">Feed a child</span></div>
       </a>
       <a class="way reveal" href="/get-involved#volunteer">
         <div class="way-img"><img src="/assets/img/p-volunteers-banner-serving.webp" alt="Volunteers serving meals beside a Roti Foundation Mumbai banner" loading="lazy" width="800" height="600"></div>
@@ -272,6 +268,30 @@
         <div><b>2000</b><span data-i18n="founder.m3">President's Distinguished Service Medal</span></div>
       </div>
       <a class="link-arrow" href="/about" data-i18n="founder.link">Read his story</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6b · TRUSTEES -->
+<section class="section-tight trustees-home" aria-labelledby="th-h">
+  <div class="wrap">
+    <div class="th-head reveal">
+      <div><p class="eyebrow" data-i18n="tr.eyebrow">Our trustees</p><h2 id="th-h" data-i18n-html="tr.h">Led by people who have <em>served India.</em></h2></div>
+      <a class="link-arrow" href="/about#trustees" data-i18n="tr.link">Meet our trustees</a>
+    </div>
+    <div class="th-row">
+      <a class="th reveal" href="/about#trustees">
+        <img src="/assets/img/founder-face.webp" alt="" loading="lazy" width="240" height="240">
+        <span><b>Shri D. Sivanandhan</b><small data-i18n="founder.tag">Founder &amp; Managing Trustee</small><em data-i18n="tr.a1">Former DGP, Maharashtra · President's Distinguished Service Medal (2000)</em></span>
+      </a>
+      <a class="th reveal" href="/about#trustees">
+        <img src="/assets/img/trustee-jiwarajka.webp" alt="" loading="lazy" width="320" height="320">
+        <span><b>Mr. Sushil Jiwarajka</b><small data-i18n="tr.role">Trustee</small><em data-i18n="tr.a2">Chairman, Artheon Group · Honorary Consul General of Greece in Mumbai</em></span>
+      </a>
+      <a class="th reveal" href="/about#trustees">
+        <img src="/assets/img/trustee-natarajan.webp" alt="" loading="lazy" width="320" height="320">
+        <span><b>Prof. Dr. S. Natarajan</b><small data-i18n="tr.role">Trustee</small><em data-i18n="tr.a3">Padma Shri (2013) · Founder of Aditya Jyot eye care</em></span>
+      </a>
     </div>
   </div>
 </section>
@@ -359,7 +379,7 @@
     </div>
     <div class="cta-band-actions">
       <a class="btn btn-saffron btn-lg" href="/give?children=1"><span data-i18n="cta.feed">Feed a child</span> · ₹40</a>
-      <a class="btn btn-ghost-light btn-lg" href="/give?freq=monthly" data-i18n="cta.monthly">Give monthly</a>
+      <a class="btn btn-ghost-light btn-lg" href="/get-involved" data-i18n="hero.vol">Volunteer with us</a>
     </div>
   </div>
 </section>
@@ -380,7 +400,6 @@
       <h3 data-i18n="foot.give">Give</h3>
       <ul>
         <li><a href="/give" data-i18n="cta.feed">Feed a child</a></li>
-        <li><a href="/give?freq=monthly" data-i18n="cta.monthly">Give monthly</a></li>
         <li><a href="/give?occasion=1" data-i18n="foot.occasion">Occasion meals</a></li>
         <li><a href="/give#bank" data-i18n="foot.bank">Bank transfer and 80G</a></li>
       </ul>

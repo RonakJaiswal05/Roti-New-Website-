@@ -995,3 +995,56 @@ html[lang="hi"] .eyebrow, html[lang="mr"] .eyebrow { letter-spacing: .02em; font
 .fd-sources li { margin-bottom: 6px; break-inside: avoid; }
 @media (max-width: 860px) { .fd-journey { grid-template-columns: 1fr; } .fd-sources { columns: 1; } .fd-portrait { max-width: 300px; } }
 @media (min-width: 1061px) and (max-width: 1320px) { .brand-txt { display: none; } .hdr { gap: 14px; } }
+
+/* =========================================================
+   Trustees (About) and trustees strip (Home)
+   ========================================================= */
+.trustees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.trustee { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(22px, 2.6vw, 30px); display: flex; flex-direction: column; box-shadow: var(--shadow); }
+.trustee-top { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+.trustee-photo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; flex-shrink: 0; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--line); background: var(--atta-2); }
+.trustee .role { display: block; font: 600 .72rem/1 var(--font-b); letter-spacing: .12em; text-transform: uppercase; color: var(--saffron-d); margin-bottom: 6px; }
+.trustee h3 { font-size: 1.35rem; margin: 0 0 4px; }
+.trustee h3 span { font-weight: 400; font-size: .8em; color: var(--muted); }
+.trustee-tag { margin: 0; font-size: .9rem; color: var(--ink-2); line-height: 1.35; }
+.honour { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--saffron-50); color: var(--ink); font-weight: 600; font-size: .95rem; line-height: 1.3; }
+.honour svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--saffron-d); }
+.achievements { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.achievements li { position: relative; padding-left: 22px; font-size: .92rem; color: var(--ink-2); line-height: 1.45; }
+.achievements li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.trustee-note { font-size: .88rem; color: var(--muted); font-style: italic; margin: auto 0 0; }
+.trustee .link-arrow { margin-top: auto; }
+
+.trustees-home { padding-top: 0; }
+.th-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.th-head h2 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+.th-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.th { display: flex; gap: 14px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; text-decoration: none; color: var(--ink); transition: transform .2s, box-shadow .2s; }
+.th:hover { color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); }
+.th img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; flex-shrink: 0; background: var(--atta-2); }
+.th span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.th b { font: 600 1.08rem/1.2 var(--font-d); }
+.th small { font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--saffron-d); }
+.th em { font-style: normal; font-size: .84rem; color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
+
+@media (max-width: 1060px) {
+  .trustees { grid-template-columns: 1fr 1fr; }
+  .trustees .trustee:last-child { grid-column: span 2; }
+}
+@media (max-width: 860px) {
+  .trustees { grid-template-columns: 1fr; }
+  .trustees .trustee:last-child { grid-column: auto; }
+  .th-row { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 640px) {
+  .trustee-photo { width: 76px; height: 76px; }
+  .th { padding: 12px; }
+  .th img { width: 54px; height: 54px; }
+}
+
+.pay-methods.pay-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* let grid and flex children shrink on narrow screens (prevents sideways scrolling) */
+.founder > *, .grid-2 > *, .grid-3 > *, .sec-head > *, .chapters-grid > *, .page-hero-split > * { min-width: 0; }
+.founder-meta { flex-wrap: wrap; }
+@media (max-width: 640px) { .btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; max-width: 100%; } }

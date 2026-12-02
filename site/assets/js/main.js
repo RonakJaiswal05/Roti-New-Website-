@@ -133,7 +133,6 @@
     const state = { amount: +(input?.value || 1000), freq: "once" };
     if (q.get("amount")) state.amount = Math.max(0, parseInt(q.get("amount"), 10) || 0);
     if (q.get("children")) state.amount = (parseInt(q.get("children"), 10) || 1) * MEAL;
-    if (q.get("freq") === "monthly") state.freq = "monthly";
 
     const render = (fromInput) => {
       const kids = Math.floor(state.amount / MEAL);
@@ -161,7 +160,7 @@
       if (state.amount < MEAL) { e.preventDefault(); toast(t("calc.min")); input?.focus(); return; }
       if (root.getAttribute("action")) {
         e.preventDefault();
-        location.href = `${root.getAttribute("action")}?amount=${state.amount}&freq=${state.freq}`;
+        location.href = `${root.getAttribute("action")}?amount=${state.amount}`;
       }
     });
     document.addEventListener("rb:lang", () => render());
@@ -179,19 +178,11 @@
     gf.addEventListener("calc:change", e => {
       last = e.detail;
       sum("kids").textContent = inr(last.kids);
-      sum("kids-l").textContent = last.freq === "monthly"
-        ? `${last.kids === 1 ? "child" : "children"} fed every month, ${inr(last.kids * 12)} meals a year`
-        : `${last.kids === 1 ? "child" : "children"} get a fresh, nutritious meal today`;
+      sum("kids-l").textContent = `${last.kids === 1 ? "child" : "children"} get a fresh, nutritious meal today`;
       sum("amount").textContent = "₹" + inr(last.amount);
-      sum("freq").textContent = last.freq === "monthly" ? "Monthly, UPI Autopay" : "One time";
-      sum("total").textContent = "₹" + inr(last.amount) + (last.freq === "monthly" ? " / month" : "");
+      sum("total").textContent = "₹" + inr(last.amount);
       plates(sum("plates"), last.kids, 60);
       $("#pay-amt").textContent = "₹" + inr(last.amount);
-      const auto = $("#pm-autopay");
-      if (auto) {
-        if (last.freq === "monthly") { auto.checked = true; } else if (auto.checked) { $("#pm-upi").checked = true; }
-        updPay();
-      }
     });
 
     // occasion
@@ -238,8 +229,7 @@
     // payment method
     const updPay = () => {
       const m = ($("input[name=pay]:checked") || {}).value;
-      $("#upi-box").hidden = !(m === "upi" || m === "autopay");
-      $("#autopay-note").hidden = m !== "autopay";
+      $("#upi-box").hidden = m !== "upi";
       $("#card-box").hidden = m !== "card";
     };
     $$("input[name=pay]").forEach(r => r.addEventListener("change", updPay));
@@ -391,20 +381,14 @@
     if (has) {
       const meals = gifts.reduce((a, g) => a + (g.kids || 0), 0);
       const given = gifts.reduce((a, g) => a + (g.amount || 0), 0);
-      const monthly = gifts.filter(g => g.freq === "monthly");
       const fmtDate = iso => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
       $("[data-a=meals]").textContent = inr(meals);
       $("[data-a=gifts]").textContent = inr(gifts.length);
       $("[data-a=given]").textContent = "₹" + inr(given);
-      $("[data-a=monthly]").textContent = inr(monthly.length);
+      $("[data-a=receipts-n]").textContent = inr(gifts.length);
       $("[data-a=share]").textContent = `I've fed ${inr(meals)} ${meals === 1 ? "child" : "children"} with Roti Foundation Mumbai.`;
       $("[data-a=share-btn]").dataset.copy = `I've fed ${inr(meals)} ${meals === 1 ? "child" : "children"} with Roti Foundation Mumbai. ₹40 feeds a child: rotibankfoundation.org/give`;
-      $("[data-a=receipts]").innerHTML = gifts.map(g => `<li><span>${fmtDate(g.date)} · ₹${inr(g.amount)}${g.freq === "monthly" ? " a month" : ""}<small>${g.no} · ${inr(g.kids)} meals · 80G</small></span><span class="pill">PDF</span></li>`).join("");
-      const plan = $("#acct-plan");
-      if (monthly.length) {
-        plan.hidden = false;
-        $("[data-a=plan]").textContent = `₹${inr(monthly[0].amount)} a month · ${inr(monthly[0].kids)} children`;
-      }
+      $("[data-a=receipts]").innerHTML = gifts.map(g => `<li><span>${fmtDate(g.date)} · ₹${inr(g.amount)}<small>${g.no} · ${inr(g.kids)} meals · 80G</small></span><span class="pill">PDF</span></li>`).join("");
     }
     $("#acct-clear")?.addEventListener("click", () => { localStorage.removeItem("rb-demo-gifts"); location.reload(); });
   }
