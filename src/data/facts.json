@@ -1,32 +1,50 @@
 {
   "_about": "The Roti Foundation Mumbai fact sheet. Every figure on the site is read from this file at build time, and every figure here was checked against the source named next to it (see docs/number-audit.md). In WordPress this becomes the 'Fact sheet' admin screen. Nothing on the site may show a number that is not in this file or derived from it by simple arithmetic.",
-  "edition": "November 2026 (rotibankfoundation.org meals counter; Samachar Issue 88)",
+  "edition": "November 2026 (Samachar Issue 93)",
   "status": "Draft for the Managing Trustee's approval",
   "facts": {
     "meals_served": {
-      "value": 31192574,
+      "value": 31623867,
       "fmt": "int",
       "label": "meals served since 2017",
-      "source": "rotibankfoundation.org, Total Meals Served counter",
-      "url": "https://rotibankfoundation.org/",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
       "as_of": "Nov 2026",
       "group": "Roti Foundation Mumbai"
     },
     "meals_samachar": {
-      "value": 28334399,
+      "value": 31623867,
       "fmt": "int",
-      "label": "meals served, latest Samachar on the website",
-      "as_of": "Jun 2026",
-      "source": "Roti Bank Samachar, Issue 88",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
+      "label": "meals served, latest Samachar",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "meals_served_short": {
-      "value": "31.19M",
-      "label": "meals served since 2017",
-      "source": "rotibankfoundation.org, Total Meals Served counter",
-      "url": "https://rotibankfoundation.org/",
+      "value": "31.6M",
+      "label": "meals served since 2017 (\"31.6 million\")",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
       "as_of": "Nov 2026",
+      "group": "Roti Foundation Mumbai"
+    },
+    "meals_added_nov": {
+      "value": 431299,
+      "fmt": "int",
+      "label": "meals added between the October and November 2026 issues",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
+      "group": "Roti Foundation Mumbai"
+    },
+    "ration_nov": {
+      "value": "4,353.1 kg",
+      "donors": 11,
+      "label": "of ration and milk powder donated in November 2026, from 11 donors (plus 180 biscuit packets)",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "children_daily": {
@@ -83,18 +101,18 @@
       "value": 7,
       "fmt": "int",
       "label": "cities: Mumbai, Nagpur, Coimbatore, Chennai, Hyderabad, Cuttack, Ahmedabad",
-      "as_of": "May 2026",
-      "source": "Roti Bank Samachar, Issue 87",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-May-2026-1.pdf",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "states": {
       "value": 5,
       "fmt": "int",
       "label": "states: Maharashtra, Tamil Nadu, Telangana, Odisha, Gujarat (from the seven cities)",
-      "as_of": "May 2026",
-      "source": "Roti Bank Samachar, Issue 87",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-May-2026-1.pdf",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "founded": {
@@ -228,48 +246,64 @@
       "source": "NABCONS study for MoFPI (2022)",
       "url": "https://icrier.org/pdf/Policy_Brief_20.pdf",
       "group": "Food waste"
+    },
+    "csr1": {
+      "value": "CSR00006332",
+      "label": "CSR-1 registration number",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
+      "group": "Registrations"
+    },
+    "g80_urn": {
+      "value": "AADTR4438GF20217",
+      "label": "80G registration, unique registration number (URN)",
+      "as_of": "Nov 2026",
+      "source": "Roti Bank Samachar, Issue 93",
+      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
+      "group": "Registrations"
     }
   },
   "cities": [
     {
       "name": "Mumbai",
       "state": "Maharashtra",
-      "meals": 18748488,
+      "meals": 20819093,
       "lat": 19.076,
       "lon": 72.8777
     },
     {
       "name": "Nagpur",
       "state": "Maharashtra",
-      "meals": 5825850,
+      "meals": 6821850,
       "lat": 21.1458,
       "lon": 79.0882
     },
     {
       "name": "Coimbatore",
       "state": "Tamil Nadu",
-      "meals": 1621875,
+      "meals": 2084874,
       "lat": 11.0168,
       "lon": 76.9558
     },
     {
       "name": "Chennai",
       "state": "Tamil Nadu",
-      "meals": 831224,
+      "meals": 864544,
       "lat": 13.0827,
       "lon": 80.2707
     },
     {
       "name": "Hyderabad",
       "state": "Telangana",
-      "meals": 490800,
+      "meals": 521400,
       "lat": 17.385,
       "lon": 78.4867
     },
     {
       "name": "Cuttack",
       "state": "Odisha",
-      "meals": 346632,
+      "meals": 358106,
       "lat": 20.4625,
       "lon": 85.883
     },
@@ -282,10 +316,10 @@
     }
   ],
   "cities_source": {
-    "as_of": "May 2026",
-    "total": 28018869,
-    "source": "Roti Bank Samachar, Issue 87 (meals by city chart)",
-    "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-May-2026-1.pdf"
+    "as_of": "Nov 2026",
+    "total": 31623867,
+    "source": "Roti Bank Samachar, Issue 93 (meals by city)",
+    "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf"
   },
   "outreach": [
     {
@@ -377,21 +411,20 @@
       "date": "2026-06",
       "label": "Jun 2026",
       "meals": 28334399,
-      "note": "28.33 million meals",
       "source": "Samachar Issue 88"
+    },
+    {
+      "date": "2026-10",
+      "label": "Oct 2026",
+      "meals": 31192568,
+      "source": "Samachar Issue 92 (total as printed in Issue 93)"
+    },
+    {
+      "date": "2026-11",
+      "label": "Nov 2026",
+      "meals": 31623867,
+      "note": "31.6 million meals",
+      "source": "Samachar Issue 93"
     }
-  ],
-  "pending_verification": {
-    "_about": "Figures from Samachar Issue 92 (October 2026), as quoted in Zik Digital's proposal. Issue 92 is not on rotibankfoundation.org (checked 1 Dec 2026: not linked, not in the media library, not at the usual file addresses). The site uses the website's own counter (31,192,574) instead, which matches 31,192,568 to within 6 meals. The October city split stays unused until the PDF can be checked.",
-    "meals_served": 31192568,
-    "cities": {
-      "Mumbai": 20622782,
-      "Nagpur": 6679350,
-      "Coimbatore": 2005149,
-      "Chennai": 864544,
-      "Hyderabad": 516400,
-      "Cuttack": 350343,
-      "Ahmedabad": 154000
-    }
-  }
+  ]
 }

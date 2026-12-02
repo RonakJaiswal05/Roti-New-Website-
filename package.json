@@ -1,0 +1,6 @@
+{
+  "name": "roti-bank-website",
+  "private": true,
+  "description": "Roti Bank (Roti Foundation Mumbai) website. Static pages in site/, built by build.py; Razorpay functions in api/.",
+  "type": "module"
+}

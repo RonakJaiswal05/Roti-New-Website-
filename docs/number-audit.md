@@ -1,7 +1,16 @@
 # Number audit: Roti Foundation Mumbai website demo
 
-Checked 1 December 2026. Every number on the 14 pages was listed and traced to a source.
-Anything that could not be traced to a published source was removed.
+Checked 1 December 2026, and again on 2 December 2026 against Roti Bank Samachar
+Issue 93 (November 2026), which the client supplied. Every number on the live pages
+was listed and traced to a source. Anything that could not be traced to a published
+source was removed.
+
+**2 December 2026, go-live check.** The headline total, the city split and the meals
+chart now come from Issue 93 (31,623,867 meals). Issue 93 also prints the Issue 92
+total (31,192,568), so the October figure that was waiting for verification is now
+confirmed. The CSR-1 number, the 80G URN, the office address and the social handles
+are taken from Issue 93. Every page was re-read for service promises that nobody has
+committed to; those are listed in section 4.
 
 **Rule from now on:** a number may appear on the site only if it is in
 `src/data/facts.json` with its source, or is simple arithmetic on those figures
@@ -14,17 +23,21 @@ is not in the fact sheet.
 
 | Figure on the site | Value | Source (checked in the PDF) |
 |---|---|---|
-| Meals served since 2017 (headline) | **31,192,574** | Roti Foundation Mumbai's own website, "Total Meals Served" counter on [rotibankfoundation.org](https://rotibankfoundation.org/) (checked 1 Dec 2026). Agrees with the Issue 92 total quoted in our proposal (31,192,568) to within 6 meals. |
-| Latest Samachar total (end of the meals chart) | **28,334,399** | Samachar Issue 88, June 2026, cover: "28,334,399+" ([PDF](https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf)) |
+| Meals served since 2017 (headline, end of the meals chart) | **31,623,867** ("31.6 million") | [Issue 93, Nov 2026](/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf): "Total: 31,623,867", and the city split adds up to it exactly |
+| Meals added since the October issue | **431,299** | Issue 93: "431,299 more meals added to the count" (31,623,867 − 31,192,568) |
+| Ration and milk powder, November 2026 | **4,353.1 kg from 11 donors** (plus 180 biscuit packets) | Issue 93, donor table |
+| Vivazo meals for Mr. Sushil Jiwarajka's 70th birthday | **10,000 meals**, 26 November 2026 | Issue 93, "Celebrating 70 years of giving" |
+| CSR-1 registration | **CSR00006332** | Issue 93, "Join our mission" |
+| 80G registration | **URN AADTR4438GF20217** | Issue 93, "Support the cause" |
 | School children fed every day | **18,000+** | Issue 88: "18000+ school children" |
 | Schools in Mumbai | **53** | Issue 88: "53 schools" |
 | Patients fed every day | **1,000+** | Issue 88: "1000+ patients everyday" |
 | Meals served in Mumbai in June 2026 | **2,18,330** | Issue 88 (fact sheet only) |
 | Meals cooked daily in the Mumbai kitchen | **~15,000** | Issue 85, March 2026: "cooking nearly 15,000 meals every single day" |
 | Cost of a nutritious meal for a child | **₹40** | Issue 82, Dec 2025: "40/- Cost of a nutritious meal for a child"; also Issues 45, 69, 74 |
-| Cities | **7** | Issue 87, May 2026 city chart; Issue 82 lists MMR, Nagpur, Coimbatore, Hyderabad, Chennai, Ahmedabad, Cuttack |
+| Cities | **7** | Issue 93 city split; also Issue 87 (May 2026) and Issue 82 |
 | States | **5** | Geography of the 7 cities (Maharashtra, Tamil Nadu, Telangana, Odisha, Gujarat) |
-| Meals by city | Mumbai 18,748,488 · Nagpur 5,825,850 · Coimbatore 1,621,875 · Chennai 831,224 · Hyderabad 490,800 · Cuttack 346,632 · Ahmedabad 154,000 · **total 28,018,869** | Issue 87, May 2026, meals-by-city chart (the seven cities add up exactly to the total) |
+| Meals by city | Mumbai 20,819,093 · Nagpur 6,821,850 · Coimbatore 2,084,874 · Chennai 864,544 · Hyderabad 521,400 · Cuttack 358,106 · Ahmedabad 154,000 · **total 31,623,867** | Issue 93, November 2026, meals by city (the seven cities add up exactly to the total) |
 | Konkan Railway donation | **8,940 kg** of rations worth ₹5 lakh | Issue 82, Dec 2025 |
 | Aurum Ventures | food delivery van; 20,000 stationery kits across 55 schools | Issue 45, Aug 2022 (van); Issue 88, June 2026 (kits) |
 | Hospital meals | outside KEM Hospital | Issue 84, Feb 2026 |
@@ -47,6 +60,8 @@ is not in the fact sheet.
 | Apr 2026 | 27,818,604 | Issue 86 |
 | May 2026 | 28,018,869 | Issue 87 |
 | Jun 2026 | 28,334,399 | Issue 88 |
+| Oct 2026 | 31,192,568 | Issue 92, total as printed in Issue 93 |
+| Nov 2026 | 31,623,867 | Issue 93 |
 
 ### Arithmetic shown on the site (labelled as such)
 
@@ -135,7 +150,7 @@ The core facts below are from the "Our Trustees" section of [rotibankfoundation.
 | What was on the site | Why it was removed |
 |---|---|
 | Meals counter that kept ticking up past the published total (≈31.78 million) | An estimate, not a published figure. The counter now counts up to the verified total and stops. |
-| 31,192,568 meals and the October 2026 city split | From Samachar Issue 92, which is not on the website (checked 1 Dec 2026: not linked, not in the media library, not at the usual file addresses). The headline uses the website's own counter instead; the October city split stays in `facts.json` under `pending_verification`. |
+| 31,192,568 meals and the October 2026 city split (1 Dec) | Issue 92 was not on the website. **Resolved 2 Dec:** Issue 93 prints the Issue 92 total, so 31,192,568 is back on the meals chart as the October point. The headline is now Issue 93's 31,623,867. |
 | "7.1 lakh meals a month", "23,500 meals a day" | Worked out from the October figure above. Replaced by the Samachar's own "nearly 15,000 meals a day". |
 | ₹8,360 a child a year, ₹28.4 lakh a school a year, ₹2.86 crore a month, "209 school days" | Pricing assumptions from the sample build, not Roti Foundation figures. Replaced by ₹40 arithmetic. |
 | "Two hospitals" | The "2" in the Samachar is a page number. |
@@ -143,7 +158,7 @@ The core facts below are from the "Our Trustees" section of [rotibankfoundation.
 | "Approved by the Managing Trustee on 5 November 2026" | Never happened. The fact sheet is now marked as a draft for approval. |
 | Hunger Watch counters ("food wasted since you opened this page") | Simulated from yearly figures. Replaced by the published figures themselves. |
 | "Today in the kitchen" (14,820 meals, 9 vans, 41 schools, 63 volunteers) | Illustrative numbers. Section removed. |
-| Sample donor dashboard (Priya, 225 meals, ₹9,000, receipt numbers) | Invented. "My account" now shows only the visitor's own demo gifts. |
+| Sample donor dashboard (Priya, 225 meals, ₹9,000, receipt numbers) | Invented. "My account" was then limited to the visitor's own demo gifts, and on 2 Dec 2026 taken off the site. |
 | Sample CSR dashboard (71,060 meals, 41,820 delivered, ₹16.7 lakh) | Invented. The dashboard layout stays, with no figures. |
 | Volunteer seat counts and shift times | Generated at random. Removed; shift types only. |
 | Drive leaderboard (2,140 kg and so on) and "38% collected" | Invented. A new drive now starts at 0 kg. |
@@ -155,14 +170,24 @@ The core facts below are from the "Our Trustees" section of [rotibankfoundation.
 | "First Samachar in May 2019" | May 2019 is Issue 6, so earlier issues existed. |
 | Founder page: "Joint Commissioner (Crime) 1998–2001", "DGP from 31 May 2010", "Joint Director, CBI (West Zone)", "60 to 90 minutes", "February 2019" 80G date, "45 to 50 partner NGOs", the launch partners' names, "chapters in Nagpur, Coimbatore, Hyderabad and Chennai" in 2023 | Could not be confirmed from a published source. |
 | "UPI in under a minute", "receipt in minutes", "replies within two working days", "in two minutes" | Service promises Roti Foundation Mumbai has not made. |
+| 80G receipt "on WhatsApp", "as soon as you pay", "Form 10BE before 31 May", "We send you photos from the day", "updates from the schools you support", "reminders on WhatsApp", "we pick up and weigh in" | Service promises nobody has committed to. The site now says only that donations are eligible for 80G and that the receipt is emailed (the team must do this, see section 5). |
+| Fake OTP check on the mobile number, sample UPI QR code, card field, "Stored encrypted", "stored in India, download or delete at any time" | Demo devices or claims about data handling that have not been set up. Payment now runs through Razorpay Checkout. |
+| "Audited accounts, last three years" (About) and "Children's privacy … documented consent" (About, Gallery) | No accounts are published and the consent process is not documented anywhere public. Removed until the client confirms. |
+| Samachar subscriptions (WhatsApp and email) | No subscription list exists. Replaced by links to read the latest issue. |
+| "In the new site …" and "How it works in WordPress" (Impact, Fact sheet) | Pitch copy addressed to the client, not to visitors. Rewritten for Impact; the WordPress section shows only in the preview build. |
+| "₹40 … to cook and deliver" | The Samachar says only "cost of a nutritious meal for a child". |
+| Wrong social handles (facebook.com/rotibankfdn, x.com/rotibankfdn) | Issue 93 gives facebook.com/rotibankfoundation and x.com/rotibankindia. |
 | Trustees page, never published: "27,000 surgeries", Retina Hall of Fame, Gusi Peace Prize "first Indian", "FICCI Western Region Council" | The surgery count appears only in self-published profiles; the other two could not be confirmed; "Western Region Council" was a guess at what "WRC" stands for. |
 
 ---
 
 ## 5. Waiting for the client
 
-1. **Samachar Issues 89 to 92 (July to October 2026).** They are not on the website yet. Once uploaded, the October city split can replace May's, by editing `facts.json` only.
+1. **The four CSR documents** (CSR-1, 80G, 12A, registration certificate) as PDFs, for the CSR page's download buttons. Save them in `src/assets/docs/` as `csr-1-registration.pdf`, `80g-registration.pdf`, `12a-registration.pdf` and `registration-certificate.pdf`. The CSR page stays a draft until then.
+1. **80G receipts by email.** The Give page now tells donors their 80G receipt is emailed. Someone on the team must own this (from the Razorpay dashboard, where every payment carries the donor's PAN and address), or it must be automated.
+1. **Policy pages for Razorpay activation:** privacy policy, terms, refund and cancellation policy, and contact page, in the client's own words.
+1. **Samachar Issues 89 to 92 (July to October 2026).** Not on the website yet. Add their PDFs and covers to the archive when they are uploaded.
 1. **The current site's About page** says "31.1 million meals across seven states" and "28,000 nutritious meals daily". The Samachar says seven cities in five states and nearly 15,000 meals a day from the Mumbai kitchen. The demo follows the Samachar; the client may want to correct their current About page.
 2. **The school map.** The client's map has 44 unique locations, against 53 schools in Issue 88. One school (Pratiksha Nagar BMC School) also had pins in both Sion and Goregaon.
-3. **Registrations.** 80G and CSR-1 are stated on the current site and in the proposal. Their registration numbers and dates should be added to the Transparency section from the certificates.
+3. **Registrations.** Done: the CSR-1 number and the 80G URN from Issue 93 are on the About page, the footer and the Give page. The 12A number and the trust registration number can be added from the certificates.
 4. **Average school size (340).** This is arithmetic. If the team has actual enrolment per school, the CSR figures can use it instead.

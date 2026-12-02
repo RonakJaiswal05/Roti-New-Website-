@@ -1,4 +1,4 @@
-/* Roti Foundation Mumbai Website 2.0 — site script (demo build). No dependencies. */
+/* Roti Bank (Roti Foundation Mumbai) website — site script. No dependencies. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -171,6 +171,17 @@
   $$("[data-calc]").forEach(r => new Calc(r));
 
   /* ================= GIVE PAGE ================= */
+  // Payments run through Razorpay Checkout. The page never sees the secret key: it asks the
+  // server for an order (api/create-order), opens Razorpay, then asks the server to check the
+  // payment signature (api/verify-payment) before it says thank you.
+  // build.py sets data-mode="demo" on preview builds (nothing is charged) and "live" with --live.
+  // See docs/razorpay-integration.md.
+  const PAY = {
+    mode: document.documentElement.dataset.mode === "live" ? "live" : "demo",
+    orderUrl: "/api/create-order",
+    verifyUrl: "/api/verify-payment",
+    checkoutJs: "https://checkout.razorpay.com/v1/checkout.js"
+  };
   const gf = $("#give-form");
   if (gf) {
     const sum = k => $(`[data-sum="${k}"]`);
@@ -182,7 +193,8 @@
       sum("amount").textContent = "₹" + inr(last.amount);
       sum("total").textContent = "₹" + inr(last.amount);
       plates(sum("plates"), last.kids, 60);
-      $("#pay-amt").textContent = "₹" + inr(last.amount);
+      const payAmt = $("#pay-amt");
+      if (payAmt) payAmt.textContent = "₹" + inr(last.amount);
     });
 
     // occasion
@@ -190,7 +202,7 @@
     occ?.addEventListener("change", () => { $("#occ-fields").hidden = !occ.checked; });
     if (new URLSearchParams(location.search).get("occasion") && occ) { occ.checked = true; $("#occ-fields").hidden = false; }
 
-    // field validation (every donation gets a receipt, so name, PAN and address are always required)
+    // field validation (name, PAN and address are needed for the 80G receipt)
     const validate = (input, ok, msg) => {
       const f = input.closest(".field");
       const hint = $(".hint", f);
@@ -201,120 +213,146 @@
       if (hint) hint.textContent = !good && input.value !== "" ? msg : hint.dataset.base;
       return good;
     };
-    const pan = $("#pan"), mob = $("#mobile"), email = $("#email"), nm = $("#name");
+    const pan = $("#pan"), mob = $("#mobile"), email = $("#email"), nm = $("#name"), pin = $("#pin");
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     pan?.addEventListener("input", () => { pan.value = pan.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10); validate(pan, v => /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(v), "PAN looks like ABCDE1234F"); });
-    mob?.addEventListener("input", () => { mob.value = mob.value.replace(/\D/g, "").slice(0, 10); validate(mob, v => /^[6-9]\d{9}$/.test(v), "Enter a 10-digit mobile number"); });
-    email?.addEventListener("input", () => validate(email, v => /^\S+@\S+\.\S+$/.test(v), "Check the email address"));
-    const pin = $("#pin");
+    mob?.addEventListener("input", () => { mob.value = mob.value.replace(/\D/g, "").slice(-10); validate(mob, v => /^[6-9]\d{9}$/.test(v), "Enter a 10-digit mobile number"); });
+    email?.addEventListener("input", () => validate(email, v => EMAIL_RE.test(v), "Check the email address"));
     pin?.addEventListener("input", () => { pin.value = pin.value.replace(/\D/g, "").slice(0, 6); validate(pin, v => /^[1-9]\d{5}$/.test(v), "PIN code is 6 digits"); });
-
-    // OTP (demo)
-    const otpBtn = $("#otp-btn"), otpRow = $("#otp-row");
-    let verified = false;
-    otpBtn?.addEventListener("click", () => {
-      if (!/^[6-9]\d{9}$/.test(mob.value)) { toast("Enter your 10-digit mobile number first"); mob.focus(); return; }
-      otpRow.hidden = false; $("#otp").focus();
-      toast("Demo OTP sent: type any 4 digits");
-    });
-    $("#otp")?.addEventListener("input", e => {
-      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
-      if (e.target.value.length === 4) {
-        verified = true; otpRow.hidden = true;
-        otpBtn.textContent = "Verified ✓"; otpBtn.disabled = true;
-        mob.closest(".field").classList.add("valid");
-        toast("Mobile verified. Your receipts will come to this number on WhatsApp.");
-      }
-    });
-
-    // payment method
-    const updPay = () => {
-      const m = ($("input[name=pay]:checked") || {}).value;
-      $("#upi-box").hidden = m !== "upi";
-      $("#card-box").hidden = m !== "card";
-    };
-    $$("input[name=pay]").forEach(r => r.addEventListener("change", updPay));
-    updPay();
     gf._render && gf._render();
 
-    // submit → success
+    const btn = $("#pay-btn"), msgEl = $("#pay-msg");
+    const btnLabel = btn.innerHTML;
+    const busy = on => {
+      btn.disabled = on;
+      btn.setAttribute("aria-busy", String(on));
+      if (on) { btn.textContent = "Opening secure payment…"; return; }
+      btn.innerHTML = btnLabel;
+      $("#pay-amt").textContent = "₹" + inr(last.amount);
+    };
+    const say = (html, kind = "error") => { msgEl.innerHTML = html; msgEl.dataset.kind = kind; msgEl.hidden = !html; };
+    const val = id => ($("#" + id)?.value || "").trim();
+
+    const donor = () => ({
+      amount: last.amount,
+      name: nm.value.trim(),
+      email: email.value.trim(),
+      phone: mob.value,
+      pan: pan.value,
+      address: [val("addr1"), val("addr2"), val("city"), val("state"), pin.value].filter(Boolean).join(", "),
+      occasion: occ?.checked ? [val("occ-type"), val("occ-name"), val("occ-date")].filter(Boolean).join(" · ") : ""
+    });
+
+    const thankYou = (ref, d) => {
+      const first = d.name.split(/\s+/)[0];
+      const kidsWord = `${inr(last.kids)} ${last.kids === 1 ? t("calc.child") : t("calc.children")}`;
+      const msg = t("give.thanks_once", { kids: kidsWord });
+      $("[data-r=thanks]").innerHTML = `${first.replace(/[<>&"]/g, "")}, ` + (lang === "en" ? msg.charAt(0).toLowerCase() + msg.slice(1) : msg);
+      $("[data-r=name]").textContent = d.name;
+      $("[data-r=email]").textContent = d.email;
+      $("[data-r=amount]").textContent = "₹" + inr(d.amount);
+      $("[data-r=meals]").textContent = inr(last.kids) + " meals";
+      $("[data-r=date]").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+      $("[data-r=no]").textContent = ref;
+      $("#give-flow").hidden = true;
+      $("#success").hidden = false;
+      scrollTo({ top: $("#success").offsetTop - 90, behavior: reduced ? "auto" : "smooth" });
+      $("#success .success")?.focus({ preventScroll: true });
+    };
+
+    const loadCheckout = () => window.Razorpay ? Promise.resolve() : new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = PAY.checkoutJs; s.onload = ok; s.onerror = () => fail(new Error("checkout.js"));
+      document.head.appendChild(s);
+    });
+    const postJSON = async (url, body) => {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(data.error || `HTTP ${r.status}`), { data });
+      return data;
+    };
+    const BANK = ' You can also give by <a href="#bank">bank transfer</a>.';
+
+    const payLive = async d => {
+      busy(true);
+      let order;
+      try {
+        await loadCheckout();
+        order = await postJSON(PAY.orderUrl, d);
+      } catch (err) {
+        busy(false);
+        say("Online payment isn’t available right now, and no money was taken. Please try again in a few minutes." + BANK);
+        return;
+      }
+      const rzp = new window.Razorpay({
+        key: order.key_id,
+        order_id: order.order_id,
+        amount: order.amount,
+        currency: order.currency || "INR",
+        name: "Roti Foundation Mumbai",
+        description: `${inr(last.kids)} ${last.kids === 1 ? "meal" : "meals"} · Roti Bank`,
+        image: location.origin + "/assets/img/logo.webp",
+        prefill: { name: d.name, email: d.email, contact: "+91" + d.phone },
+        notes: { purpose: "Donation" },
+        theme: { color: "#2453E0" },
+        handler: async resp => {
+          say("Confirming your payment…", "info");
+          try {
+            await postJSON(PAY.verifyUrl, resp);
+            say("");
+            thankYou(resp.razorpay_payment_id, d);
+          } catch (err) {
+            busy(false);
+            say(`We couldn’t confirm this payment on our side. If money has left your account, please don’t pay again: email <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a> with your payment ID <b>${String(resp.razorpay_payment_id || "").replace(/[^\w-]/g, "")}</b> and we’ll sort it out.`);
+          }
+        },
+        modal: {
+          ondismiss: () => { busy(false); if (msgEl.dataset.kind !== "error") say("Payment window closed. No money was taken.", "info"); }
+        }
+      });
+      rzp.on("payment.failed", r => {
+        const why = (r && r.error && r.error.description) || "The payment didn’t go through.";
+        say(`${why.replace(/[<>&]/g, "")} No money was taken. You can try again, or use another method.` + BANK);
+      });
+      say("");
+      rzp.open();
+    };
+
+    const payDemo = d => {
+      busy(true);
+      setTimeout(() => thankYou("DEMO-" + String(Math.floor(Math.random() * 9000) + 1000), d), 1100);
+    };
+
     gf.addEventListener("submit", e => {
       e.preventDefault();
-      if (last.amount < MEAL) { toast("The smallest gift is ₹40, one meal"); return; }
-      const need = (el, msg) => { if (el && !el.value.trim()) { toast(msg); el.focus(); return true; } return false; };
-      if (nm.value.trim().split(/\s+/).length < 2) { toast("Please enter your full name, as on your PAN"); nm.focus(); return; }
-      if (!/^[6-9]\d{9}$/.test(mob.value)) { toast("Please add a valid mobile number"); mob.focus(); return; }
-      if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan.value)) { toast("Please add your PAN. Every donation receives an 80G receipt"); pan.focus(); return; }
-      if (need($("#addr1"), "Please add your flat or house number and building")) return;
-      if (need($("#addr2"), "Please add your street and area")) return;
-      if (need($("#city"), "Please add your city")) return;
-      if (need($("#state"), "Please choose your state")) return;
-      if (!/^[1-9]\d{5}$/.test(pin.value)) { toast("Please add your 6-digit PIN code"); pin.focus(); return; }
-      if (!$("#consent").checked) { toast("Please agree to the privacy notice"); return; }
-      const btn = $("#pay-btn");
-      btn.disabled = true; btn.innerHTML = "Processing payment (demo)…";
-      setTimeout(() => {
-        const first = nm.value.trim().split(/\s+/)[0];
-        const kidsWord = `${inr(last.kids)} ${last.kids === 1 ? t("calc.child") : t("calc.children")}`;
-        const msg = t(last.freq === "monthly" ? "give.thanks_monthly" : "give.thanks_once", { kids: kidsWord });
-        $("[data-r=thanks]").innerHTML = `${first}, ` + (lang === "en" ? msg.charAt(0).toLowerCase() + msg.slice(1) : msg);
-        $("[data-r=name]").textContent = nm.value.trim();
-        $("[data-r=pan]").textContent = pan.value.replace(/^(\w{2})\w{6}(\w{2})$/, "$1••••••$2");
-        $("[data-r=addr]").textContent = `${$("#city").value.trim()}, ${$("#state").value} ${pin.value}`;
-        $("[data-r=amount]").textContent = "₹" + inr(last.amount) + (last.freq === "monthly" ? " (monthly)" : "");
-        $("[data-r=meals]").textContent = inr(last.kids) + " meals";
-        $("[data-r=date]").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-        const receiptNo = "DEMO-" + String(Math.floor(Math.random() * 9000) + 1000);
-        $("[data-r=no]").textContent = receiptNo;
-        // Keep the visitor's own demo gift in this browser so "My account" can show it.
-        try {
-          const gifts = JSON.parse(localStorage.getItem("rb-demo-gifts") || "[]");
-          gifts.unshift({ amount: last.amount, freq: last.freq, kids: last.kids, date: new Date().toISOString(), no: receiptNo });
-          localStorage.setItem("rb-demo-gifts", JSON.stringify(gifts.slice(0, 20)));
-        } catch (err) { /* storage unavailable: nothing to save */ }
-        $("[data-r=mob]").textContent = "+91 ••••• " + mob.value.slice(-5);
-        $("[data-r=wa-kids]").textContent = inr(last.kids);
-        $("[data-r=wa-name]").textContent = first;
-        $("#give-flow").hidden = true;
-        $("#success").hidden = false;
-        scrollTo({ top: $("#success").offsetTop - 90, behavior: reduced ? "auto" : "smooth" });
-      }, 1300);
+      say("");
+      const stop = (el, msg) => { toast(msg); el?.focus(); };
+      if (last.amount < MEAL) return stop($("input[name=amount]", gf), t("calc.min"));
+      if (nm.value.trim().split(/\s+/).length < 2) return stop(nm, "Please enter your full name, as on your PAN");
+      if (!/^[6-9]\d{9}$/.test(mob.value)) return stop(mob, "Please add a valid 10-digit mobile number");
+      if (!EMAIL_RE.test(email.value.trim())) return stop(email, "Please add your email, so we can send your 80G receipt");
+      if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan.value)) return stop(pan, "Please add your PAN, so we can issue your 80G receipt");
+      for (const [id, msg] of [["addr1", "Please add your flat or house number and building"], ["addr2", "Please add your street and area"], ["city", "Please add your city"], ["state", "Please choose your state"]]) {
+        if (!val(id)) return stop($("#" + id), msg);
+      }
+      if (!/^[1-9]\d{5}$/.test(pin.value)) return stop(pin, "Please add your 6-digit PIN code");
+      if (!$("#consent").checked) return stop($("#consent"), "Please tick the box to agree to how we use your details");
+      const d = donor();
+      PAY.mode === "live" ? payLive(d) : payDemo(d);
     });
     $("#again")?.addEventListener("click", () => location.reload());
   }
 
-  /* ================= CSR proposal builder ================= */
-  // Only ₹40-a-meal arithmetic. SCHOOL is the average partner school size:
-  // 18,000+ children across 53 schools (Samachar Issue 88) ≈ 340.
-  const bld = $("#builder");
-  if (bld) {
-    const SCHOOL = 340;
-    const amt = $("#b-amount"), city = $("#b-city"), co = $("#b-company"), lbl = $("#b-amount-l");
-    const P = k => $$(`[data-p="${k}"]`, bld);
-    const set = (k, v) => P(k).forEach(el => el.textContent = v);
-    const fmtCr = n => n >= 1e7 ? `₹${(n / 1e7).toFixed(n % 1e7 ? 2 : 0)} crore` : n >= 1e5 ? `₹${(n / 1e5).toFixed(1).replace(/\.0$/, "")} lakh` : "₹" + inr(n);
-    const steps = [SCHOOL * MEAL, 100000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000, 50000000, 100000000];
-    const upd = () => {
-      const v = steps[+amt.value];
-      const meals = Math.floor(v / MEAL);
-      lbl.textContent = fmtCr(v);
-      set("amount", fmtCr(v));
-      set("meals", inr(meals));
-      set("schooldays", inr(Math.floor(meals / SCHOOL)));
-      set("company", co.value.trim() || "Your company");
-      set("city", city.value);
-      set("date", new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }));
-      $$("[data-preset]", bld).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.preset === +amt.value)));
-    };
-    [amt, city, co].forEach(el => el.addEventListener("input", upd));
-    $$("[data-preset]", bld).forEach(b => b.addEventListener("click", () => { amt.value = b.dataset.preset; upd(); }));
-    $$("[data-tier]").forEach(b => b.addEventListener("click", () => { amt.value = b.dataset.tier; upd(); }));
-    $("#b-print")?.addEventListener("click", () => {
-      document.body.classList.add("printing-proposal");
-      window.print();
-      setTimeout(() => document.body.classList.remove("printing-proposal"), 500);
+  /* ---------------- forms that write an email (no server needed) ---------------- */
+  $$("form[data-mailto]").forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const lines = $$("input, select, textarea", f).filter(el => el.value.trim()).map(el => {
+      const label = el.id && $(`label[for="${el.id}"]`, f);
+      return `${label ? label.textContent.trim() : el.name}: ${el.value.trim()}`;
     });
-    upd();
-  }
+    location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent(f.dataset.subject || "")}&body=${encodeURIComponent(lines.join("\n"))}`;
+  }));
 
   /* ================= Volunteer shifts ================= */
   const cal = $("#shift-cal");
@@ -368,29 +406,6 @@
     df.addEventListener("input", upd);
     df.addEventListener("submit", e => { e.preventDefault(); toast("Drive page created (demo). Share it on WhatsApp to start collecting."); });
     upd();
-  }
-
-  /* ================= My account (only the visitor's own demo gifts) ================= */
-  const acct = $("#acct");
-  if (acct) {
-    let gifts = [];
-    try { gifts = JSON.parse(localStorage.getItem("rb-demo-gifts") || "[]"); } catch (err) { gifts = []; }
-    const has = gifts.length > 0;
-    $("#acct-empty").hidden = has;
-    $("#acct-full").hidden = !has;
-    if (has) {
-      const meals = gifts.reduce((a, g) => a + (g.kids || 0), 0);
-      const given = gifts.reduce((a, g) => a + (g.amount || 0), 0);
-      const fmtDate = iso => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-      $("[data-a=meals]").textContent = inr(meals);
-      $("[data-a=gifts]").textContent = inr(gifts.length);
-      $("[data-a=given]").textContent = "₹" + inr(given);
-      $("[data-a=receipts-n]").textContent = inr(gifts.length);
-      $("[data-a=share]").textContent = `I've fed ${inr(meals)} ${meals === 1 ? "child" : "children"} with Roti Foundation Mumbai.`;
-      $("[data-a=share-btn]").dataset.copy = `I've fed ${inr(meals)} ${meals === 1 ? "child" : "children"} with Roti Foundation Mumbai. ₹40 feeds a child: rotibankfoundation.org/give`;
-      $("[data-a=receipts]").innerHTML = gifts.map(g => `<li><span>${fmtDate(g.date)} · ₹${inr(g.amount)}<small>${g.no} · ${inr(g.kids)} meals · 80G</small></span><span class="pill">PDF</span></li>`).join("");
-    }
-    $("#acct-clear")?.addEventListener("click", () => { localStorage.removeItem("rb-demo-gifts"); location.reload(); });
   }
 
   /* ================= Mumbai schools map ================= */

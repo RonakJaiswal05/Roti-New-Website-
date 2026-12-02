@@ -5,7 +5,7 @@
     <p class="crumbs"><a href="/">Home</a> / <a href="/impact">Impact</a> / Fact sheet</p>
     <p class="eyebrow">Fact sheet · single source of truth</p>
     <h1>One set of numbers. <em>Everywhere.</em></h1>
-    <p class="lede">Every figure on this website is read from this fact sheet. When the Managing Trustee approves a new edition, the home page, Impact, CSR proposals, the press kit and the Samachar all update together.</p>
+    <p class="lede">Every figure on this website is read from this fact sheet, and each one names its source and date. Most come from the Roti Bank Samachar, our monthly newsletter.</p>
   </div>
 </section>
 
@@ -13,14 +13,14 @@
   <div class="wrap">
     <div class="fs-head">
       <div><span class="kicker" style="margin-bottom:4px">Edition</span><b style="font:600 1.4rem/1.2 var(--font-d)">{{edition}}</b></div>
-      <div><span class="kicker" style="margin-bottom:4px">Status</span><b>{{status}}</b></div>
+      <div data-demo-only><span class="kicker" style="margin-bottom:4px">Status</span><b>{{status}}</b></div>
       <span class="pill pill-green">Every figure checked against its source</span>
     </div>
     {{facts_table}}
   </div>
 </section>
 
-<section class="section bg-paper">
+<section class="section bg-paper" data-demo-only>
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">How it works in WordPress</p><h2>Change a number once. <em>No developer needed.</em></h2></div>

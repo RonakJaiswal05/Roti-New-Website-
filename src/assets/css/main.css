@@ -1103,3 +1103,105 @@ html[lang="hi"] .eyebrow, html[lang="mr"] .eyebrow { letter-spacing: .02em; font
 .founder > *, .grid-2 > *, .grid-3 > *, .sec-head > *, .chapters-grid > *, .page-hero-split > * { min-width: 0; }
 .founder-meta { flex-wrap: wrap; }
 @media (max-width: 640px) { .btn { white-space: normal; text-align: center; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; max-width: 100%; } }
+
+/* =========================================================
+   Go-live (2 Dec 2026): Roti Bank name in the header,
+   home trustees as cards, footer address
+   ========================================================= */
+.brand { gap: 12px; }
+.brand img { width: 58px; height: 58px; }
+.brand-txt { display: flex; flex-direction: column; line-height: 1; }
+.brand-txt b { font: 700 1.5rem/1 var(--font-d); letter-spacing: -.015em; white-space: nowrap; max-width: none; display: block; }
+.brand-txt small { display: block; font-size: .74rem; font-weight: 600; letter-spacing: .03em; color: var(--muted); margin-top: 5px; white-space: nowrap; }
+.brand-light .brand-txt small { color: #A9B2CC; }
+@media (min-width: 1061px) and (max-width: 1320px) {
+  .brand-txt { display: flex; }
+  .brand img { width: 52px; height: 52px; }
+  .brand-txt b { font-size: 1.3rem; }
+  .brand-txt small { font-size: .68rem; letter-spacing: .01em; }
+  .nav a { padding: 8px 7px; font-size: .88rem; }
+}
+@media (max-width: 640px) {
+  .brand { gap: 9px; }
+  .brand img { width: 46px; height: 46px; }
+  .brand-txt b { font-size: 1.14rem; max-width: none; white-space: nowrap; line-height: 1; }
+  .brand-txt small { display: block; font-size: .62rem; letter-spacing: 0; margin-top: 4px; }
+}
+@media (max-width: 370px) {
+  .brand { gap: 7px; }
+  .brand img { width: 40px; height: 40px; }
+  .brand-txt b { font-size: 1.02rem; }
+  .brand-txt small { font-size: .58rem; }
+}
+
+.th-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.th-list li { display: flex; margin: 0; }
+.trustees-home .th { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 26px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); transition: border-color .2s, box-shadow .2s; }
+.trustees-home .th:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.trustees-home .th:hover b { text-decoration: none; }
+.trustees-home .th img { width: 120px; height: 120px; }
+.trustees-home .th-txt { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+.trustees-home .th b { font: 600 1.25rem/1.2 var(--font-d); }
+.trustees-home .th em { font-size: .92rem; line-height: 1.5; margin-top: 4px; }
+.trustees-home .th .th-go { display: inline-flex; flex-direction: row; margin-top: auto; padding-top: 12px; font-weight: 600; font-size: .92rem; color: var(--blue); }
+.trustees-home .th .th-go::after { content: " →"; white-space: pre; }
+.trustees-home .th:hover .th-go { text-decoration: underline; text-underline-offset: .2em; }
+.trustees-home .th:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .th-list { grid-template-columns: 1fr; gap: 12px; }
+  .trustees-home .th { flex-direction: row; gap: 18px; padding: 18px; }
+  .trustees-home .th img { width: 88px; height: 88px; }
+}
+@media (max-width: 640px) {
+  .trustees-home .th { gap: 14px; padding: 16px; }
+  .trustees-home .th img { width: 68px; height: 68px; }
+  .trustees-home .th b { font-size: 1.08rem; }
+  .trustees-home .th em { font-size: .86rem; }
+}
+
+.foot-addr { margin: 0 0 14px; font-size: .86rem; line-height: 1.55; max-width: 30ch; }
+
+/* give page: Razorpay checkout messages */
+.pay-how { margin: 0 0 18px; padding: 14px 16px; background: var(--atta); border: 1px solid var(--line); border-radius: var(--r); font-size: .92rem; color: var(--ink-2); }
+.pay-msg { margin: 12px 0 0; padding: 12px 14px; border-radius: var(--r); font-size: .9rem; line-height: 1.5; background: #FDECEA; color: #8A1C12; border: 1px solid #F3C2BC; }
+.pay-msg[data-kind="info"] { background: var(--atta); color: var(--ink-2); border-color: var(--line); }
+.pay-msg a { color: inherit; font-weight: 600; }
+#pay-btn[aria-busy="true"] { opacity: .75; cursor: progress; }
+.success:focus { outline: none; }
+
+/* CSR page (draft): four proof items, four downloadable documents */
+.proof-grid.proof-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.docs.docs-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+a.doc { color: var(--ink); text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+a.doc:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+a.doc .pill { color: var(--blue); }
+@media (max-width: 1060px) { .proof-grid.proof-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .proof-grid.proof-4 .proof-item:first-child { grid-column: auto; } }
+@media (max-width: 640px) { .docs.docs-4 { grid-template-columns: 1fr; } }
+
+/* Samachar: latest issue card in the page hero */
+.sam-latest { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: start; color: var(--ink); text-decoration: none; transition: box-shadow .2s, border-color .2s; }
+.sam-latest:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.sam-latest img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 6px 18px -8px rgba(20, 33, 61, .35); }
+.sam-latest h3 { margin: 4px 0 12px; font-size: 1.3rem; }
+.sam-latest ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; font-size: .9rem; color: var(--ink-2); }
+.sam-latest li b { display: block; font: 600 1.15rem/1.15 var(--font-d); color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
+.sam-latest .link-arrow { color: var(--blue); }
+@media (max-width: 640px) { .sam-latest { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; } }
+
+/* Mobile pass (2 Dec 2026): no sideways scroll at 320px, slightly larger small print and logo */
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.src { font-size: .75rem; }
+.hero-photo figcaption { font-size: .78rem; }
+@media (max-width: 1060px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 400px) { .grid-4 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .brand img { width: 48px; height: 48px; }
+  .lang button { min-height: 34px; }
+}
+@media (max-width: 370px) { .brand img { width: 40px; height: 40px; } }
+
+/* Interface guidelines pass: balanced headings, no double-tap delay, intentional tap colour, readable selects */
+h1, h2, h3 { text-wrap: balance; }
+a, button, input, select, textarea, label, summary { touch-action: manipulation; }
+html { -webkit-tap-highlight-color: rgba(36, 83, 224, .14); }
+.field select { background-color: var(--paper); color: var(--ink); }

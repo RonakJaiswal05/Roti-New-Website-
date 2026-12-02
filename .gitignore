@@ -1,6 +1,9 @@
 # Original downloads from the WordPress media library (optimised copies live in src/assets/img)
 _source-assets/
 
+# Draft pages, built locally but never deployed
+drafts/
+
 # Local tooling
 .claude/
 .vercel/

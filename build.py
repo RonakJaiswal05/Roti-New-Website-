@@ -4,16 +4,21 @@ Roti Bank Website 2.0 — demo build.
 Assembles src/pages/*.html with the shared partials (head, header, footer)
 and fills every {{fact:...}} token from src/data/facts.json, so one fact
 sheet drives every figure on every page. Output goes to site/, which is
-what gets deployed to Vercel.
+what gets deployed.
 
-    python build.py
+    python build.py          preview build: demo bar, payments in demo mode, noindex
+    python build.py --live   go-live build: no demo bar, real payments, indexable
+
+Pages whose meta says "live": false (work in progress) are built into drafts/
+instead of site/, so they are never deployed. serve.py still shows them locally.
 """
-import html, json, re, shutil
+import html, json, re, shutil, sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SRC, OUT = ROOT / "src", ROOT / "site"
+SRC, OUT, DRAFTS = ROOT / "src", ROOT / "site", ROOT / "drafts"
+LIVE = "--live" in sys.argv
 FACTS = json.loads((SRC / "data" / "facts.json").read_text(encoding="utf-8"))
 F = FACTS["facts"]
 CS = FACTS["cities_source"]
@@ -72,7 +77,7 @@ def chart_record():
         if p.get("note"):
             dots.append(f'<text x="{x-12:.1f}" y="{y-12:.1f}" class="lbl" text-anchor="end">{p["note"]}</text>')
     return (f'<svg class="chart-record" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="Cumulative meals served, from 1 million in December 2019 to {fmt_int(pts[-1]["meals"])} in October 2026">'
+            f'aria-label="Cumulative meals served, from 1 million in December 2019 to {fmt_int(pts[-1]["meals"])} in {pts[-1]["label"]}">'
             f'{"".join(grid)}<polygon points="{area}" class="area"/><polyline points="{line}" class="line"/>{"".join(dots)}</svg>')
 
 
@@ -223,14 +228,26 @@ def render(text):
     return text
 
 
+def strip_demo(text):
+    """Go-live build: drop every element marked data-demo-only (demo bar, noindex)."""
+    text = re.sub(r"<(meta|link)\b[^>]*\sdata-demo-only[^>]*>\n?", "", text)
+    return re.sub(r"<(\w+)\b[^>]*\sdata-demo-only[^>]*>.*?</\1>\n?", "", text, flags=re.S)
+
+
+def empty(folder):
+    # Empty the folder rather than deleting it: on Windows and OneDrive the folder
+    # itself is often held open, which makes removing it fail.
+    folder.mkdir(exist_ok=True)
+    for child in folder.iterdir():
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
+
+
 def main():
     partial = lambda n: (SRC / "partials" / f"{n}.html").read_text(encoding="utf-8")
     head, header, footer = partial("head"), partial("header"), partial("footer")
-    # Empty site/ rather than deleting it: on Windows and OneDrive the folder itself
-    # is often held open, which makes removing it fail.
-    OUT.mkdir(exist_ok=True)
-    for child in OUT.iterdir():
-        shutil.rmtree(child) if child.is_dir() else child.unlink()
+    head = head.replace('<html lang="en">', f'<html lang="en" data-mode="{"live" if LIVE else "demo"}">')
+    empty(OUT)
+    empty(DRAFTS)
     shutil.copytree(SRC / "assets", OUT / "assets")
     (OUT / "assets" / "data").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "data" / "facts.json").write_text(json.dumps(FACTS, ensure_ascii=False), encoding="utf-8")
@@ -244,14 +261,23 @@ def main():
         body = raw[m.end():] if m else raw
         nav = meta.get("nav", "")
         hdr = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else header
-        html = (head.replace("%TITLE%", meta.get("title", "Roti Bank Foundation"))
+        html = (head.replace("%TITLE%", meta.get("title", "Roti Bank · Roti Foundation Mumbai"))
                     .replace("%DESC%", meta.get("desc", "Mumbai Roti Bank feeds children, patients and families. ₹40 feeds a child a fresh, nutritious meal."))
                     .replace("%BODYCLASS%", meta.get("body", "")))
         html += hdr + "\n<main id=\"main\">\n" + body + "\n</main>\n" + footer
-        (OUT / page.name).write_text(render(html), encoding="utf-8")
-        print("built", page.name)
+        live_page = meta.get("live", True)
+        out = render(strip_demo(html) if LIVE else html)
+        (OUT if live_page else DRAFTS).joinpath(page.name).write_text(out, encoding="utf-8")
+        print("built", page.name, "" if live_page else "(draft, not deployed)")
 
     (OUT / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False}, indent=2), encoding="utf-8")
+    # Same clean URLs on an Apache host (most shared hosting): /give serves give.html
+    (OUT / ".htaccess").write_text(
+        "Options -MultiViews\nRewriteEngine On\n"
+        "RewriteCond %{REQUEST_FILENAME} !-d\nRewriteCond %{REQUEST_FILENAME}.html -f\n"
+        "RewriteRule ^(.+?)/?$ $1.html [L]\nErrorDocument 404 /404.html\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if LIVE else "Disallow: /\n"), encoding="utf-8")
+    print("mode:", "LIVE" if LIVE else "preview (demo)")
 
 
 if __name__ == "__main__":
