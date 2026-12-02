@@ -97,15 +97,36 @@ is not in the fact sheet.
 | 23rd Samaj Shakti Awards, May 2024 | Samachar Issue 63: "honored at Shree Hariharputra Bhajan Samaj's 23rd Samaj Shakti Awards 2024" |
 | Soldierathon 3.0, August 2022 | Samachar Issue 45 |
 
-### Trustees (About page and Home strip)
+### Trustees (About page, Home strip and the /trustees profiles)
 
-All from the "Our Trustees" section of [rotibankfoundation.org/about-us](https://rotibankfoundation.org/about-us/), checked 2 Dec 2026.
+The core facts below are from the "Our Trustees" section of [rotibankfoundation.org/about-us](https://rotibankfoundation.org/about-us/), checked 2 Dec 2026. The fuller profiles on /trustees add the facts in the next table, each from the source named.
 
 | Trustee | Facts used |
 |---|---|
 | Shri D. Sivanandhan, Founder & Managing Trustee | DGP Maharashtra (retired March 2011); Commissioner of Police for Mumbai, Thane and Nagpur; 6 years in the Mumbai Crime Branch; 11 years with the IB and CBI; DIG, Naxal-affected Nagpur region; professor at the University of Madras; co-author of *Chanakya's Seven Secrets of Leadership*; President's Distinguished Service Medal (2000), Meritorious Service Medal (1993), Internal Security Medal (1998). "Managing Trustee" from Samachar Issues 45 and 63. |
 | Mr. Sushil Jiwarajka, Trustee | Chairman, Artheon Group (telecom, renewable energy, industrial batteries, e-commerce); Honorary Consul General of Greece in Mumbai; CMD, Essjay Ericsson Pvt. Ltd. (JV with LM Ericsson, Sweden); founder, OMC Power; mentor to entrepreneurs; member of Central and State Government committees. |
 | Prof. Dr. S. Natarajan, Trustee | Padma Shri, 2013, presented by President Shri Pranab Mukherjee; established Aditya Jyot eye care; third-generation ophthalmologist and vitreo-retinal surgeon; President of all Ocular Trauma Societies; research on blindness prevention. |
+
+#### Added on the /trustees profiles (checked 2 Dec 2026)
+
+| Fact on the page | Source and wording |
+|---|---|
+| Jiwarajka: Chairman, FICCI (WRC), 2000 – 2014 | [empowHER India, advisory board](https://empowherindia.org/about.html): "chairman, FICCI … WRC (2000-March 2014)". The page does not spell out WRC, so neither do we. |
+| Jiwarajka: Chairman, Indo-Arab Chamber of Commerce and Industry, 2005 – 2013 | empowHER India: "(2005-March 2013)" |
+| Jiwarajka: President, Infrastructure & Logistics Federation of India; National Vice-President, Air Passengers Association of India; past President, All India Organisation of Employers; Managing Trustee, Dwarkadas Jiwarajka Memorial Trust; independent director on several boards | empowHER India, same paragraph |
+| Jiwarajka: has funded 60 toilets a year through empowHER India; advisory board member | empowHER India: "has been funding the construction of 60 toilets every year". Written in the past tense on our page because the same bio refers to a 2020 goal, so it may be dated. |
+| Jiwarajka: past President, ICC India | rotibankfoundation.org; [ICC India Executive Committee](https://www.iccindiaonline.org/files/ec.pdf) |
+| Jiwarajka: founded OMC Power; passion for Indian film music | rotibankfoundation.org |
+| Natarajan: Aditya Jyot founded 1990 at Dadar, expanded to Wadala | [Aditya Jyot Eye Hospital](https://www.adityajyoteyehospital.org/meet-our-doctor.html) |
+| Natarajan: M.B.B.S., Madras Medical College, 1980; D.O., University of Madras, 1984; F.R.V.S., Sankara Nethralaya, 1985 | Aditya Jyot (MBBS 1980); [Wikipedia](https://en.wikipedia.org/wiki/Sundaram_Natarajan) (D.O. 1984, F.R.V.S. 1985) |
+| Natarajan: vitreo-retinal surgeon since 1984, from Sankara Nethralaya | [ESASO faculty profile](https://www.esaso.org/faculty/natarajan-s/): "Vitreo-retinal surgeon since 1984 from Sankara Nethralaya days" |
+| Natarajan: President of the International Society of Ocular Trauma, the Asia-Pacific Ophthalmic Trauma Society and the Ocular Trauma Society of India; President, Sankara Nethralaya Alumni | ESASO faculty profile; Wikipedia |
+| Natarajan: Board of Trustees, International Council of Ophthalmology | Wikipedia ("ICO Board of Trustees") |
+| Natarajan: President, All India Ophthalmological Society, 2019 – 2020 | [AIOS circular signed by him as President, 2019](https://www.aios.org/article-194-aios-5point.php); a Feb 2020 AIOS conference report names him President; the 2021 AIOC programme book lists him as Immediate Past President. (ESASO's older profile says Vice President.) |
+| Natarajan: Air Marshal M. S. Boparai Award, Ocular Trauma Society of India, 2011 | Wikipedia awards table (spelt "Bopari" there) |
+| Natarajan: Achievement Award, Asia-Pacific Academy of Ophthalmology | ESASO faculty profile |
+| Natarajan: Managing Trustee, Aditya Jyot Foundation for Twinkling Little Eyes, set up 2005 | ESASO faculty profile ("established in 2005") |
+| Natarajan: free clinic in Dharavi; free camps in Mankhurd and Govandi | Wikipedia |
 
 ---
 
@@ -134,6 +155,7 @@ All from the "Our Trustees" section of [rotibankfoundation.org/about-us](https:/
 | "First Samachar in May 2019" | May 2019 is Issue 6, so earlier issues existed. |
 | Founder page: "Joint Commissioner (Crime) 1998–2001", "DGP from 31 May 2010", "Joint Director, CBI (West Zone)", "60 to 90 minutes", "February 2019" 80G date, "45 to 50 partner NGOs", the launch partners' names, "chapters in Nagpur, Coimbatore, Hyderabad and Chennai" in 2023 | Could not be confirmed from a published source. |
 | "UPI in under a minute", "receipt in minutes", "replies within two working days", "in two minutes" | Service promises Roti Foundation Mumbai has not made. |
+| Trustees page, never published: "27,000 surgeries", Retina Hall of Fame, Gusi Peace Prize "first Indian", "FICCI Western Region Council" | The surgery count appears only in self-published profiles; the other two could not be confirmed; "Western Region Council" was a guess at what "WRC" stands for. |
 
 ---
 
