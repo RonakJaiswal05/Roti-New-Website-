@@ -12,7 +12,7 @@ what gets deployed.
 Pages whose meta says "live": false (work in progress) are built into drafts/
 instead of site/, so they are never deployed. serve.py still shows them locally.
 """
-import html, json, re, shutil, sys
+import html, json, re, shutil, subprocess, sys
 from datetime import date
 from pathlib import Path
 
@@ -22,6 +22,12 @@ LIVE = "--live" in sys.argv
 # Link previews (WhatsApp, LinkedIn, Facebook) need an absolute image address. The Vercel
 # address keeps working after rotibankfoundation.org points at this site, so it is safe either way.
 SHARE_IMAGE = "https://roti-bank-new-website.vercel.app/assets/img/share.jpg"
+# Where the site is served. Canonical tags, og:url, the sitemap, llms.txt and the structured
+# data all use this address. On the day rotibankfoundation.org points at Vercel, change it to
+# "https://rotibankfoundation.org" and rebuild. The Vercel address always answers with a
+# noindex header (see vercel.json below), so search engines only ever index the real domain.
+SITE_URL = "https://roti-bank-new-website.vercel.app"
+VERCEL_HOST = "roti-bank-new-website.vercel.app"
 FACTS = json.loads((SRC / "data" / "facts.json").read_text(encoding="utf-8"))
 F = FACTS["facts"]
 CS = FACTS["cities_source"]
@@ -249,6 +255,233 @@ OLD_PAGES = [
 ]
 
 
+# ---------- search engines and AI assistants ----------
+# Canonical addresses, structured data (schema.org JSON-LD), sitemap.xml and llms.txt.
+# Everything here is read from the pages themselves or from facts.json, so the
+# machine-readable version can never say more than the visible page does.
+
+ORG_ID, SITE_ID, FOUNDER_ID = SITE_URL + "/#org", SITE_URL + "/#website", SITE_URL + "/founder#person"
+PHONE, EMAIL = "+91-86555-80001", "teamrotibank@gmail.com"
+SOCIAL = ["https://www.instagram.com/rotibankfdn/", "https://www.facebook.com/rotibankfoundation", "https://x.com/rotibankindia"]
+PAGE_TYPES = {"about": "AboutPage", "founder": "ProfilePage", "gallery": "ImageGallery", "samachar": "CollectionPage"}
+# Order of pages in llms.txt; any page not listed follows in name order.
+LLMS_ORDER = ["index", "give", "about", "founder", "trustees", "our-work", "impact", "fact-sheet", "samachar", "hunger-watch", "gallery"]
+
+
+def page_url(stem):
+    return SITE_URL + "/" if stem == "index" else f"{SITE_URL}/{stem}"
+
+
+def text_of(fragment):
+    """The visible text of an HTML fragment, on one line."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def last_changed(*paths):
+    """When a page last changed: today if it has uncommitted edits, otherwise its last commit."""
+    today, days = date.today().isoformat(), []
+    for p in paths:
+        rel = p.relative_to(ROOT).as_posix()
+        def git(*args):
+            return subprocess.run(["git", *args, "--", rel], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+        try:
+            days.append(today if git("status", "--porcelain") else (git("log", "-1", "--format=%cs") or today))
+        except (OSError, subprocess.SubprocessError):
+            days.append(today)
+    return max(days)
+
+
+def org_node():
+    cities = FACTS["cities"]
+    return {
+        "@type": "NGO", "@id": ORG_ID,
+        "name": "Roti Foundation Mumbai",
+        "alternateName": ["Roti Bank", "Mumbai Roti Bank"],
+        "url": SITE_URL + "/",
+        "logo": {"@type": "ImageObject", "url": SITE_URL + "/assets/img/logo.webp"},
+        "image": SHARE_IMAGE,
+        "description": ("Roti Foundation Mumbai (Roti Bank) is a public charitable trust founded in Mumbai in December 2017. "
+                        "It cooks fresh, nutritious meals in its own kitchen for school children and hospital patients, "
+                        f"and has served {fmt('meals_served')} meals in {fmt('cities')} cities ({F['meals_served']['as_of']})."),
+        "foundingDate": "2017-12-23",
+        "foundingLocation": {"@type": "Place", "name": "Mumbai, Maharashtra, India"},
+        "founder": {"@type": "Person", "@id": FOUNDER_ID, "name": "D. Sivanandhan"},
+        "telephone": PHONE,
+        "email": EMAIL,
+        "address": {"@type": "PostalAddress", "streetAddress": "1701, One World Centre, Tower 2B, Floor 17, Elphinstone Road",
+                    "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "postalCode": "400013", "addressCountry": "IN"},
+        "contactPoint": {"@type": "ContactPoint", "contactType": "donor support", "telephone": PHONE, "email": EMAIL, "areaServed": "IN"},
+        "areaServed": [{"@type": "City", "name": c["name"], "containedInPlace": {"@type": "State", "name": c["state"]}} for c in cities],
+        "identifier": [
+            {"@type": "PropertyValue", "propertyID": "Public charitable trust registration, Charity Commissioner, Greater Mumbai", "value": fmt("trust_reg")},
+            {"@type": "PropertyValue", "propertyID": "80G approval URN", "value": fmt("g80_urn")},
+            {"@type": "PropertyValue", "propertyID": "12A registration URN", "value": fmt("g12a_urn")},
+            {"@type": "PropertyValue", "propertyID": "CSR-1 registration, Ministry of Corporate Affairs", "value": fmt("csr1")},
+        ],
+        "knowsAbout": ["School meals", "Child nutrition", "Hunger relief", "Food donation"],
+        "potentialAction": {"@type": "DonateAction", "name": "Give", "target": SITE_URL + "/give", "recipient": {"@id": ORG_ID}},
+        "sameAs": SOCIAL,
+    }
+
+
+def website_node():
+    return {"@type": "WebSite", "@id": SITE_ID, "url": SITE_URL + "/", "name": "Roti Foundation Mumbai",
+            "alternateName": "Roti Bank", "publisher": {"@id": ORG_ID}, "inLanguage": "en-IN"}
+
+
+def people():
+    """The trustees as schema.org Person entries, read from the trustees page so they say exactly what it says."""
+    raw = (SRC / "pages" / "trustees.html").read_text(encoding="utf-8")
+    out = {}
+    for sec in re.finditer(r'<section class="tp\b[^"]*" id="([a-z-]+)".*?</section>', raw, re.S):
+        block, pid = sec.group(0), sec.group(1)
+        h2 = re.search(r"<h2[^>]*>(.*?)</h2>", block, re.S).group(1)
+        suffix = re.search(r"<span>(.*?)</span>", h2)
+        full = text_of(re.sub(r"<span>.*?</span>", "", h2))
+        prefix = re.match(r"(Shri|Smt\.|Mr\.|Mrs\.|Ms\.|Prof\. Dr\.|Dr\.|Prof\.)\s+", full)
+        role = text_of(re.search(r'<p class="tp-role">(.*?)</p>', block, re.S).group(1))
+        founder = pid == "d-sivanandhan"
+        honours = re.search(r'<ul class="tp-honours">(.*?)</ul>', block, re.S)
+        person = {
+            "@type": "Person",
+            "@id": FOUNDER_ID if founder else f"{SITE_URL}/trustees#{pid}",
+            "name": full[prefix.end():] if prefix else full,
+            "honorificPrefix": prefix.group(1) if prefix else None,
+            "honorificSuffix": text_of(suffix.group(1)) if suffix else None,
+            "jobTitle": f"{role}, Roti Foundation Mumbai",
+            "description": text_of(re.search(r'<p class="tp-intro">(.*?)</p>', block, re.S).group(1)),
+            "image": SITE_URL + re.search(r'<img class="tp-photo" src="([^"]+)"', block).group(1),
+            "url": SITE_URL + "/founder" if founder else f"{SITE_URL}/trustees#{pid}",
+            "affiliation": {"@id": ORG_ID},
+            "award": [text_of(li) for li in re.findall(r"<li>(.*?)</li>", honours.group(1) if honours else "", re.S)
+                      if re.search(r"Medal|Padma", li)],
+            "sameAs": re.findall(r'href="(https://en\.wikipedia\.org/[^"]+)"', block),
+        }
+        out[pid] = {k: v for k, v in person.items() if v}
+    return out
+
+
+PEOPLE = people()
+
+
+def breadcrumb(page_html, url):
+    m = re.search(r'<p class="crumbs">(.*?)</p>', page_html, re.S)
+    if not m:
+        return None
+    links = re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', m.group(1), re.S)
+    here = text_of(m.group(1).rsplit("</a>", 1)[-1]).strip(" /")
+    items = [(text_of(name), SITE_URL + ("/" if href == "/" else href)) for href, name in links] + [(here, url)]
+    return {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+            "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
+
+
+def faq(page_html):
+    """Every question in a .faq block, as schema.org Question entries."""
+    return [{"@type": "Question", "name": text_of(q), "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}}
+            for block in re.findall(r'<div class="faq">(.*?)</div>', page_html, re.S)
+            for q, a in re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", block, re.S)]
+
+
+def structured_data(stem, title, desc, page_html, modified):
+    graph = [org_node(), website_node()]
+    if stem == "404":
+        return graph
+    url = page_url(stem)
+    pg = {"@type": PAGE_TYPES.get(stem, "WebPage"), "@id": url + "#webpage", "url": url, "name": title,
+          "description": desc, "isPartOf": {"@id": SITE_ID}, "inLanguage": "en-IN", "dateModified": modified}
+    if stem in ("index", "about"):
+        pg["about"] = {"@id": ORG_ID}
+    crumbs = breadcrumb(page_html, url)
+    if crumbs:
+        pg["breadcrumb"] = {"@id": crumbs["@id"]}
+        graph.append(crumbs)
+    questions = faq(page_html)
+    if questions:
+        pg["@type"] = [pg["@type"], "FAQPage"]
+        pg["mainEntity"] = questions
+    if stem == "founder":
+        graph.append(PEOPLE["d-sivanandhan"])
+        pg["mainEntity"] = {"@id": FOUNDER_ID}
+    if stem == "trustees":
+        graph += PEOPLE.values()
+        pg["about"] = [{"@id": p["@id"]} for p in PEOPLE.values()]
+    if stem == "samachar":
+        graph.append({"@type": "Periodical", "@id": url + "#periodical", "name": "Roti Bank Samachar", "url": url,
+                      "description": "The monthly newsletter of Roti Foundation Mumbai, with the meals counter, the schools, the kitchen and the donors.",
+                      "publisher": {"@id": ORG_ID}})
+    graph.append(pg)
+    return graph
+
+
+def jsonld(graph):
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return data.replace("</", "<\\/")
+
+
+def sitemap(entries):
+    rows = "".join(f"  <url><loc>{url}</loc><lastmod>{day}</lastmod></url>\n" for url, day in entries)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + rows + "</urlset>\n")
+
+
+def llms_txt(pages):
+    """A plain-text brief for AI assistants (the llms.txt convention), written from the fact sheet."""
+    def fact(text, key):
+        return f"- {text} (source: {src_line(key)})"
+    order = {s: i for i, s in enumerate(LLMS_ORDER)}
+    listed = sorted(pages, key=lambda p: (order.get(p[0], len(order)), p[0]))
+    cities = ", ".join(c["name"] for c in FACTS["cities"])
+    lines = [
+        "# Roti Foundation Mumbai (Roti Bank)",
+        "",
+        "> Roti Foundation Mumbai, known as Roti Bank, is a public charitable trust in Mumbai, India. Shri D. Sivanandhan, "
+        "IPS (Retd.), former Director General of Police, Maharashtra, founded it in December 2017. It cooks fresh, nutritious "
+        f"meals in its own kitchen for school children and hospital patients. {fmt('meal_cost')} feeds a child a meal.",
+        "",
+        f"Every figure below is on the foundation's fact sheet ({SITE_URL}/fact-sheet) with its source and date. "
+        f"Current edition: {FACTS['edition']}. Meals totals are published each month in the Roti Bank Samachar.",
+        "",
+        "## Key facts",
+        fact(f"{fmt('meals_served')} meals served since December 2017", "meals_served"),
+        fact(f"{fmt('children_daily')} school children fed every school day, in {fmt('schools')} Mumbai schools", "children_daily"),
+        fact(f"{fmt('hospital_daily')} patients fed every day", "hospital_daily"),
+        fact(f"{fmt('kitchen_daily')} meals cooked in the Mumbai kitchen every day", "kitchen_daily"),
+        fact(f"{fmt('meal_cost')} is the cost of one nutritious meal for a child", "meal_cost"),
+        fact(f"Meals served in {fmt('cities')} cities across {fmt('states')} states: {cities}", "cities"),
+        f"- Every meal has been cooked in the foundation's own kitchen since {fmt('own_kitchen')}",
+        "",
+        "## Giving",
+        f"- Donate online at {SITE_URL}/give by UPI, card or net banking. Any amount is welcome.",
+        "- Donations are eligible for tax deduction under Section 80G. An 80G receipt is emailed for every gift, "
+        "so donors give their full name, PAN and address at checkout.",
+        f"- Companies can fund meals through CSR: ₹1 lakh funds {fmt('lakh_meals')} meals and ₹1 crore funds {fmt('crore_meals')} meals.",
+        f"- Rations and volunteering: call {PHONE.replace('-', ' ')} or write to {EMAIL}.",
+        "",
+        "## Registrations",
+        f"- Public charitable trust: {fmt('trust_reg')}, Charity Commissioner, Greater Mumbai",
+        f"- 80G approval: URN {fmt('g80_urn')}",
+        f"- 12A registration: URN {fmt('g12a_urn')}",
+        f"- CSR-1 registration: {fmt('csr1')}, Ministry of Corporate Affairs",
+        "",
+        "## Pages",
+    ]
+    for stem, title, desc in listed:
+        name = re.sub(r"\s*·\s*Roti Foundation Mumbai$", "", title) if stem != "index" else "Home"
+        lines.append(f"- [{name}]({page_url(stem)}): {desc}")
+    lines += [
+        "",
+        "## Contact",
+        f"- Phone: {PHONE.replace('-', ' ')}",
+        f"- Email: {EMAIL}",
+        "- Address: 1701, One World Centre, Tower 2B, Floor 17, Elphinstone Road, Mumbai 400013, India",
+        "- Instagram: " + SOCIAL[0],
+        "- Facebook: " + SOCIAL[1],
+        "- X: " + SOCIAL[2],
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def empty(folder):
     # Empty the folder rather than deleting it: on Windows and OneDrive the folder
     # itself is often held open, which makes removing it fail.
@@ -265,10 +498,13 @@ def main():
     empty(DRAFTS)
     shutil.copytree(SRC / "assets", OUT / "assets")
     (OUT / "assets" / "data").mkdir(parents=True, exist_ok=True)
-    (OUT / "assets" / "data" / "facts.json").write_text(json.dumps(FACTS, ensure_ascii=False), encoding="utf-8")
+    # The public copy leaves out internal notes (the approval status and the file's own description).
+    public = {k: v for k, v in FACTS.items() if k not in ("status", "_about")}
+    (OUT / "assets" / "data" / "facts.json").write_text(json.dumps(public, ensure_ascii=False), encoding="utf-8")
     i18n = OUT / "assets" / "js" / "i18n.js"
     i18n.write_text(render(i18n.read_text(encoding="utf-8")), encoding="utf-8")
 
+    indexed, listed = [], []  # (url, last changed) for sitemap.xml; (page, title, description) for llms.txt
     for page in sorted((SRC / "pages").glob("*.html")):
         raw = page.read_text(encoding="utf-8")
         m = re.match(r"\s*<!--(\{.*?\})-->\s*", raw, re.S)
@@ -276,13 +512,29 @@ def main():
         body = raw[m.end():] if m else raw
         nav = meta.get("nav", "")
         hdr = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else header
-        html = (head.replace("%TITLE%", meta.get("title", "Roti Bank · Roti Foundation Mumbai"))
-                    .replace("%DESC%", meta.get("desc", "Mumbai Roti Bank feeds children, patients and families. ₹40 feeds a child a fresh, nutritious meal."))
+        stem = page.stem
+        title = meta.get("title", "Roti Bank · Roti Foundation Mumbai")
+        desc = meta.get("desc", "Mumbai Roti Bank feeds children, patients and families. ₹40 feeds a child a fresh, nutritious meal.")
+        page_head = head
+        if stem == "404":
+            # An error page has no canonical address and is never indexed.
+            page_head = re.sub(r'<link rel="canonical"[^>]*>\n<meta property="og:url"[^>]*>\n', "", page_head)
+            page_head = page_head.replace('<meta name="robots" content="noindex, nofollow" data-demo-only>\n', "")
+            page_head = page_head.replace('<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"', 1)
+        html = (page_head.replace("%TITLE%", title)
+                    .replace("%DESC%", desc)
+                    .replace("%CANONICAL%", page_url(stem))
                     .replace("%BODYCLASS%", meta.get("body", ""))
                     .replace("%OGIMAGE%", SHARE_IMAGE))
         html += hdr + "\n<main id=\"main\">\n" + body + "\n</main>\n" + footer
         live_page = meta.get("live", True)
         out = render(strip_demo(html) if LIVE else html)
+        title, desc = render(title), render(desc)
+        modified = last_changed(page, SRC / "data" / "facts.json")
+        out = out.replace("%JSONLD%", jsonld(structured_data(stem, title, desc, out, modified)))
+        if live_page and stem != "404":
+            indexed.append((page_url(stem), modified))
+            listed.append((stem, title, desc))
         (OUT if live_page else DRAFTS).joinpath(page.name).write_text(out, encoding="utf-8")
         print("built", page.name, "" if live_page else "(draft, not deployed)")
 
@@ -291,15 +543,25 @@ def main():
     if (SRC / "wp-content").is_dir():
         shutil.copytree(SRC / "wp-content", OUT / "wp-content")
 
-    (OUT / "vercel.json").write_text(json.dumps(
-        {"cleanUrls": True, "trailingSlash": False, "redirects": OLD_PAGES}, indent=2), encoding="utf-8")
+    # The Vercel address answers with a noindex header, so only the real domain is ever indexed.
+    # Vercel reads the vercel.json at the project root; the copy in site/ travels with the files.
+    config = {"cleanUrls": True, "trailingSlash": False, "redirects": OLD_PAGES,
+              "headers": [{"source": "/(.*)", "has": [{"type": "host", "value": VERCEL_HOST}],
+                           "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}
+    (OUT / "vercel.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+    (ROOT / "vercel.json").write_text(json.dumps({"outputDirectory": "site", **config}, indent=2) + "\n", encoding="utf-8")
     # Same clean URLs on an Apache host (most shared hosting): /give serves give.html
     (OUT / ".htaccess").write_text(
         "Options -MultiViews\nRewriteEngine On\n"
         + "".join(f"RewriteRule ^{r['source'].strip('/')}/?$ {r['destination']} [R=301,L]\n" for r in OLD_PAGES)
         + "RewriteCond %{REQUEST_FILENAME} !-d\nRewriteCond %{REQUEST_FILENAME}.html -f\n"
         "RewriteRule ^(.+?)/?$ $1.html [L]\nErrorDocument 404 /404.html\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if LIVE else "Disallow: /\n"), encoding="utf-8")
+    # One rule for every crawler, AI search included. The preview build stays out of search entirely.
+    robots = (f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n" if LIVE
+              else "User-agent: *\nDisallow: /\n")
+    (OUT / "robots.txt").write_text(robots, encoding="utf-8")
+    (OUT / "sitemap.xml").write_text(sitemap(indexed), encoding="utf-8")
+    (OUT / "llms.txt").write_text(llms_txt(listed), encoding="utf-8")
     print("mode:", "LIVE" if LIVE else "preview (demo)")
 
 

@@ -24,7 +24,29 @@ account) are built into `drafts/` instead. They are never deployed, and
 1. Finish the Razorpay set-up in [docs/razorpay-integration.md](docs/razorpay-integration.md)
    (keys go into Vercel's environment variables, never into these files).
 2. `python build.py --live`, then commit and push.
-3. Point the domain at the Vercel project.
+3. Point the domain at the Vercel project. Then set `SITE_URL` in `build.py` to
+   `https://rotibankfoundation.org`, rebuild with `--live` and push, so canonical tags,
+   the sitemap, `llms.txt` and the structured data all name the real domain.
+
+## Search engines and AI assistants
+
+The build writes everything search engines and AI assistants read, from the pages
+and the fact sheet, so it always matches what visitors see:
+
+- a canonical address and share tags on every page, and `noindex` on the 404 page;
+- schema.org structured data: the foundation (registrations, cities, contact,
+  donate action), breadcrumbs, the founder and trustees, the Samachar, and the
+  questions on About and Give as an FAQ;
+- `sitemap.xml`, `robots.txt` (open to every crawler in the go-live build, closed in
+  the preview build) and `llms.txt`, a plain-text brief for AI assistants.
+
+The `roti-bank-new-website.vercel.app` address always answers with a `noindex` header
+(set in `vercel.json`), so search engines only ever index rotibankfoundation.org.
+
+After the domain moves: verify the site in Google Search Console and Bing Webmaster
+Tools, submit `https://rotibankfoundation.org/sitemap.xml` to both, submit the home
+page at search.brave.com/submit-url, and update the Google Business Profile's
+website link.
 
 Old WordPress addresses keep working: `/donations` (printed in the Samachar and its QR
 code), `/about-us`, `/our-activities`, `/do-your-bit`, `/roti-samachar` and `/contact-us`
