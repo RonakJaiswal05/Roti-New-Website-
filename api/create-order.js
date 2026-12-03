@@ -8,7 +8,8 @@
 //   RAZORPAY_KEY_SECRET   the matching secret (never put this in the website files)
 //   MAX_DONATION_INR      optional, largest single online gift (default 1000000)
 
-const MEAL = 40;
+const MEAL = 40;     // one meal, for the "meals" note on the order
+const MIN_GIFT = 1;  // any amount; ₹1 is the smallest payment Razorpay takes
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const clip = (v, n = 250) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
@@ -22,7 +23,7 @@ export async function POST(request) {
 
   const max = Number(process.env.MAX_DONATION_INR) || 1000000;
   const amount = Math.round(Number(d.amount));
-  if (!Number.isFinite(amount) || amount < MEAL || amount > max) return json({ error: `Amount must be between ₹${MEAL} and ₹${max}.` }, 400);
+  if (!Number.isFinite(amount) || amount < MIN_GIFT || amount > max) return json({ error: `Amount must be between ₹${MIN_GIFT} and ₹${max}.` }, 400);
   const pan = clip(d.pan, 10).toUpperCase();
   if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) return json({ error: "Check the PAN." }, 400);
   const phone = clip(d.phone, 10);

@@ -3,7 +3,8 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const MEAL = 40;
+  const MEAL = 40;     // one meal; used to show what a gift becomes, not as a minimum
+  const MIN_GIFT = 1;  // any amount is welcome; ₹1 is the smallest payment Razorpay takes
   const inr = n => Math.round(n).toLocaleString("en-IN");
   const intl = n => Math.round(n).toLocaleString("en-US");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -143,8 +144,9 @@
       if (input && !fromInput) input.value = state.amount ? inr(state.amount) : "";
       if (freqIn) freqIn.value = state.freq;
       const kidsTxt = `${inr(kids)} ${kids === 1 ? t("calc.child") : t("calc.children")}`;
-      if (out("children")) out("children").textContent = kids ? kidsTxt : "—";
-      if (out("line")) out("line").textContent = kids === 0 ? t("calc.min")
+      if (out("children")) out("children").textContent = kids ? kidsTxt : state.amount ? t("calc.part") : "—";
+      if (out("line")) out("line").textContent = !state.amount ? t("calc.min")
+        : kids === 0 ? t("calc.part_line")
         : state.freq === "monthly" ? t("calc.line_monthly", { meals: inr(kids * 12) }) : t("calc.line_once");
       if (out("cta")) out("cta").textContent = t(state.freq === "monthly" ? "calc.give_m" : "calc.give", { amt: inr(state.amount) });
       plates($(".plates", root), kids, 20);
@@ -159,7 +161,7 @@
       render(true);
     });
     root.addEventListener("submit", e => {
-      if (state.amount < MEAL) { e.preventDefault(); toast(t("calc.min")); input?.focus(); return; }
+      if (state.amount < MIN_GIFT) { e.preventDefault(); toast(t("calc.min")); input?.focus(); return; }
       if (root.getAttribute("action")) {
         e.preventDefault();
         location.href = `${root.getAttribute("action")}?amount=${state.amount}`;
@@ -190,8 +192,9 @@
     let last = { amount: 1000, freq: "once", kids: 25, kidsTxt: "25 children" };
     gf.addEventListener("calc:change", e => {
       last = e.detail;
-      sum("kids").textContent = inr(last.kids);
-      sum("kids-l").textContent = `${last.kids === 1 ? "child" : "children"} get a fresh, nutritious meal today`;
+      // Under ₹40 there is no whole meal to count, so show the amount and what it goes towards.
+      sum("kids").textContent = last.kids ? inr(last.kids) : "₹" + inr(last.amount);
+      sum("kids-l").textContent = last.kids ? `${last.kids === 1 ? "child" : "children"} get a fresh, nutritious meal today` : t("calc.part_line");
       sum("amount").textContent = "₹" + inr(last.amount);
       sum("total").textContent = "₹" + inr(last.amount);
       plates(sum("plates"), last.kids, 60);
@@ -254,12 +257,12 @@
     const thankYou = (ref, d) => {
       const first = d.name.split(/\s+/)[0];
       const kidsWord = `${inr(last.kids)} ${last.kids === 1 ? t("calc.child") : t("calc.children")}`;
-      const msg = t("give.thanks_once", { kids: kidsWord });
+      const msg = last.kids ? t("give.thanks_once", { kids: kidsWord }) : t("give.thanks_part");
       $("[data-r=thanks]").innerHTML = `${first.replace(/[<>&"]/g, "")}, ` + (lang === "en" ? msg.charAt(0).toLowerCase() + msg.slice(1) : msg);
       $("[data-r=name]").textContent = d.name;
       $("[data-r=email]").textContent = d.email;
       $("[data-r=amount]").textContent = "₹" + inr(d.amount);
-      $("[data-r=meals]").textContent = inr(last.kids) + " meals";
+      $("[data-r=meals]").textContent = last.kids ? inr(last.kids) + (last.kids === 1 ? " meal" : " meals") : t("calc.part");
       $("[data-r=date]").textContent = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
       $("[data-r=no]").textContent = ref;
       $("#give-flow").hidden = true;
@@ -298,7 +301,7 @@
         amount: order.amount,
         currency: order.currency || "INR",
         name: "Roti Foundation Mumbai",
-        description: `${inr(last.kids)} ${last.kids === 1 ? "meal" : "meals"} · Roti Bank`,
+        description: last.kids ? `${inr(last.kids)} ${last.kids === 1 ? "meal" : "meals"} · Roti Bank` : "Towards a child’s meal · Roti Bank",
         image: location.origin + "/assets/img/logo.webp",
         prefill: { name: d.name, email: d.email, contact: "+91" + d.phone },
         notes: { purpose: "Donation" },
@@ -351,7 +354,7 @@
         toast(msg);
         el?.focus();
       };
-      if (last.amount < MEAL) return stop($("input[name=amount]", gf), t("calc.min"));
+      if (last.amount < MIN_GIFT) return stop($("input[name=amount]", gf), t("calc.min"));
       if (nm.value.trim().split(/\s+/).length < 2) return stop(nm, "Please enter your full name, as on your PAN");
       if (!/^[6-9]\d{9}$/.test(mob.value)) return stop(mob, "Please add a valid 10-digit mobile number");
       if (!EMAIL_RE.test(email.value.trim())) return stop(email, "Please add your email, so we can send your 80G receipt");
