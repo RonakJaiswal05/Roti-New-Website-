@@ -365,7 +365,9 @@ html[lang="hi"] .eyebrow, html[lang="mr"] .eyebrow { letter-spacing: .02em; font
 .field textarea { min-height: 96px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 4px var(--blue-50); }
 .field .hint { font-size: .78rem; color: var(--muted); margin-top: 5px; }
-.field.invalid input { border-color: var(--red); }
+.field.invalid input, .field.invalid textarea, .field.invalid select { border-color: var(--red); }
+.check.invalid input { outline: 2px solid var(--red); outline-offset: 2px; }
+.check.invalid .fine { color: var(--red); }
 .field.invalid .hint { color: var(--red); }
 .field.valid input { border-color: var(--green); }
 .inline-btn { display: flex; gap: 8px; }
@@ -382,8 +384,8 @@ html[lang="hi"] .eyebrow, html[lang="mr"] .eyebrow { letter-spacing: .02em; font
 .gstep-h h2 { font-size: 1.5rem; margin: 0; }
 .gstep-h p { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
 .gstep .chips { grid-template-columns: repeat(4, 1fr); }
-.occasion { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 18px; }
-.occasion-fields { margin-top: 14px; }
+.gstep .consent { margin: 22px 0 18px; }
+.gstep textarea { min-height: 76px; }
 .pay-methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
 .pay-methods label { position: relative; cursor: pointer; }
 .pay-methods input { position: absolute; opacity: 0; }
@@ -839,10 +841,6 @@ html[lang="hi"] .eyebrow, html[lang="mr"] .eyebrow { letter-spacing: .02em; font
 /* photo strip on the home page */
 .strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
 .strip-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 0; }
-.photo-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 28%); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gutter) 12px; scrollbar-width: thin; max-width: 1400px; margin: 0 auto; }
-.photo-strip figure { margin: 0; scroll-snap-align: start; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; background: var(--atta-2); }
-.photo-strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.photo-strip figure:hover img { transform: scale(1.04); }
 
 /* gallery page */
 .gal-filters button { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 9px 16px; font-weight: 500; font-size: .9rem; cursor: pointer; }
@@ -871,8 +869,6 @@ html[lang="hi"] .eyebrow, html[lang="mr"] .eyebrow { letter-spacing: .02em; font
   .home .map-wrap { max-width: 340px; }
   .india-map .cn { font-size: 17px; }
   .india-map .cm { display: none; }
-  .home .photo-strip-sec { display: none; }
-  .photo-strip { grid-auto-columns: 78%; }
   .gallery { columns: 2 150px; column-gap: 10px; }
   .gallery figure { margin-bottom: 10px; }
   .gallery figcaption { display: none; }
@@ -1205,3 +1201,42 @@ h1, h2, h3 { text-wrap: balance; }
 a, button, input, select, textarea, label, summary { touch-action: manipulation; }
 html { -webkit-tap-highlight-color: rgba(36, 83, 224, .14); }
 .field select { background-color: var(--paper); color: var(--ink); }
+
+/* ---------- Moments mosaic (Home): one lead photo + five, each linking to its Samachar issue ---------- */
+.moments-sub { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+.moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(170px, 16vw, 232px); gap: 14px; }
+.mo { position: relative; display: block; border-radius: var(--r); overflow: hidden; background: var(--atta-2); color: #fff; text-decoration: none; isolation: isolate; }
+.mo-lead { grid-column: span 2; grid-row: span 2; }
+.mo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.mo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 23, 48, .86) 0%, rgba(14, 23, 48, .45) 40%, rgba(14, 23, 48, 0) 68%); }
+.mo-cap { position: absolute; inset: auto 0 0 0; z-index: 1; display: grid; gap: 5px; padding: 16px 18px; font-size: .9rem; line-height: 1.4; text-wrap: pretty; }
+.mo-cap small { font-size: .7rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--saffron); }
+.mo-lead .mo-cap { padding: 26px 30px; max-width: 40ch; }
+.mo-lead::after { background: linear-gradient(to top, rgba(14, 23, 48, .9) 0%, rgba(14, 23, 48, .55) 34%, rgba(14, 23, 48, 0) 62%); }
+.mo-cap em { font-style: normal; font-size: .86rem; color: rgba(255, 255, 255, .82); }
+.mo-lead .mo-cap > span { font-family: var(--font-d); font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.25; letter-spacing: -.01em; }
+.mo:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+@media (hover: hover) { .mo:hover img { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .mo img { transition: none; } }
+@media (max-width: 860px) {
+  .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 200px; }
+  .mo:last-child { grid-column: span 2; }
+}
+@media (max-width: 640px) {
+  .moments { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; }
+  .mo-lead { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3.3; }
+  .mo-lead .mo-cap { padding: 18px; }
+  .mo:last-child { grid-column: auto; }
+  .mo:not(.mo-lead) { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 12px 8px 8px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); }
+  .mo:not(.mo-lead) img { position: static; width: 108px; height: 88px; border-radius: 10px; }
+  .mo:not(.mo-lead)::after { content: none; }
+  .mo:not(.mo-lead) .mo-cap { position: static; padding: 0; font-size: .86rem; color: var(--ink-2); }
+  .mo:not(.mo-lead) .mo-cap small { color: var(--blue); }
+  .strip-head { flex-wrap: wrap; }
+}
+.docs-h { font: 600 .78rem/1.2 var(--font-b); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+/* Registration cards: long URNs must wrap on the narrowest phones */
+.doc > div { min-width: 0; }
+.doc span { overflow-wrap: anywhere; }
+.doc .pill { white-space: nowrap; flex-shrink: 0; overflow-wrap: normal; }
+@media (max-width: 400px) { .docs.docs-4 .doc i { display: none; } }

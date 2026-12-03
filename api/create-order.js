@@ -34,7 +34,6 @@ export async function POST(request) {
 
   // Razorpay allows up to 15 notes of up to 256 characters each.
   const notes = { purpose: "Donation", donor_name: name, pan, email, phone, address, meals: String(Math.floor(amount / MEAL)) };
-  if (d.occasion) notes.occasion = clip(d.occasion);
 
   const r = await fetch("https://api.razorpay.com/v1/orders", {
     method: "POST",

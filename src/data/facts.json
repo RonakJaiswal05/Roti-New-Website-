@@ -52,7 +52,7 @@
       "label": "school children fed every day",
       "as_of": "Jun 2026",
       "source": "Roti Bank Samachar, Issue 88",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
+      "url": "/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "schools": {
@@ -61,7 +61,7 @@
       "label": "schools in Mumbai",
       "as_of": "Jun 2026",
       "source": "Roti Bank Samachar, Issue 88",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
+      "url": "/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "hospital_daily": {
@@ -69,7 +69,7 @@
       "label": "patients fed every day",
       "as_of": "Jun 2026",
       "source": "Roti Bank Samachar, Issue 88",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
+      "url": "/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "mumbai_month": {
@@ -77,15 +77,15 @@
       "label": "meals served in Mumbai in June 2026",
       "as_of": "Jun 2026",
       "source": "Roti Bank Samachar, Issue 88",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
+      "url": "/wp-content/uploads/2026/07/Roti-Bank-Samachar-June-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "kitchen_daily": {
-      "value": "~15,000",
+      "value": "Nearly 15,000",
       "label": "meals cooked in our Mumbai kitchen every day (nearly 15,000)",
       "as_of": "Mar 2026",
       "source": "Roti Bank Samachar, Issue 85",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/07/Roti-Bank-Samachar-March-2026.pdf",
+      "url": "/wp-content/uploads/2026/07/Roti-Bank-Samachar-March-2026.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "meal_cost": {
@@ -94,7 +94,7 @@
       "label": "cost of a nutritious meal for a child",
       "as_of": "Dec 2025",
       "source": "Roti Bank Samachar, Issue 82",
-      "url": "https://rotibankfoundation.org/wp-content/uploads/2026/01/Roti-Bank-Samachar-December-2025_compressed.pdf",
+      "url": "/wp-content/uploads/2026/01/Roti-Bank-Samachar-December-2025_compressed.pdf",
       "group": "Roti Foundation Mumbai"
     },
     "cities": {
@@ -249,18 +249,34 @@
     },
     "csr1": {
       "value": "CSR00006332",
-      "label": "CSR-1 registration number",
-      "as_of": "Nov 2026",
-      "source": "Roti Bank Samachar, Issue 93",
-      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
+      "label": "CSR-1 registration number (Ministry of Corporate Affairs)",
+      "as_of": "20 May 2021",
+      "source": "Registrar of Companies, approval letter for Form CSR-1, 20 May 2021",
+      "url": "/assets/docs/csr-1-registration.pdf",
       "group": "Registrations"
     },
     "g80_urn": {
-      "value": "AADTR4438GF20217",
-      "label": "80G registration, unique registration number (URN)",
-      "as_of": "Nov 2026",
-      "source": "Roti Bank Samachar, Issue 93",
-      "url": "/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf",
+      "value": "AADTR4438G25MB02",
+      "label": "80G approval, unique registration number (URN), assessment years 2027-28 to 2031-32",
+      "as_of": "29 Mar 2026",
+      "source": "Form 10AD, CIT (Exemptions) Mumbai, 29 March 2026",
+      "url": "/assets/docs/80g-registration.pdf",
+      "group": "Registrations"
+    },
+    "g12a_urn": {
+      "value": "AADTR4438G25MB01",
+      "label": "12AB registration, unique registration number (URN), assessment years 2027-28 to 2031-32",
+      "as_of": "29 Mar 2026",
+      "source": "Form 10AD, CIT (Exemptions) Mumbai, 29 March 2026",
+      "url": "/assets/docs/12a-registration.pdf",
+      "group": "Registrations"
+    },
+    "trust_reg": {
+      "value": "E-34021 (M)",
+      "label": "public trust registration number, Charity Commissioner, Greater Mumbai Region",
+      "as_of": "2018",
+      "source": "Certificate of registration, Assistant Charity Commissioner, Greater Mumbai Region",
+      "url": "/assets/docs/registration-certificate.pdf",
       "group": "Registrations"
     }
   },
@@ -414,10 +430,28 @@
       "source": "Samachar Issue 88"
     },
     {
+      "date": "2026-07",
+      "label": "Jul 2026",
+      "meals": 28882925,
+      "source": "Samachar Issue 89 (cover)"
+    },
+    {
+      "date": "2026-08",
+      "label": "Aug 2026",
+      "meals": 29824510,
+      "source": "Samachar Issue 90"
+    },
+    {
+      "date": "2026-09",
+      "label": "Sep 2026",
+      "meals": 30455813,
+      "source": "Samachar Issue 91"
+    },
+    {
       "date": "2026-10",
       "label": "Oct 2026",
       "meals": 31192568,
-      "source": "Samachar Issue 92 (total as printed in Issue 93)"
+      "source": "Samachar Issue 92"
     },
     {
       "date": "2026-11",

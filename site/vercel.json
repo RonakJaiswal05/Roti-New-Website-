@@ -1,4 +1,36 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/donations",
+      "destination": "/give",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/our-activities",
+      "destination": "/our-work",
+      "permanent": true
+    },
+    {
+      "source": "/do-your-bit",
+      "destination": "/give",
+      "permanent": true
+    },
+    {
+      "source": "/roti-samachar",
+      "destination": "/samachar",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/about#contact",
+      "permanent": true
+    }
+  ]
 }

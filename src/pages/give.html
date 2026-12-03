@@ -4,7 +4,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> / Give</p>
     <h1 data-i18n-html="give.h1">How many <em>children</em> will you feed today?</h1>
-    <p class="lede" data-i18n="give.lede">One page, three steps. Donations to Roti Foundation Mumbai are eligible for tax deduction under Section 80G.</p>
+    <p class="lede" data-i18n="give.lede">Two short steps. Donations to Roti Foundation Mumbai are eligible for tax deduction under Section 80G.</p>
   </div>
 </section>
 
@@ -28,51 +28,28 @@
             <p><strong data-out="children">25 children</strong><span data-out="line">get a fresh, nutritious meal today</span></p>
           </div>
           <input type="hidden" name="freq" value="once">
-          <p class="fine" style="margin:0">Bigger gifts: <b>{{fact:school_day}}</b> feeds an average school of about {{fact:school_avg}} children for a day. <a href="#faq-csr">Giving as a company?</a></p>
-
-          <div class="occasion">
-            <label class="check"><input type="checkbox" id="occ-toggle"> <span><b>Dedicate these meals to an occasion</b><br><span class="fine">A birthday, an anniversary, or in memory of someone.</span></span></label>
-            <div class="occasion-fields" id="occ-fields" hidden>
-              <div class="form-row">
-                <div class="field"><label for="occ-type">Occasion</label><select id="occ-type" name="occasion"><option>Birthday</option><option>Anniversary</option><option>In memory of</option><option>Festival</option><option>Other</option></select></div>
-                <div class="field"><label for="occ-date">Date</label><input id="occ-date" name="occasion-date" type="date"></div>
-              </div>
-              <div class="field" style="margin-top:14px"><label for="occ-name">In the name of</label><input id="occ-name" name="occasion-name" placeholder="e.g. Aarav’s 8th birthday"></div>
-            </div>
-          </div>
         </div>
 
         <!-- STEP 2 -->
         <div class="gstep">
-          <div class="gstep-h"><span class="n">2</span><div><h2 data-i18n="give.s2">Your details</h2><p data-i18n="give.s2p">PAN and address for your 80G receipt, entered once.</p></div></div>
+          <div class="gstep-h"><span class="n">2</span><div><h2 data-i18n="give.s2">Your details</h2><p data-i18n="give.s2p">For your 80G receipt. Takes about a minute.</p></div></div>
           <div class="form">
             <div class="field"><label for="name">Full name (as on PAN)</label><input id="name" name="name" autocomplete="name" required></div>
             <div class="form-row">
-              <div class="field"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98xxxxxxxx" required><p class="hint">10 digits, in case we need to reach you about your gift.</p></div>
-              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false"><p class="hint">Your 80G receipt is sent to this address.</p></div>
+              <div class="field"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98xxxxxxxx" required aria-describedby="mobile-hint"><p class="hint" id="mobile-hint">10 digits.</p></div>
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required spellcheck="false" aria-describedby="email-hint"><p class="hint" id="email-hint">Your 80G receipt is sent here.</p></div>
             </div>
-            <p class="note" style="margin:4px 0 0"><b>Donations are eligible for tax deduction under Section 80G</b> (URN AADTR4438GF20217). We need your full name, PAN and address to issue your 80G receipt.</p>
-            <div id="g80-fields" class="form">
-              <div class="field"><label for="pan">PAN</label><input id="pan" name="pan" autocomplete="off" spellcheck="false" placeholder="ABCDE1234F" required style="text-transform:uppercase;letter-spacing:.06em;max-width:280px"><p class="hint">Checked as you type.</p></div>
-              <div class="field"><label for="addr1">Flat / house no., building</label><input id="addr1" name="address-line1" autocomplete="address-line1" required></div>
-              <div class="field"><label for="addr2">Street, area, locality</label><input id="addr2" name="address-line2" autocomplete="address-line2" required></div>
-              <div class="form-row">
-                <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
-                <div class="field"><label for="state">State</label><select id="state" name="state" autocomplete="address-level1" required><option value="">Select state</option><option>Maharashtra</option><option>Gujarat</option><option>Karnataka</option><option>Tamil Nadu</option><option>Telangana</option><option>Odisha</option><option>Delhi</option><option>West Bengal</option><option>Uttar Pradesh</option><option>Rajasthan</option><option>Madhya Pradesh</option><option>Kerala</option><option>Andhra Pradesh</option><option>Goa</option><option>Punjab</option><option>Haryana</option><option>Bihar</option><option>Other</option></select></div>
-              </div>
-              <div class="field"><label for="pin">PIN code</label><input id="pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required style="max-width:200px"><p class="hint">6 digits.</p></div>
+            <div class="field"><label for="pan">PAN</label><input id="pan" name="pan" autocomplete="off" spellcheck="false" placeholder="ABCDE1234F" required style="text-transform:uppercase;letter-spacing:.06em;max-width:280px" aria-describedby="pan-hint"><p class="hint" id="pan-hint">Needed for your 80G receipt.</p></div>
+            <div class="field"><label for="addr">Address</label><textarea id="addr" name="street-address" autocomplete="street-address" rows="2" required placeholder="Flat or house no., building, street, area…"></textarea></div>
+            <div class="form-row">
+              <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+              <div class="field"><label for="pin">PIN code</label><input id="pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required aria-describedby="pin-hint"><p class="hint" id="pin-hint">6 digits.</p></div>
             </div>
           </div>
-        </div>
-
-        <!-- STEP 3 -->
-        <div class="gstep">
-          <div class="gstep-h"><span class="n">3</span><div><h2 data-i18n="give.s3">Pay</h2><p data-i18n="give.s3p">UPI, card or net banking.</p></div></div>
-          <p class="pay-how">After you press Pay, a secure Razorpay window opens. Choose UPI, a debit or credit card, or net banking there.</p>
-          <label class="check" style="margin-bottom:18px"><input type="checkbox" id="consent"> <span class="fine">I agree that Roti Foundation Mumbai may use my name, PAN, address and contact details to issue my 80G receipt and for its tax filings.</span></label>
-          <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><span class="pay-label">Pay <span id="pay-amt">₹1,000</span><span data-demo-only> (demo)</span></span></button>
+          <label class="check consent"><input type="checkbox" id="consent"> <span class="fine">Roti Foundation Mumbai may use these details to issue my 80G receipt and for its tax filings.</span></label>
+          <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><span class="pay-label">Pay <span id="pay-amt">₹1,000</span> securely<span data-demo-only> (demo)</span></span></button>
           <p class="pay-msg" id="pay-msg" role="alert" hidden></p>
-          <p class="gc-foot" style="margin-top:14px"><span>Payments by Razorpay</span><span>80G · URN AADTR4438GF20217</span><span data-demo-only>Demo: no money is taken</span></p>
+          <p class="gc-foot" style="margin-top:14px"><span>UPI, cards and net banking, by Razorpay</span><span>80G · URN {{fact:g80_urn}}</span><span data-demo-only>Demo: no money is taken</span></p>
         </div>
       </div>
 
@@ -170,7 +147,7 @@
       <p class="lede">Anything else? Call <a href="tel:+918655580001">+91 86555 80001</a> or write to <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a>.</p>
     </div>
     <div class="faq">
-      <details open><summary>Is my donation tax deductible?</summary><p>Yes. Roti Foundation Mumbai is registered under Section 80G (URN AADTR4438GF20217), so your donation is eligible for tax deduction. We ask for your full name, PAN and address at checkout so that we can issue your 80G receipt, which we send to your email.</p></details>
+      <details open><summary>Is my donation tax deductible?</summary><p>Yes. Roti Foundation Mumbai is registered under Section 80G (URN {{fact:g80_urn}}), so your donation is eligible for tax deduction. We ask for your full name, PAN and address at checkout so that we can issue your 80G receipt, which we send to your email.</p></details>
       <details><summary>Why ₹40?</summary><p>₹40 is the cost of one nutritious meal for a child, as published in the Roti Bank Samachar. Your amount is shown in meals so you always know what it became.</p></details>
       <details><summary>Can I give from outside India?</summary><p>Roti Foundation Mumbai can accept gifts from Indian bank accounts and cards. For gifts from abroad, write to us and we’ll guide you.</p></details>
       <details id="faq-csr"><summary>Can my company give through CSR?</summary><p>Yes. Roti Foundation Mumbai is registered for CSR (CSR-1: CSR00006332). Call <a href="tel:+918655580001">+91 86555 80001</a> or write to <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a> and our team will take it from there.</p></details>

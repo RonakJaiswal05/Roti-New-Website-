@@ -12,6 +12,14 @@ confirmed. The CSR-1 number, the 80G URN, the office address and the social hand
 are taken from Issue 93. Every page was re-read for service promises that nobody has
 committed to; those are listed in section 4.
 
+**3 December 2026, launch check.** The client sent Samachar Issues 89 to 92 (July to
+October 2026) and four registration certificates. The meals chart now has every month
+from June to November 2026. The 80G URN on the site now follows the 80G approval
+certificate (Form 10AD, 29 March 2026): **AADTR4438G25MB02**. Issue 93 still prints the
+older URN (AADTR4438GF20217); the client should use the new one in future issues. The
+12A URN, trust registration number and CSR-1 approval date also come from the
+certificates. "~15,000" meals a day now reads "Nearly 15,000", the Samachar's own words.
+
 **Rule from now on:** a number may appear on the site only if it is in
 `src/data/facts.json` with its source, or is simple arithmetic on those figures
 (for example ₹1 crore ÷ ₹40). The build fails if a page asks for a figure that
@@ -27,13 +35,15 @@ is not in the fact sheet.
 | Meals added since the October issue | **431,299** | Issue 93: "431,299 more meals added to the count" (31,623,867 − 31,192,568) |
 | Ration and milk powder, November 2026 | **4,353.1 kg from 11 donors** (plus 180 biscuit packets) | Issue 93, donor table |
 | Vivazo meals for Mr. Sushil Jiwarajka's 70th birthday | **10,000 meals**, 26 November 2026 | Issue 93, "Celebrating 70 years of giving" |
-| CSR-1 registration | **CSR00006332** | Issue 93, "Join our mission" |
-| 80G registration | **URN AADTR4438GF20217** | Issue 93, "Support the cause" |
+| CSR-1 registration | **CSR00006332** | Approval letter for Form CSR-1, 20 May 2021; also Issue 93 |
+| 80G registration | **URN AADTR4438G25MB02**, assessment years 2027-28 to 2031-32 | 80G approval certificate (Form 10AD, CIT Exemptions Mumbai, 29 March 2026). Issue 93 prints the older URN AADTR4438GF20217. |
+| 12AB registration | **URN AADTR4438G25MB01** | Form 10AD, 29 March 2026 |
+| Public trust registration | **E-34021 (M)** | Certificate of registration, Charity Commissioner, Greater Mumbai |
 | School children fed every day | **18,000+** | Issue 88: "18000+ school children" |
 | Schools in Mumbai | **53** | Issue 88: "53 schools" |
 | Patients fed every day | **1,000+** | Issue 88: "1000+ patients everyday" |
 | Meals served in Mumbai in June 2026 | **2,18,330** | Issue 88 (fact sheet only) |
-| Meals cooked daily in the Mumbai kitchen | **~15,000** | Issue 85, March 2026: "cooking nearly 15,000 meals every single day" |
+| Meals cooked daily in the Mumbai kitchen | **Nearly 15,000** | Issue 85, March 2026: "cooking nearly 15,000 meals every single day" |
 | Cost of a nutritious meal for a child | **₹40** | Issue 82, Dec 2025: "40/- Cost of a nutritious meal for a child"; also Issues 45, 69, 74 |
 | Cities | **7** | Issue 93 city split; also Issue 87 (May 2026) and Issue 82 |
 | States | **5** | Geography of the 7 cities (Maharashtra, Tamil Nadu, Telangana, Odisha, Gujarat) |
@@ -60,7 +70,10 @@ is not in the fact sheet.
 | Apr 2026 | 27,818,604 | Issue 86 |
 | May 2026 | 28,018,869 | Issue 87 |
 | Jun 2026 | 28,334,399 | Issue 88 |
-| Oct 2026 | 31,192,568 | Issue 92, total as printed in Issue 93 |
+| Jul 2026 | 28,882,925 | Issue 89 cover. (Issue 89's city chart adds up to 28,837,025, so only the cover total is used.) |
+| Aug 2026 | 29,824,510 | Issue 90 |
+| Sep 2026 | 30,455,813 | Issue 91 |
+| Oct 2026 | 31,192,568 | Issue 92 (and as printed in Issue 93) |
 | Nov 2026 | 31,623,867 | Issue 93 |
 
 ### Arithmetic shown on the site (labelled as such)
@@ -121,6 +134,18 @@ The core facts below are from the "Our Trustees" section of [rotibankfoundation.
 | Shri D. Sivanandhan, Founder & Managing Trustee | DGP Maharashtra (retired March 2011); Commissioner of Police for Mumbai, Thane and Nagpur; 6 years in the Mumbai Crime Branch; 11 years with the IB and CBI; DIG, Naxal-affected Nagpur region; professor at the University of Madras; co-author of *Chanakya's Seven Secrets of Leadership*; President's Distinguished Service Medal (2000), Meritorious Service Medal (1993), Internal Security Medal (1998). "Managing Trustee" from Samachar Issues 45 and 63. |
 | Mr. Sushil Jiwarajka, Trustee | Chairman, Artheon Group (telecom, renewable energy, industrial batteries, e-commerce); Honorary Consul General of Greece in Mumbai; CMD, Essjay Ericsson Pvt. Ltd. (JV with LM Ericsson, Sweden); founder, OMC Power; mentor to entrepreneurs; member of Central and State Government committees. |
 | Prof. Dr. S. Natarajan, Trustee | Padma Shri, 2013, presented by President Shri Pranab Mukherjee; established Aditya Jyot eye care; third-generation ophthalmologist and vitreo-retinal surgeon; President of all Ocular Trauma Societies; research on blindness prevention. |
+
+**Trustee photographs (3 Dec 2026).** The earlier photos were too blurred. Mr. Sushil
+Jiwarajka's portrait is from his profile on infracorpafrica.com; Prof. Dr. S. Natarajan's is
+from his profile on the Dr. Agarwal's Eye Hospital website (cropped above the hospital
+logo). Both were matched against the birthday photograph in Samachar Issue 93. Ask the
+trustees' offices for their preferred official portraits and replace these when they arrive.
+
+**Photos from the Samachar (3 Dec 2026).** The Home hero and the "Moments from recent
+months" mosaic use photographs from Issues 89 to 93. Each caption repeats only what the
+issue itself says (B. K. Birla Public School 891 kg, Issue 93 p. 7; GJNRF cargo van,
+Issue 92 p. 10; Aurum volunteers on 17, 21 and 23 September, Issue 91 p. 4; Alkem at KEM
+Hospital over five days, Issue 90 pp. 4 and 5; Agragamee School, Kashipur, Issue 89 p. 9).
 
 #### Added on the /trustees profiles (checked 2 Dec 2026)
 
@@ -183,11 +208,12 @@ The core facts below are from the "Our Trustees" section of [rotibankfoundation.
 
 ## 5. Waiting for the client
 
-1. **The four CSR documents** (CSR-1, 80G, 12A, registration certificate) as PDFs, for the CSR page's download buttons. Save them in `src/assets/docs/` as `csr-1-registration.pdf`, `80g-registration.pdf`, `12a-registration.pdf` and `registration-certificate.pdf`. The CSR page stays a draft until then.
+1. **Done 3 Dec: the four registration documents** are in `src/assets/docs/` and can be downloaded from the About page (and the CSR draft).
 1. **80G receipts by email.** The Give page now tells donors their 80G receipt is emailed. Someone on the team must own this (from the Razorpay dashboard, where every payment carries the donor's PAN and address), or it must be automated.
 1. **Policy pages for Razorpay activation:** privacy policy, terms, refund and cancellation policy, and contact page, in the client's own words.
-1. **Samachar Issues 89 to 92 (July to October 2026).** Not on the website yet. Add their PDFs and covers to the archive when they are uploaded.
+1. **Done 3 Dec: Samachar Issues 89 to 92** are in the archive. All older issues are now hosted on this site too, at their old addresses under `/wp-content/uploads/`, so links already shared keep working after the domain moves.
+1. **Samachar 80G URN.** Issue 93 prints AADTR4438GF20217; the current certificate says AADTR4438G25MB02. Use the new URN from Issue 94.
 1. **The current site's About page** says "31.1 million meals across seven states" and "28,000 nutritious meals daily". The Samachar says seven cities in five states and nearly 15,000 meals a day from the Mumbai kitchen. The demo follows the Samachar; the client may want to correct their current About page.
 2. **The school map.** The client's map has 44 unique locations, against 53 schools in Issue 88. One school (Pratiksha Nagar BMC School) also had pins in both Sion and Goregaon.
-3. **Registrations.** Done: the CSR-1 number and the 80G URN from Issue 93 are on the About page, the footer and the Give page. The 12A number and the trust registration number can be added from the certificates.
+3. **Registrations.** Done 3 Dec, from the certificates: trust registration, 12A, 80G and CSR-1 are on the About page with downloads.
 4. **Average school size (340).** This is arithmetic. If the team has actual enrolment per school, the CSR figures can use it instead.

@@ -22,7 +22,9 @@
 
   /* ---------------- i18n ---------------- */
   const I = window.I18N || { en: {} };
-  let lang = localStorage.getItem("rb-lang") || "en";
+  // English only at launch. When the switcher returns, read the saved choice again:
+  // let lang = localStorage.getItem("rb-lang") || "en";
+  let lang = "en";
   const t = (key, vars = {}) => {
     let s = (I[lang] && I[lang][key]) || I.en[key] || key;
     for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
@@ -197,11 +199,6 @@
       if (payAmt) payAmt.textContent = "₹" + inr(last.amount);
     });
 
-    // occasion
-    const occ = $("#occ-toggle");
-    occ?.addEventListener("change", () => { $("#occ-fields").hidden = !occ.checked; });
-    if (new URLSearchParams(location.search).get("occasion") && occ) { occ.checked = true; $("#occ-fields").hidden = false; }
-
     // field validation (name, PAN and address are needed for the 80G receipt)
     const validate = (input, ok, msg) => {
       const f = input.closest(".field");
@@ -221,6 +218,18 @@
     pin?.addEventListener("input", () => { pin.value = pin.value.replace(/\D/g, "").slice(0, 6); validate(pin, v => /^[1-9]\d{5}$/.test(v), "PIN code is 6 digits"); });
     gf._render && gf._render();
 
+    // Typing into a field clears its error; the checks above then run again (capture runs first).
+    const clearErr = e => {
+      const f = e.target.closest(".field, .check");
+      if (!f || !f.classList.contains("invalid")) return;
+      f.classList.remove("invalid");
+      e.target.removeAttribute("aria-invalid");
+      const h = $(".hint", f);
+      if (h && h.dataset.base !== undefined) h.textContent = h.dataset.base;
+    };
+    gf.addEventListener("input", clearErr, true);
+    gf.addEventListener("change", clearErr, true);
+
     const btn = $("#pay-btn"), msgEl = $("#pay-msg");
     const btnLabel = btn.innerHTML;
     const busy = on => {
@@ -239,8 +248,7 @@
       email: email.value.trim(),
       phone: mob.value,
       pan: pan.value,
-      address: [val("addr1"), val("addr2"), val("city"), val("state"), pin.value].filter(Boolean).join(", "),
-      occasion: occ?.checked ? [val("occ-type"), val("occ-name"), val("occ-date")].filter(Boolean).join(" · ") : ""
+      address: [val("addr").split(/\s*\n\s*/).join(", "), val("city"), pin.value].filter(Boolean).join(", ")
     });
 
     const thankYou = (ref, d) => {
@@ -326,15 +334,30 @@
     gf.addEventListener("submit", e => {
       e.preventDefault();
       say("");
-      const stop = (el, msg) => { toast(msg); el?.focus(); };
+      // Show the problem under the field itself (not only in a toast), then take the donor there.
+      const stop = (el, msg) => {
+        const f = el?.closest(".field, .check");
+        if (f) {
+          f.classList.add("invalid");
+          let h = $(".hint", f);
+          if (!h && f.classList.contains("field")) { h = document.createElement("p"); h.className = "hint"; f.appendChild(h); }
+          if (h) {
+            if (h.dataset.base === undefined) h.dataset.base = h.textContent;
+            h.textContent = msg;
+            if (!h.id && el.id) { h.id = el.id + "-hint"; el.setAttribute("aria-describedby", h.id); }
+          }
+          el.setAttribute("aria-invalid", "true");
+        }
+        toast(msg);
+        el?.focus();
+      };
       if (last.amount < MEAL) return stop($("input[name=amount]", gf), t("calc.min"));
       if (nm.value.trim().split(/\s+/).length < 2) return stop(nm, "Please enter your full name, as on your PAN");
       if (!/^[6-9]\d{9}$/.test(mob.value)) return stop(mob, "Please add a valid 10-digit mobile number");
       if (!EMAIL_RE.test(email.value.trim())) return stop(email, "Please add your email, so we can send your 80G receipt");
       if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan.value)) return stop(pan, "Please add your PAN, so we can issue your 80G receipt");
-      for (const [id, msg] of [["addr1", "Please add your flat or house number and building"], ["addr2", "Please add your street and area"], ["city", "Please add your city"], ["state", "Please choose your state"]]) {
-        if (!val(id)) return stop($("#" + id), msg);
-      }
+      if (val("addr").length < 6) return stop($("#addr"), "Please add your address: flat or house number, building and area");
+      if (!val("city")) return stop($("#city"), "Please add your city");
       if (!/^[1-9]\d{5}$/.test(pin.value)) return stop(pin, "Please add your 6-digit PIN code");
       if (!$("#consent").checked) return stop($("#consent"), "Please tick the box to agree to how we use your details");
       const d = donor();

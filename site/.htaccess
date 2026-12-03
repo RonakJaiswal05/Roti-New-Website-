@@ -1,5 +1,11 @@
 Options -MultiViews
 RewriteEngine On
+RewriteRule ^donations/?$ /give [R=301,L]
+RewriteRule ^about-us/?$ /about [R=301,L]
+RewriteRule ^our-activities/?$ /our-work [R=301,L]
+RewriteRule ^do-your-bit/?$ /give [R=301,L]
+RewriteRule ^roti-samachar/?$ /samachar [R=301,L]
+RewriteRule ^contact-us/?$ /about#contact [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]

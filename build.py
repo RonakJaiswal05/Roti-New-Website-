@@ -19,6 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC, OUT, DRAFTS = ROOT / "src", ROOT / "site", ROOT / "drafts"
 LIVE = "--live" in sys.argv
+# Link previews (WhatsApp, LinkedIn, Facebook) need an absolute image address. The Vercel
+# address keeps working after rotibankfoundation.org points at this site, so it is safe either way.
+SHARE_IMAGE = "https://roti-bank-new-website.vercel.app/assets/img/share.jpg"
 FACTS = json.loads((SRC / "data" / "facts.json").read_text(encoding="utf-8"))
 F = FACTS["facts"]
 CS = FACTS["cities_source"]
@@ -219,8 +222,8 @@ def render(text):
     text = re.sub(r"\{\{map:mumbai\}\}", lambda m: map_mumbai(), text)
     text = re.sub(r"\{\{chapters\}\}", lambda m: chapter_list(), text)
     text = re.sub(r"\{\{live_attrs\}\}", lambda m: live_attrs(), text)
-    text = re.sub(r"\{\{src:([a-z_]+)\}\}", lambda m: src_line(m.group(1)), text)
-    text = re.sub(r"\{\{fact:([a-z_]+)(?:\|([a-z_]+))?\}\}", lambda m: fmt(m.group(1), m.group(2) or "value"), text)
+    text = re.sub(r"\{\{src:([a-z0-9_]+)\}\}", lambda m: src_line(m.group(1)), text)
+    text = re.sub(r"\{\{fact:([a-z0-9_]+)(?:\|([a-z_]+))?\}\}", lambda m: fmt(m.group(1), m.group(2) or "value"), text)
     text = re.sub(r"\{\{(edition|status|year)\}\}", lambda m: TOKENS[m.group(1)](), text)
     left = re.findall(r"\{\{[^}]+\}\}", text)
     if left:
@@ -232,6 +235,18 @@ def strip_demo(text):
     """Go-live build: drop every element marked data-demo-only (demo bar, noindex)."""
     text = re.sub(r"<(meta|link)\b[^>]*\sdata-demo-only[^>]*>\n?", "", text)
     return re.sub(r"<(\w+)\b[^>]*\sdata-demo-only[^>]*>.*?</\1>\n?", "", text, flags=re.S)
+
+
+# Pages of the old WordPress site, sent to their new homes. The Samachar prints
+# rotibankfoundation.org/donations, so that one matters most.
+OLD_PAGES = [
+    {"source": "/donations", "destination": "/give", "permanent": True},
+    {"source": "/about-us", "destination": "/about", "permanent": True},
+    {"source": "/our-activities", "destination": "/our-work", "permanent": True},
+    {"source": "/do-your-bit", "destination": "/give", "permanent": True},
+    {"source": "/roti-samachar", "destination": "/samachar", "permanent": True},
+    {"source": "/contact-us", "destination": "/about#contact", "permanent": True},
+]
 
 
 def empty(folder):
@@ -263,18 +278,26 @@ def main():
         hdr = header.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"') if nav else header
         html = (head.replace("%TITLE%", meta.get("title", "Roti Bank · Roti Foundation Mumbai"))
                     .replace("%DESC%", meta.get("desc", "Mumbai Roti Bank feeds children, patients and families. ₹40 feeds a child a fresh, nutritious meal."))
-                    .replace("%BODYCLASS%", meta.get("body", "")))
+                    .replace("%BODYCLASS%", meta.get("body", ""))
+                    .replace("%OGIMAGE%", SHARE_IMAGE))
         html += hdr + "\n<main id=\"main\">\n" + body + "\n</main>\n" + footer
         live_page = meta.get("live", True)
         out = render(strip_demo(html) if LIVE else html)
         (OUT if live_page else DRAFTS).joinpath(page.name).write_text(out, encoding="utf-8")
         print("built", page.name, "" if live_page else "(draft, not deployed)")
 
-    (OUT / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False}, indent=2), encoding="utf-8")
+    # Files from the old WordPress site, kept at their old addresses so every link
+    # ever shared (Samachar PDFs, covers) keeps working after the domain moves here.
+    if (SRC / "wp-content").is_dir():
+        shutil.copytree(SRC / "wp-content", OUT / "wp-content")
+
+    (OUT / "vercel.json").write_text(json.dumps(
+        {"cleanUrls": True, "trailingSlash": False, "redirects": OLD_PAGES}, indent=2), encoding="utf-8")
     # Same clean URLs on an Apache host (most shared hosting): /give serves give.html
     (OUT / ".htaccess").write_text(
         "Options -MultiViews\nRewriteEngine On\n"
-        "RewriteCond %{REQUEST_FILENAME} !-d\nRewriteCond %{REQUEST_FILENAME}.html -f\n"
+        + "".join(f"RewriteRule ^{r['source'].strip('/')}/?$ {r['destination']} [R=301,L]\n" for r in OLD_PAGES)
+        + "RewriteCond %{REQUEST_FILENAME} !-d\nRewriteCond %{REQUEST_FILENAME}.html -f\n"
         "RewriteRule ^(.+?)/?$ $1.html [L]\nErrorDocument 404 /404.html\n", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\n" + ("Allow: /\n" if LIVE else "Disallow: /\n"), encoding="utf-8")
     print("mode:", "LIVE" if LIVE else "preview (demo)")

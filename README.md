@@ -26,6 +26,14 @@ account) are built into `drafts/` instead. They are never deployed, and
 2. `python build.py --live`, then commit and push.
 3. Point the domain at the Vercel project.
 
+Old WordPress addresses keep working: `/donations` (printed in the Samachar and its QR
+code), `/about-us`, `/our-activities`, `/do-your-bit`, `/roti-samachar` and `/contact-us`
+redirect to the new pages (see `OLD_PAGES` in `build.py`), and every old Samachar PDF
+and cover is hosted here at its old `/wp-content/uploads/...` address.
+
+The language switcher (EN / हिं / मरा) is off for launch until the Hindi and Marathi
+text has had a native-speaker review. See the note in `src/partials/header.html`.
+
 ## Folders
 
 | Path | What it is |
@@ -35,9 +43,10 @@ account) are built into `drafts/` instead. They are never deployed, and
 | `src/partials/` | Shared head, header and footer. Anything marked `data-demo-only` is left out of the go-live build. |
 | `src/assets/css/main.css` | The design system. |
 | `src/assets/js/main.js` | ₹40 calculator, give flow with Razorpay Checkout, counters, maps, Samachar search. |
-| `src/assets/js/i18n.js` | Hindi and Marathi strings (drafts for the Roti Bank team to review). |
-| `src/assets/samachar/` | Samachar PDFs hosted on this site (Issue 93 onwards). |
-| `src/assets/docs/` | Registration documents for the CSR page (to be added). |
+| `src/assets/js/i18n.js` | Hindi and Marathi strings (drafts for the Roti Bank team to review; switcher hidden at launch). |
+| `src/assets/samachar/` | Samachar PDFs hosted on this site (Issues 89 onwards). |
+| `src/wp-content/` | Copies of the older Samachar PDFs and covers, at the same addresses as on the old WordPress site. |
+| `src/assets/docs/` | Registration certificates (trust, 12A, 80G, CSR-1), downloadable from About. |
 | `api/` | Razorpay: `create-order`, `verify-payment`, `razorpay-webhook`. |
 | `site/` | Build output. This is what goes live. |
 | `drafts/` | Draft pages, local only (not in git). |
