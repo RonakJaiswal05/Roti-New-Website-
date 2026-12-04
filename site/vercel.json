@@ -19,7 +19,7 @@
     },
     {
       "source": "/do-your-bit",
-      "destination": "/give",
+      "destination": "/our-work#volunteer",
       "permanent": true
     },
     {
@@ -30,6 +30,21 @@
     {
       "source": "/contact-us",
       "destination": "/about#contact",
+      "permanent": true
+    },
+    {
+      "source": "/donate",
+      "destination": "/give",
+      "permanent": true
+    },
+    {
+      "source": "/donations-2",
+      "destination": "/give",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-condition",
+      "destination": "/give#privacy",
       "permanent": true
     }
   ],

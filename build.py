@@ -8,25 +8,34 @@ what gets deployed.
 
     python build.py          preview build: demo bar, payments in demo mode, noindex
     python build.py --live   go-live build: no demo bar, real payments, indexable
+    python build.py --hostinger [--site-url=https://...]
+                             the live site for Hostinger (or any PHP host) in dist/public_html,
+                             with the PHP API, .htaccess, and dist/roti-website-hostinger.zip
 
 Pages whose meta says "live": false (work in progress) are built into drafts/
 instead of site/, so they are never deployed. serve.py still shows them locally.
 """
-import html, json, re, shutil, subprocess, sys
+import hashlib, html, json, re, shutil, subprocess, sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SRC, OUT, DRAFTS = ROOT / "src", ROOT / "site", ROOT / "drafts"
-LIVE = "--live" in sys.argv
+HOSTINGER = "--hostinger" in sys.argv
+LIVE = "--live" in sys.argv or HOSTINGER
+DIST = ROOT / "dist"
+SRC, OUT, DRAFTS = ROOT / "src", (DIST / "public_html" if HOSTINGER else ROOT / "site"), ROOT / "drafts"
+ARG_URL = next((a.split("=", 1)[1].rstrip("/") for a in sys.argv if a.startswith("--site-url=")), "")
 # Link previews (WhatsApp, LinkedIn, Facebook) need an absolute image address. The Vercel
 # address keeps working after rotibankfoundation.org points at this site, so it is safe either way.
 SHARE_IMAGE = "https://roti-bank-new-website.vercel.app/assets/img/share.jpg"
+# On Hostinger the site lives on the foundation's own domain (override with --site-url=).
+if HOSTINGER:
+    SHARE_IMAGE = (ARG_URL or "https://rotibankfoundation.org") + "/assets/img/share.jpg"
 # Where the site is served. Canonical tags, og:url, the sitemap, llms.txt and the structured
 # data all use this address. On the day rotibankfoundation.org points at Vercel, change it to
 # "https://rotibankfoundation.org" and rebuild. The Vercel address always answers with a
 # noindex header (see vercel.json below), so search engines only ever index the real domain.
-SITE_URL = "https://roti-bank-new-website.vercel.app"
+SITE_URL = (ARG_URL or "https://rotibankfoundation.org") if HOSTINGER else "https://roti-bank-new-website.vercel.app"
 VERCEL_HOST = "roti-bank-new-website.vercel.app"
 FACTS = json.loads((SRC / "data" / "facts.json").read_text(encoding="utf-8"))
 F = FACTS["facts"]
@@ -254,9 +263,12 @@ OLD_PAGES = [
     {"source": "/donations", "destination": "/give", "permanent": True},
     {"source": "/about-us", "destination": "/about", "permanent": True},
     {"source": "/our-activities", "destination": "/our-work", "permanent": True},
-    {"source": "/do-your-bit", "destination": "/give", "permanent": True},
+    {"source": "/do-your-bit", "destination": "/our-work#volunteer", "permanent": True},
     {"source": "/roti-samachar", "destination": "/samachar", "permanent": True},
     {"source": "/contact-us", "destination": "/about#contact", "permanent": True},
+    {"source": "/donate", "destination": "/give", "permanent": True},
+    {"source": "/donations-2", "destination": "/give", "permanent": True},
+    {"source": "/terms-and-condition", "destination": "/give#privacy", "permanent": True},
 ]
 
 
@@ -490,9 +502,69 @@ def llms_txt(pages):
 def empty(folder):
     # Empty the folder rather than deleting it: on Windows and OneDrive the folder
     # itself is often held open, which makes removing it fail.
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     for child in folder.iterdir():
         shutil.rmtree(child) if child.is_dir() else child.unlink()
+
+
+def htaccess(api):
+    """Clean URLs, old WordPress addresses, the PHP API, caching. Apache and LiteSpeed (Hostinger)."""
+    lines = ["# Built by build.py. Clean URLs: /give serves give.html", "Options -MultiViews -Indexes",
+             "DirectoryIndex index.html", "ErrorDocument 404 /404.html", "", "RewriteEngine On",
+             "# Pages of the old WordPress site, sent to their new homes"]
+    lines += [f"RewriteRule ^{r['source'].strip('/')}/?$ {r['destination']} [R=301,L,NE]" for r in OLD_PAGES]
+    if api:
+        lines += ["", "# Payments and forms: /api/create-order runs api/create-order.php",
+                  "RewriteRule ^api/([a-z-]+)/?$ api/$1.php [L]"]
+    lines += ["", "# /give/ → /give", "RewriteCond %{REQUEST_FILENAME} !-d", "RewriteRule ^(.+)/$ /$1 [R=301,L]",
+              "RewriteCond %{REQUEST_FILENAME} !-d", "RewriteCond %{REQUEST_FILENAME}.html -f",
+              "RewriteRule ^(.+)$ $1.html [L]"]
+    if api:
+        lines += ["", "# Shared PHP code is not a page", '<FilesMatch "^_">', "  Require all denied", "</FilesMatch>"]
+    lines += ["", "<IfModule mod_headers.c>", '  Header always set X-Content-Type-Options "nosniff"',
+              '  Header always set Referrer-Policy "strict-origin-when-cross-origin"', "</IfModule>",
+              "# CSS and JS carry ?v=<hash>, so browsers may keep everything for a long time",
+              "<IfModule mod_expires.c>", "  ExpiresActive On", '  ExpiresDefault "access plus 7 days"',
+              '  ExpiresByType text/html "access plus 0 seconds"', '  ExpiresByType application/json "access plus 0 seconds"',
+              '  ExpiresByType text/css "access plus 1 year"', '  ExpiresByType application/javascript "access plus 1 year"',
+              '  ExpiresByType text/javascript "access plus 1 year"', '  ExpiresByType image/webp "access plus 30 days"',
+              '  ExpiresByType image/jpeg "access plus 30 days"', '  ExpiresByType image/png "access plus 30 days"',
+              '  ExpiresByType application/pdf "access plus 30 days"', "</IfModule>", ""]
+    return "\n".join(lines)
+
+
+CONFIG_TEMPLATE = """<?php
+// Roti Foundation Mumbai website settings.
+// Put this file ONE FOLDER ABOVE public_html (next to it, not inside it), so it is never served.
+// Fill in the values between the quotes. Never send this file to anyone or put it in Git.
+return [
+    // Razorpay → Account & Settings → API Keys (Live mode)
+    'RAZORPAY_KEY_ID'         => '',   // rzp_live_...
+    'RAZORPAY_KEY_SECRET'     => '',
+
+    // Where every form and donation is emailed (several addresses: separate with commas)
+    'NOTIFY_EMAIL'            => 'teamrotibank@gmail.com',
+
+    // An email account made in hPanel → Emails, e.g. website@rotibankfoundation.org,
+    // and its password. The website sends from it through Hostinger, which reaches Gmail
+    // reliably. Leave both empty to use PHP's mail() instead.
+    'MAIL_FROM'               => '',
+    'SMTP_PASSWORD'           => '',
+
+    // Optional: Razorpay → Settings → Webhooks, the secret you typed there
+    'RAZORPAY_WEBHOOK_SECRET' => '',
+];
+"""
+
+
+def package():
+    """dist/roti-website-hostinger.zip (extract inside public_html) and a settings template."""
+    cfg = DIST / "roti-config.php"
+    if not cfg.exists():
+        cfg.write_text(CONFIG_TEMPLATE, encoding="utf-8", newline="\n")
+    zip_base = DIST / "roti-website-hostinger"
+    shutil.make_archive(str(zip_base), "zip", OUT)
+    print("package:", zip_base.with_suffix(".zip"), f"{zip_base.with_suffix('.zip').stat().st_size / 1e6:.0f} MB")
 
 
 def main():
@@ -509,6 +581,8 @@ def main():
     i18n = OUT / "assets" / "js" / "i18n.js"
     i18n.write_text(render(i18n.read_text(encoding="utf-8")), encoding="utf-8")
 
+    versions = {f"/assets/{k}": hashlib.sha1((OUT / "assets" / k).read_bytes()).hexdigest()[:8]
+                for k in ("css/main.css", "js/main.js", "js/i18n.js")}
     indexed, listed = [], []  # (url, last changed) for sitemap.xml; (page, title, description) for llms.txt
     for page in sorted((SRC / "pages").glob("*.html")):
         raw = page.read_text(encoding="utf-8")
@@ -534,6 +608,8 @@ def main():
         html += hdr + "\n<main id=\"main\">\n" + body + "\n</main>\n" + footer
         live_page = meta.get("live", True)
         out = render(strip_demo(html) if LIVE else html)
+        for asset, ver in versions.items():
+            out = out.replace(f'"{asset}"', f'"{asset}?v={ver}"')
         title, desc = render(title), render(desc)
         modified = last_changed(page, SRC / "data" / "facts.json")
         out = out.replace("%JSONLD%", jsonld(structured_data(stem, title, desc, out, modified)))
@@ -548,26 +624,27 @@ def main():
     if (SRC / "wp-content").is_dir():
         shutil.copytree(SRC / "wp-content", OUT / "wp-content")
 
-    # The Vercel address answers with a noindex header, so only the real domain is ever indexed.
-    # Vercel reads the vercel.json at the project root; the copy in site/ travels with the files.
-    config = {"cleanUrls": True, "trailingSlash": False, "redirects": OLD_PAGES,
-              "headers": [{"source": "/(.*)", "has": [{"type": "host", "value": VERCEL_HOST}],
-                           "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}
-    (OUT / "vercel.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
-    (ROOT / "vercel.json").write_text(json.dumps({"outputDirectory": "site", **config}, indent=2) + "\n", encoding="utf-8")
-    # Same clean URLs on an Apache host (most shared hosting): /give serves give.html
-    (OUT / ".htaccess").write_text(
-        "Options -MultiViews\nRewriteEngine On\n"
-        + "".join(f"RewriteRule ^{r['source'].strip('/')}/?$ {r['destination']} [R=301,L]\n" for r in OLD_PAGES)
-        + "RewriteCond %{REQUEST_FILENAME} !-d\nRewriteCond %{REQUEST_FILENAME}.html -f\n"
-        "RewriteRule ^(.+?)/?$ $1.html [L]\nErrorDocument 404 /404.html\n", encoding="utf-8")
+    if HOSTINGER:
+        # PHP versions of the Vercel functions in api/, served at the same /api/... addresses
+        shutil.copytree(ROOT / "php-api", OUT / "api")
+    else:
+        # The Vercel address answers with a noindex header, so only the real domain is ever indexed.
+        # Vercel reads the vercel.json at the project root; the copy in site/ travels with the files.
+        config = {"cleanUrls": True, "trailingSlash": False, "redirects": OLD_PAGES,
+                  "headers": [{"source": "/(.*)", "has": [{"type": "host", "value": VERCEL_HOST}],
+                               "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}
+        (OUT / "vercel.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+        (ROOT / "vercel.json").write_text(json.dumps({"outputDirectory": "site", **config}, indent=2) + "\n", encoding="utf-8")
+    (OUT / ".htaccess").write_text(htaccess(api=HOSTINGER), encoding="utf-8", newline="\n")
     # One rule for every crawler, AI search included. The preview build stays out of search entirely.
     robots = (f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n" if LIVE
               else "User-agent: *\nDisallow: /\n")
     (OUT / "robots.txt").write_text(robots, encoding="utf-8")
     (OUT / "sitemap.xml").write_text(sitemap(indexed), encoding="utf-8")
     (OUT / "llms.txt").write_text(llms_txt(listed), encoding="utf-8")
-    print("mode:", "LIVE" if LIVE else "preview (demo)")
+    if HOSTINGER:
+        package()
+    print("mode:", "LIVE" if LIVE else "preview (demo)", "· Hostinger package in dist/" if HOSTINGER else "")
 
 
 if __name__ == "__main__":
