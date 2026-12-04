@@ -1,0 +1,47 @@
+# Roti Foundation Mumbai (Roti Bank)
+
+> Roti Foundation Mumbai, known as Roti Bank, is a public charitable trust in Mumbai, India. Shri D. Sivanandhan, IPS (Retd.), former Director General of Police, Maharashtra, founded it in December 2017. It cooks fresh, nutritious meals in its own kitchen for school children and hospital patients. ₹40 feeds a child a meal.
+
+Every figure below is on the foundation's fact sheet (https://roti-bank-new-website.vercel.app/fact-sheet) with its source and date. Current edition: November 2026 (Samachar Issue 93). Meals totals are published each month in the Roti Bank Samachar.
+
+## Key facts
+- 31,623,867 meals served since December 2017 (source: Roti Bank Samachar, Issue 93, Nov 2026)
+- 18,000+ school children fed every school day, in 53 Mumbai schools (source: Roti Bank Samachar, Issue 88, Jun 2026)
+- 1,000+ patients fed every day (source: Roti Bank Samachar, Issue 88, Jun 2026)
+- Nearly 15,000 meals cooked in the Mumbai kitchen every day (source: Roti Bank Samachar, Issue 85, Mar 2026)
+- ₹40 is the cost of one nutritious meal for a child (source: Roti Bank Samachar, Issue 82, Dec 2025)
+- Meals served in 7 cities across 5 states: Mumbai, Nagpur, Coimbatore, Chennai, Hyderabad, Cuttack, Ahmedabad (source: Roti Bank Samachar, Issue 93, Nov 2026)
+- Every meal has been cooked in the foundation's own kitchen since January 2020
+
+## Giving
+- Donate online at https://roti-bank-new-website.vercel.app/give by UPI, card or net banking. Any amount is welcome.
+- Donations are eligible for tax deduction under Section 80G. An 80G receipt is emailed for every gift, so donors give their full name, PAN and address at checkout.
+- Companies can fund meals through CSR: ₹1 lakh funds 2,500 meals and ₹1 crore funds 2,50,000 meals.
+- Rations and volunteering: call +91 86555 80001 or write to teamrotibank@gmail.com.
+
+## Registrations
+- Public charitable trust: E-34021 (M), Charity Commissioner, Greater Mumbai
+- 80G approval: URN AADTR4438G25MB02
+- 12A registration: URN AADTR4438G25MB01
+- CSR-1 registration: CSR00006332, Ministry of Corporate Affairs
+
+## Pages
+- [Home](https://roti-bank-new-website.vercel.app/): Roti Foundation Mumbai (Roti Bank) cooks fresh, nutritious meals for 18,000+ children in 53 Mumbai schools. ₹40 feeds a child. Donations are eligible for 80G.
+- [Donate · Feed a child for ₹40](https://roti-bank-new-website.vercel.app/give): Feed a child a fresh, nutritious meal for ₹40. Give by UPI, card or net banking. Donations are eligible for tax deduction under Section 80G.
+- [About · Founder, trustees and transparency](https://roti-bank-new-website.vercel.app/about): Roti Foundation Mumbai was founded in December 2017 by Shri D. Sivanandhan, IPS (Retd.), former DGP Maharashtra. Our story, trustees, registrations and FAQ.
+- [Our Founder · Shri D. Sivanandhan, IPS (Retd.)](https://roti-bank-new-website.vercel.app/founder): Why Shri D. Sivanandhan, former DGP Maharashtra, started Roti Bank in December 2017: 35 years in the police, one van at Lower Parel, and millions of meals.
+- [Our trustees](https://roti-bank-new-website.vercel.app/trustees): Meet the three trustees of Roti Foundation Mumbai: Shri D. Sivanandhan, IPS (Retd.), Mr. Sushil Jiwarajka and Prof. Dr. S. Natarajan, Padma Shri.
+- [Our work · School meals, hospital meals, rations](https://roti-bank-new-website.vercel.app/our-work): Roti Foundation Mumbai runs five programmes: school meals in 53 Mumbai schools, hospital meals, ration drives, community events and meals in seven cities.
+- [Impact · The Record](https://roti-bank-new-website.vercel.app/impact): 31,623,867 meals served since 2017, counted and published in the Roti Bank Samachar. Meals by city, programme figures and the full record.
+- [Fact sheet · November 2026 (Samachar Issue 93)](https://roti-bank-new-website.vercel.app/fact-sheet): Roti Foundation Mumbai's monthly fact sheet: every figure on the website with its source and date.
+- [Roti Bank Samachar · The archive since May 2019](https://roti-bank-new-website.vercel.app/samachar): The Roti Bank Samachar archive, every issue on our website since May 2019: the meals counter, the schools, the kitchen and the donors who made it happen.
+- [Hunger & Food Waste Watch · India](https://roti-bank-new-website.vercel.app/hunger-watch): Child hunger in India beside the food being wasted, every figure from an official or UN source: GHI 2026, NFHS-6, SOFI 2026, UNEP Food Waste Index and BMC.
+- [Gallery](https://roti-bank-new-website.vercel.app/gallery): Photographs from Roti Foundation Mumbai's kitchen, school meals, community meals, events and partners.
+
+## Contact
+- Phone: +91 86555 80001
+- Email: teamrotibank@gmail.com
+- Address: 1701, One World Centre, Tower 2B, Floor 17, Elphinstone Road, Mumbai 400013, India
+- Instagram: https://www.instagram.com/rotibankfdn/
+- Facebook: https://www.facebook.com/rotibankfoundation
+- X: https://x.com/rotibankindia
