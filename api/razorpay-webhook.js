@@ -12,7 +12,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export async function POST(request) {
-  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  const secret = (process.env.RAZORPAY_WEBHOOK_SECRET || "").trim();
   if (!secret) return new Response("Webhook not set up", { status: 503 });
   const raw = await request.text();
   const expected = createHmac("sha256", secret).update(raw).digest("hex");

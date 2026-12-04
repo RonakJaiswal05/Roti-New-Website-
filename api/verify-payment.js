@@ -16,7 +16,7 @@ export function signatureOk(orderId, paymentId, signature, secret) {
 }
 
 export async function POST(request) {
-  const secret = process.env.RAZORPAY_KEY_SECRET;
+  const secret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
   if (!secret) return json({ error: "Payments are not set up yet." }, 503);
   let d;
   try { d = await request.json(); } catch { return json({ error: "Bad request." }, 400); }

@@ -15,7 +15,8 @@ const json = (body, status = 200) =>
 const clip = (v, n = 250) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
 export async function POST(request) {
-  const keyId = process.env.RAZORPAY_KEY_ID, secret = process.env.RAZORPAY_KEY_SECRET;
+  // trim: a space or line break pasted with a key makes Razorpay refuse it
+  const keyId = (process.env.RAZORPAY_KEY_ID || "").trim(), secret = (process.env.RAZORPAY_KEY_SECRET || "").trim();
   if (!keyId || !secret) return json({ error: "Payments are not set up yet." }, 503);
 
   let d;
@@ -44,7 +45,8 @@ export async function POST(request) {
   const order = await r.json().catch(() => ({}));
   if (!r.ok || !order.id) {
     console.error("Razorpay order failed", r.status, order.error || order);
-    return json({ error: "Could not start the payment." }, 502);
+    // reason: Razorpay's own description (e.g. "Authentication failed"), for support; the page shows its own message
+    return json({ error: "Could not start the payment.", reason: clip(order.error?.description || `Razorpay HTTP ${r.status}`) }, 502);
   }
   return json({ order_id: order.id, amount: order.amount, currency: order.currency, key_id: keyId });
 }
