@@ -6,7 +6,7 @@
     <p class="eyebrow">Our work</p>
     <h1>Five programmes. <em>One kitchen standard.</em></h1>
     <p class="lede">Since {{fact:own_kitchen}}, every meal is cooked in our own kitchen and carried in our own vans, so we control what goes on each plate and when it arrives.</p>
-    <div class="subnav"><a href="#schools">School nutrition</a><a href="#hospitals">Hospital meals</a><a href="#rations">Kitchen and rations</a><a href="#events">Community events</a><a href="#community">Community meals</a></div>
+    <div class="subnav"><a href="#schools">School nutrition</a><a href="#hospitals">Hospital meals</a><a href="#rations">Kitchen and rations</a><a href="#events">Community events</a><a href="#community">Community meals</a><a href="#volunteer">Volunteer</a></div>
   </div>
 </section>
 
@@ -61,5 +61,43 @@
         <a class="btn btn-ghost" href="/impact#cities">See meals by city</a>
       </div>
     </article>
+  </div>
+</section>
+
+<section class="section bg-paper" id="volunteer">
+  <div class="wrap signup">
+    <div class="reveal">
+      <p class="eyebrow">Do your bit</p>
+      <h2>Volunteer with <em>Roti Bank.</em></h2>
+      <p>Serve meals at a partner school or outside a hospital, run a ration drive in your building, school or office, bring your company for a volunteering day, or speak up for the cause online. Students and interns are welcome too.</p>
+      <p>Tell us how you’d like to help, and our volunteering team will get in touch.</p>
+      <p class="fine">Rather talk first? Call <a href="tel:+918655580001">+91 86555 80001</a> or write to <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a>.</p>
+    </div>
+    <form class="card form reveal" data-send="volunteer" data-mailto="teamrotibank@gmail.com" data-subject="I would like to volunteer with Roti Bank" data-done="Thank you for signing up. Our volunteering team will call or message you." novalidate>
+      <div class="form-row">
+        <div class="field"><label for="v-name">Name</label><input id="v-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="v-mob">Mobile (WhatsApp)</label><input id="v-mob" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98xxxxxxxx" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="v-email">Email <span class="opt">(optional)</span></label><input id="v-email" name="email" type="email" autocomplete="email" spellcheck="false"></div>
+        <div class="field"><label for="v-area">Area or city</label><input id="v-area" name="area" autocomplete="address-level2"></div>
+      </div>
+      <fieldset class="opts">
+        <legend>I’d like to help with</legend>
+        <div class="opts-grid">
+          <label class="check"><input type="checkbox" name="help" value="School meal distribution"> School meal distribution</label>
+          <label class="check"><input type="checkbox" name="help" value="Hospital meals"> Hospital meals</label>
+          <label class="check"><input type="checkbox" name="help" value="A ration drive"> A ration drive</label>
+          <label class="check"><input type="checkbox" name="help" value="A company volunteering day"> A company volunteering day</label>
+          <label class="check"><input type="checkbox" name="help" value="Social media and outreach"> Social media and outreach</label>
+          <label class="check"><input type="checkbox" name="help" value="An internship"> An internship</label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="v-when">When can you help?</label><select id="v-when" name="when"><option>Weekdays</option><option>Weekends</option><option>Either</option><option>For a one-time event</option></select></div>
+      <div class="field"><label for="v-msg">Anything else? <span class="opt">(optional)</span></label><textarea id="v-msg" name="message" rows="3"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="v-co">Leave this empty</label><input id="v-co" name="company" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Sign up to volunteer</button>
+      <p class="form-msg" role="status" hidden></p>
+    </form>
   </div>
 </section>

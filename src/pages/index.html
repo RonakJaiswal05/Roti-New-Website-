@@ -58,7 +58,7 @@
       <div class="proof-item">
         <span class="proof-num" {{live_attrs}}>{{fact:meals_served}}</span>
         <p data-i18n="proof.meals">meals served since 2017</p>
-        <span class="src">{{src:meals_served}}</span>
+        <span class="src">{{srclink:meals_served}}</span>
       </div>
       <div class="proof-item">
         <span class="proof-num">{{fact:children_daily}}</span>
@@ -119,20 +119,6 @@
   </div>
 </section>
 
-<!-- 3b · CHAPTERS -->
-<section class="section bg-paper" id="chapters">
-  <div class="wrap chapters-grid">
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="chap.eyebrow">Roti Bank chapters across India</p>
-      <h2 data-i18n-html="chap.h">Seven cities, five states, <em>one kitchen standard.</em></h2>
-      <p class="chap-lede" data-i18n="chap.p">What began in Mumbai in 2017 now serves seven cities, with school nutrition reaching as far as Kashipur in Odisha.</p>
-      {{chapters}}
-      <a class="link-arrow" href="/impact#schools-map" data-i18n="chap.link">See our schools in Mumbai on the map</a>
-    </div>
-    <div class="map-wrap reveal">{{map:india}}</div>
-  </div>
-</section>
-
 <!-- 4 · WHY CHILDREN -->
 <section class="section bg-night">
   <div class="wrap why-grid">
@@ -143,10 +129,10 @@
       <a class="link-arrow" style="color:var(--saffron)" href="/hunger-watch" data-i18n="why.link">Open the Hunger &amp; Food Waste Watch</a>
     </div>
     <div class="why-stats reveal">
-      <div class="stat-card"><span class="n">{{fact:wasting}}</span><p data-i18n="why.s1">of India's children under five are wasted: nearly 1 in 5</p><span class="src">{{src:wasting}}</span></div>
-      <div class="stat-card"><span class="n">{{fact:stunting}}</span><p data-i18n="why.s2">are stunted: nearly 3 in 10</p><span class="src">{{src:stunting}}</span></div>
-      <div class="stat-card"><span class="n">{{fact:ghi_rank}}</span><p data-i18n="why.s3">India's rank of 122 countries on the Global Hunger Index</p><span class="src">{{src:ghi_rank}}</span></div>
-      <div class="stat-card"><span class="n">{{fact:underweight}}</span><p data-i18n="why.s4">are underweight for their age</p><span class="src">{{src:underweight}}</span></div>
+      <div class="stat-card"><span class="n">{{fact:wasting}}</span><p data-i18n="why.s1">of India's children under five are wasted: nearly 1 in 5</p><span class="src">{{srclink:wasting}}</span></div>
+      <div class="stat-card"><span class="n">{{fact:stunting}}</span><p data-i18n="why.s2">are stunted: nearly 3 in 10</p><span class="src">{{srclink:stunting}}</span></div>
+      <div class="stat-card"><span class="n">{{fact:ghi_rank}}</span><p data-i18n="why.s3">India's rank of 122 countries on the Global Hunger Index</p><span class="src">{{srclink:ghi_rank}}</span></div>
+      <div class="stat-card"><span class="n">{{fact:underweight}}</span><p data-i18n="why.s4">are underweight for their age</p><span class="src">{{srclink:underweight}}</span></div>
       <div class="stat-card wide"><span class="n">₹40</span><p data-i18n="why.s5">is all it takes to put a fresh, nutritious meal in front of one of them today.</p><a class="btn btn-saffron" href="/give?children=1" style="margin-left:auto" data-i18n="cta.feed">Feed a child</a></div>
     </div>
   </div>
@@ -167,9 +153,9 @@
         <div class="way-img"><img src="/assets/img/p-boy-smiling.webp" alt="A smiling schoolboy holding his meal box" loading="lazy" width="820" height="1007"></div>
         <div class="way-body"><span class="way-n">01</span><h3 data-i18n="w1.h">Give ₹40</h3><p data-i18n="w1.p">One child, one fresh, nutritious meal. Donations are eligible for tax deduction under Section 80G.</p><span class="link-arrow" data-i18n="cta.feed">Feed a child</span></div>
       </a>
-      <a class="way reveal" href="mailto:teamrotibank@gmail.com?subject=I%20would%20like%20to%20volunteer%20with%20Roti%20Bank">
+      <a class="way reveal" href="/our-work#volunteer">
         <div class="way-img"><img src="/assets/img/p-volunteers-banner-serving.webp" alt="Volunteers serving meals beside a Roti Foundation Mumbai banner" loading="lazy" width="800" height="600"></div>
-        <div class="way-body"><span class="way-n">02</span><h3 data-i18n="w2.h">Volunteer</h3><p data-i18n="w2.p">Give your time to our volunteering team, or bring your skills to operations and outreach. Students and institutions are welcome.</p><span class="link-arrow" data-i18n="w2.c">Write to us</span></div>
+        <div class="way-body"><span class="way-n">02</span><h3 data-i18n="w2.h">Volunteer</h3><p data-i18n="w2.p">Give your time to our volunteering team, or bring your skills to operations and outreach. Students and institutions are welcome.</p><span class="link-arrow">Sign up to volunteer</span></div>
       </a>
       <a class="way reveal" href="tel:+918655580001">
         <div class="way-img"><img src="/assets/img/p-rations-van.webp" alt="Volunteers with sacks of donated rations beside our van" loading="lazy" width="1200" height="633"></div>
@@ -179,27 +165,6 @@
         <div class="way-img"><img src="/assets/img/p-csr-rations-handover.webp" alt="A corporate partner handing over rations to our team" loading="lazy" width="1120" height="840"></div>
         <div class="way-body"><span class="way-n">04</span><h3 data-i18n="w4.h">Partner with us</h3><p data-i18n="w4.p">Organisations can partner through regular food tie-ups and CSR. Roti Foundation Mumbai is registered for CSR (CSR-1: CSR00006332).</p><span class="link-arrow" data-i18n="w2.c">Write to us</span></div>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · FOUNDER -->
-<section class="section bg-paper">
-  <div class="wrap founder">
-    <div class="founder-photo reveal">
-      <img src="/assets/img/founder.webp" alt="Portrait of Shri D. Sivanandhan, IPS (Retd.)" loading="lazy" width="400" height="400">
-      <span class="tag" data-i18n="founder.tag">Founder &amp; Managing Trustee</span>
-    </div>
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="founder.eyebrow">Our founder</p>
-      <h2 data-i18n-html="founder.h">A life of public service, now devoted to <em>feeding children.</em></h2>
-      <p data-i18n="founder.p">Shri D. Sivanandhan, IPS (Retd.), retired as Director General of Police, Maharashtra, in 2011, after commanding the police of Mumbai, Thane and Nagpur. In December 2017 he founded Roti Foundation Mumbai to make sure the city's hungry, and above all its children, get a proper meal.</p>
-      <div class="founder-meta">
-        <div><b>3</b><span data-i18n="founder.m1">city police forces commanded</span></div>
-        <div><b>11</b><span data-i18n="founder.m2">years with the IB and CBI</span></div>
-        <div><b>2000</b><span data-i18n="founder.m3">President’s Police Medal for Distinguished Service</span></div>
-      </div>
-      <a class="link-arrow" href="/founder" data-i18n="founder.link">Read his story</a>
     </div>
   </div>
 </section>
@@ -297,6 +262,7 @@
           <a class="btn btn-primary" href="/assets/samachar/roti-bank-samachar-issue-93-november-2026.pdf" target="_blank" rel="noopener" data-i18n="sam.read">Read the November 2026 issue</a>
           <a class="btn btn-ghost" href="/samachar" data-i18n="sam.all">Browse every issue</a>
         </div>
+        <a class="link-arrow" href="/samachar#subscribe" style="margin-top:14px">Get it every month by email or WhatsApp</a>
       </div>
     </div>
   </div>

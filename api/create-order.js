@@ -7,6 +7,9 @@
 //   RAZORPAY_KEY_ID       rzp_test_... while testing, rzp_live_... when live
 //   RAZORPAY_KEY_SECRET   the matching secret (never put this in the website files)
 //   MAX_DONATION_INR      optional, largest single online gift (default 1000000)
+//   RESEND_API_KEY, NOTIFY_EMAIL   optional: email every donation form to the team (see _mail.js)
+
+import { sendMail, inr, nowIST } from "./_mail.js";
 
 const MEAL = 40;     // one meal, for the "meals" note on the order
 const MIN_GIFT = 1;  // any amount; ₹1 is the smallest payment Razorpay takes
@@ -48,5 +51,13 @@ export async function POST(request) {
     // reason: Razorpay's own description (e.g. "Authentication failed"), for support; the page shows its own message
     return json({ error: "Could not start the payment.", reason: clip(order.error?.description || `Razorpay HTTP ${r.status}`) }, 502);
   }
+  // The donor's form goes to the team's inbox now; a second email follows from verify-payment once they pay.
+  await sendMail({
+    subject: `Donation form: ₹${inr(amount)} from ${name} (waiting for payment)`,
+    intro: "A donor filled in the donation form on the website and was taken to Razorpay to pay. If the payment goes through, a second email confirms it.",
+    rows: [["Amount", `₹${inr(amount)}`], ["Meals", notes.meals], ["Full name", name], ["PAN", pan], ["Email", email], ["Mobile", phone], ["Address", address],
+      ["Order ID", order.id], ["Status", "Waiting for payment"], ["Submitted", nowIST()]],
+    replyTo: email
+  });
   return json({ order_id: order.id, amount: order.amount, currency: order.currency, key_id: keyId });
 }

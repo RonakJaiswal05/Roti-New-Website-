@@ -46,7 +46,7 @@
               <div class="field"><label for="pin">PIN code</label><input id="pin" name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" required aria-describedby="pin-hint"><p class="hint" id="pin-hint">6 digits.</p></div>
             </div>
           </div>
-          <label class="check consent"><input type="checkbox" id="consent"> <span class="fine">Roti Foundation Mumbai may use these details to issue my 80G receipt and for its tax filings.</span></label>
+          <label class="check consent"><input type="checkbox" id="consent"> <span class="fine">Roti Foundation Mumbai may use these details to issue my 80G receipt and for its tax filings. <a href="#privacy">How we use them</a></span></label>
           <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><span class="pay-label">Pay <span id="pay-amt">₹1,000</span> securely<span data-demo-only> (demo)</span></span></button>
           <p class="pay-msg" id="pay-msg" role="alert" hidden></p>
           <p class="gc-foot" style="margin-top:14px"><span>UPI, cards and net banking, by Razorpay</span><span>80G · URN {{fact:g80_urn}}</span><span data-demo-only>Demo: no money is taken</span></p>
@@ -118,23 +118,25 @@
       <div><span>Account number</span><b>303402127218</b><button type="button" class="copy" data-copy="303402127218">Copy</button></div>
       <div><span>IFSC</span><b>RATN0000088</b><button type="button" class="copy" data-copy="RATN0000088">Copy</button></div>
     </div>
-    <form class="card form" style="margin-top:18px" data-mailto="teamrotibank@gmail.com" data-subject="80G receipt for my bank transfer" novalidate>
+    <form class="card form" style="margin-top:18px" data-send="transfer" data-mailto="teamrotibank@gmail.com" data-subject="80G receipt for my bank transfer" data-done="Thank you. We’ll match your transfer and email your 80G receipt." novalidate>
       <h3 style="margin:0">Already transferred? Ask for your 80G receipt</h3>
-      <p class="fine" style="margin:0">Fill this in and press the button: your email app opens with everything written out to teamrotibank@gmail.com. Just press send.</p>
+      <p class="fine" style="margin:0">Fill this in and it reaches our team. We match it with the transfer and email you the receipt.</p>
       <div class="form-row">
         <div class="field"><label for="utr">UTR / reference number</label><input id="utr" name="utr" required></div>
-        <div class="field"><label for="utr-amt">Amount (₹)</label><input id="utr-amt" name="utr-amount" inputmode="numeric" required></div>
+        <div class="field"><label for="utr-amt">Amount (₹)</label><input id="utr-amt" name="amount" inputmode="numeric" required></div>
       </div>
       <div class="form-row">
-        <div class="field"><label for="utr-name">Full name (as on PAN)</label><input id="utr-name" name="utr-name" autocomplete="name" required></div>
-        <div class="field"><label for="utr-pan">PAN</label><input id="utr-pan" name="utr-pan" autocomplete="off" spellcheck="false" required pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" title="PAN looks like ABCDE1234F" style="text-transform:uppercase"></div>
+        <div class="field"><label for="utr-name">Full name (as on PAN)</label><input id="utr-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="utr-pan">PAN</label><input id="utr-pan" name="pan" autocomplete="off" spellcheck="false" required pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" title="PAN looks like ABCDE1234F" style="text-transform:uppercase"></div>
       </div>
-      <div class="field"><label for="utr-addr">Full address with PIN code</label><textarea id="utr-addr" name="utr-address" autocomplete="street-address" required style="min-height:72px"></textarea></div>
+      <div class="field"><label for="utr-addr">Full address with PIN code</label><textarea id="utr-addr" name="address" autocomplete="street-address" required style="min-height:72px"></textarea></div>
       <div class="form-row">
-        <div class="field"><label for="utr-mob">Mobile</label><input id="utr-mob" name="utr-mobile" type="tel" inputmode="numeric" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></div>
-        <div class="field"><label for="utr-email">Email <span class="opt">(optional)</span></label><input id="utr-email" name="utr-email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="utr-mob">Mobile</label><input id="utr-mob" name="mobile" type="tel" inputmode="numeric" required pattern="[6-9][0-9]{9}" title="10-digit mobile number"></div>
+        <div class="field"><label for="utr-email">Email (for your receipt)</label><input id="utr-email" name="email" type="email" autocomplete="email" spellcheck="false" required></div>
       </div>
-      <button class="btn btn-primary" type="submit" style="justify-self:start">Write the email</button>
+      <div class="hp" aria-hidden="true"><label for="utr-co">Leave this empty</label><input id="utr-co" name="company" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Send for my receipt</button>
+      <p class="form-msg" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -149,6 +151,8 @@
     <div class="faq">
       <details open><summary>Is my donation tax deductible?</summary><p>Yes. Roti Foundation Mumbai is registered under Section 80G (URN {{fact:g80_urn}}), so your donation is eligible for tax deduction. We ask for your full name, PAN and address at checkout so that we can issue your 80G receipt, which we send to your email.</p></details>
       <details><summary>Why ₹40?</summary><p>₹40 is the cost of one nutritious meal for a child, as published in the Roti Bank Samachar. Your amount is shown in meals so you always know what it became.</p></details>
+      <details id="refunds"><summary>What if something goes wrong with my payment?</summary><p>If you close the payment window, or the payment fails, no money is taken. If you were charged twice, gave the wrong amount, or money left your account but you didn’t see our thank-you page:</p><ol><li>Note your payment ID. It’s on the thank-you page and in the email from Razorpay.</li><li>Write to <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a> or call <a href="tel:+918655580001">+91 86555 80001</a> with the payment ID, the amount and the date.</li><li>Once we’ve checked the payment, we refund it in full to the card, UPI or bank account you paid from. Your bank decides how soon it shows.</li></ol><p>A refunded gift doesn’t get an 80G receipt.</p></details>
+      <details id="privacy"><summary>What do you do with my details?</summary><p>We use your name, PAN, address, email and mobile number only to issue your 80G receipt, to report your gift to the Income Tax Department as the law requires, and to contact you about your gift. We don’t sell or share them with anyone for marketing. Payments are handled by Razorpay: your card, UPI and bank details go to Razorpay, not to us. To see, correct or delete what we hold, write to <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a>.</p></details>
       <details><summary>Can I give from outside India?</summary><p>Roti Foundation Mumbai can accept gifts from Indian bank accounts and cards. For gifts from abroad, write to us and we’ll guide you.</p></details>
       <details id="faq-csr"><summary>Can my company give through CSR?</summary><p>Yes. Roti Foundation Mumbai is registered for CSR (CSR-1: {{fact:csr1}}). Call <a href="tel:+918655580001">+91 86555 80001</a> or write to <a href="mailto:teamrotibank@gmail.com">teamrotibank@gmail.com</a> and our team will take it from there.</p></details>
     </div>

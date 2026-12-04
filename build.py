@@ -51,9 +51,13 @@ def fmt(key, field="value"):
     return str(v)
 
 
-def src_line(key):
+def src_line(key, link=False):
     f = F[key]
-    return f"{f['source']}" + (f", {f['as_of']}" if f.get("as_of") else "")
+    text = f"{f['source']}" + (f", {f['as_of']}" if f.get("as_of") else "")
+    if link and f.get("url"):
+        ext = f["url"].startswith("http")
+        return f'<a href="{f["url"]}"' + (' target="_blank" rel="noopener"' if ext or f["url"].endswith(".pdf") else "") + f">{text}</a>"
+    return text
 
 
 # ---------- charts (rendered at build time, so they work without JS) ----------
@@ -228,6 +232,7 @@ def render(text):
     text = re.sub(r"\{\{map:mumbai\}\}", lambda m: map_mumbai(), text)
     text = re.sub(r"\{\{chapters\}\}", lambda m: chapter_list(), text)
     text = re.sub(r"\{\{live_attrs\}\}", lambda m: live_attrs(), text)
+    text = re.sub(r"\{\{srclink:([a-z0-9_]+)\}\}", lambda m: src_line(m.group(1), link=True), text)
     text = re.sub(r"\{\{src:([a-z0-9_]+)\}\}", lambda m: src_line(m.group(1)), text)
     text = re.sub(r"\{\{fact:([a-z0-9_]+)(?:\|([a-z_]+))?\}\}", lambda m: fmt(m.group(1), m.group(2) or "value"), text)
     text = re.sub(r"\{\{(edition|status|year)\}\}", lambda m: TOKENS[m.group(1)](), text)
@@ -262,7 +267,7 @@ OLD_PAGES = [
 
 ORG_ID, SITE_ID, FOUNDER_ID = SITE_URL + "/#org", SITE_URL + "/#website", SITE_URL + "/founder#person"
 PHONE, EMAIL = "+91-86555-80001", "teamrotibank@gmail.com"
-SOCIAL = ["https://www.instagram.com/rotibankfdn/", "https://www.facebook.com/rotibankfoundation", "https://x.com/rotibankindia"]
+SOCIAL = ["https://www.instagram.com/rotibankfdn/", "https://www.facebook.com/rotibankfdn", "https://x.com/rotibankFdn"]
 PAGE_TYPES = {"about": "AboutPage", "founder": "ProfilePage", "gallery": "ImageGallery", "samachar": "CollectionPage"}
 # Order of pages in llms.txt; any page not listed follows in name order.
 LLMS_ORDER = ["index", "give", "about", "founder", "trustees", "our-work", "impact", "fact-sheet", "samachar", "hunger-watch", "gallery"]

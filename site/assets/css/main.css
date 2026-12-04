@@ -1241,3 +1241,20 @@ html { -webkit-tap-highlight-color: rgba(36, 83, 224, .14); }
 .doc span { overflow-wrap: anywhere; }
 .doc .pill { white-space: nowrap; flex-shrink: 0; overflow-wrap: normal; }
 @media (max-width: 400px) { .docs.docs-4 .doc i { display: none; } }
+
+/* Source lines link to the study they cite */
+.src a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.src a:hover { text-decoration-thickness: 2px; }
+
+/* Forms that email the team: Samachar sign-up, volunteering, bank-transfer receipts */
+.signup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.signup h2 { margin-bottom: .4em; text-wrap: balance; }
+@media (max-width: 860px) { .signup { grid-template-columns: minmax(0, 1fr); } }
+.form-msg { margin: 0; padding: 12px 14px; border-radius: var(--r); font-size: .92rem; line-height: 1.5; background: #FDECEA; color: #8A1C12; border: 1px solid #F3C2BC; }
+.form-msg[data-kind="ok"] { background: #EAF6EE; color: #1E5B34; border-color: #C5E6D0; }
+.opts { border: 0; padding: 0; margin: 0; min-width: 0; }
+.opts legend { font-size: .86rem; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; padding: 0; }
+.opts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px 16px; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.faq details ol { margin: 0 0 .8em; padding-inline-start: 1.3em; }
+.faq details ol li { margin-bottom: .35em; }

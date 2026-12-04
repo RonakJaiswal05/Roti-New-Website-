@@ -369,15 +369,50 @@
     $("#again")?.addEventListener("click", () => location.reload());
   }
 
-  /* ---------------- forms that write an email (no server needed) ---------------- */
-  $$("form[data-mailto]").forEach(f => f.addEventListener("submit", e => {
-    e.preventDefault();
-    if (!f.reportValidity()) return;
-    const lines = $$("input, select, textarea", f).filter(el => el.value.trim()).map(el => {
-      const label = el.id && $(`label[for="${el.id}"]`, f);
+  /* A link to a question (e.g. /give#refunds) opens its answer */
+  const openHash = () => {
+    const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" }); }
+  };
+  addEventListener("hashchange", openHash);
+  openHash();
+
+  /* ---------------- forms that email the team ---------------- */
+  // form[data-send] posts to api/send-form, which emails the team. If email isn't set up there
+  // (or the network fails), a form with data-mailto opens the visitor's email app instead.
+  const mailtoForm = f => {
+    const lines = $$("input, select, textarea", f).filter(el => el.name !== "company" && (el.type === "checkbox" || el.type === "radio" ? el.checked : el.value.trim())).map(el => {
+      const label = el.type === "checkbox" || el.type === "radio" ? el.closest("fieldset")?.querySelector("legend") : el.id && $(`label[for="${el.id}"]`, f);
       return `${label ? label.textContent.trim() : el.name}: ${el.value.trim()}`;
     });
     location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent(f.dataset.subject || "")}&body=${encodeURIComponent(lines.join("\n"))}`;
+  };
+  $$("form[data-send], form[data-mailto]").forEach(f => f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const out = $(".form-msg", f), btn = $("[type=submit]", f), label = btn.innerHTML;
+    const show = (msg, kind) => { if (!out) return toast(msg); out.textContent = msg; out.dataset.kind = kind; out.hidden = false; };
+    if (out) out.hidden = true;
+    if (!f.reportValidity()) return;
+    // data-one-of="email,whatsapp": at least one of these fields must be filled in
+    const oneOf = (f.dataset.oneOf || "").split(",").filter(Boolean).map(n => f.elements[n]).filter(Boolean);
+    if (oneOf.length && !oneOf.some(el => el.value.trim())) { show("Please add an email address or a WhatsApp number.", "error"); oneOf[0].focus(); return; }
+    if (!f.dataset.send) return mailtoForm(f);
+    const body = { form: f.dataset.send };
+    new FormData(f).forEach((v, k) => { body[k] = k in body ? [].concat(body[k], v) : v; });
+    $$("input[type=checkbox]", f).forEach(c => { if (c.name && !(c.name in body)) body[c.name] = []; });
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch("/api/send-form", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) { f.reset(); show(f.dataset.done || "Thank you. It reached our team.", "ok"); }
+      else if (r.status === 400 && j.error) show(j.error, "error");
+      else throw new Error(j.error || `HTTP ${r.status}`);
+    } catch {
+      if (f.dataset.mailto) mailtoForm(f);
+      else show("This didn’t send. Please write to teamrotibank@gmail.com or call +91 86555 80001.", "error");
+    } finally {
+      btn.disabled = false; btn.innerHTML = label;
+    }
   }));
 
   /* ================= Volunteer shifts ================= */
