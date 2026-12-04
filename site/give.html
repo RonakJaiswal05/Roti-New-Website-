@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="en" data-mode="demo">
+<html lang="en" data-mode="live">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Donate · Feed a child for ₹40 · Roti Foundation Mumbai</title>
 <meta name="description" content="Feed a child a fresh, nutritious meal for ₹40. Give by UPI, card or net banking. Donations are eligible for tax deduction under Section 80G.">
-<meta name="robots" content="noindex, nofollow" data-demo-only>
 <meta name="theme-color" content="#14213D">
 <link rel="canonical" href="https://roti-bank-new-website.vercel.app/give">
 <meta property="og:url" content="https://roti-bank-new-website.vercel.app/give">
@@ -28,10 +27,6 @@
 </head>
 <body class="give">
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo-bar" role="note" data-demo-only>
-  <span data-i18n="demo.bar">Design preview by Zik Digital for Roti Foundation Mumbai. Payments and forms are in demo mode, so no money is taken.</span>
-  <a href="https://rotibankfoundation.org">rotibankfoundation.org</a>
-</div>
 <header class="site-header">
   <div class="wrap hdr">
     <a class="brand" href="/" aria-label="Roti Bank, Roti Foundation Mumbai: home">
@@ -113,9 +108,9 @@
             </div>
           </div>
           <label class="check consent"><input type="checkbox" id="consent"> <span class="fine">Roti Foundation Mumbai may use these details to issue my 80G receipt and for its tax filings.</span></label>
-          <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><span class="pay-label">Pay <span id="pay-amt">₹1,000</span> securely<span data-demo-only> (demo)</span></span></button>
+          <button class="btn btn-primary btn-lg btn-block" id="pay-btn" type="submit"><span class="pay-label">Pay <span id="pay-amt">₹1,000</span> securely</span></button>
           <p class="pay-msg" id="pay-msg" role="alert" hidden></p>
-          <p class="gc-foot" style="margin-top:14px"><span>UPI, cards and net banking, by Razorpay</span><span>80G · URN AADTR4438G25MB02</span><span data-demo-only>Demo: no money is taken</span></p>
+          <p class="gc-foot" style="margin-top:14px"><span>UPI, cards and net banking, by Razorpay</span><span>80G · URN AADTR4438G25MB02</span></p>
         </div>
       </div>
 
@@ -145,7 +140,7 @@
 <section class="section-tight" id="success" hidden>
   <div class="wrap">
     <div class="gstep success" tabindex="-1">
-      <p class="eyebrow">Payment received<span data-demo-only> · demo</span></p>
+      <p class="eyebrow">Payment received</p>
       <p class="big" data-r="thanks">You fed <em>25 children</em> today.</p>
       <p class="lede" style="margin:0 auto">Thank you. Your 80G receipt will be emailed to <b data-r="email"></b>. Please keep your payment reference until it arrives.</p>
 
