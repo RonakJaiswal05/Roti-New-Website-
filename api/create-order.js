@@ -7,7 +7,7 @@
 //   RAZORPAY_KEY_ID       rzp_test_... while testing, rzp_live_... when live
 //   RAZORPAY_KEY_SECRET   the matching secret (never put this in the website files)
 //   MAX_DONATION_INR      optional, largest single online gift (default 1000000)
-//   RESEND_API_KEY, NOTIFY_EMAIL   optional: email every donation form to the team (see _mail.js)
+//   RESEND_API_KEY        optional: email every donation form to teamrotibank@gmail.com (see _mail.js)
 
 import { sendMail, inr, nowIST } from "./_mail.js";
 
