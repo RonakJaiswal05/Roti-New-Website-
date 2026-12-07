@@ -36,18 +36,48 @@ The site address is `https://rotibankfoundation.org`. For another address, add
 |---|---|
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Razorpay → Account & Settings → API Keys (Live) |
 | `NOTIFY_EMAIL` | Already `teamrotibank@gmail.com`. Every donation and form goes here. |
-| `MAIL_FROM`, `SMTP_PASSWORD` | Create an email account in hPanel → Emails, such as `website@rotibankfoundation.org`, and enter it here with its password. The site sends through it. Left empty, PHP `mail()` is used instead, and Gmail is more likely to put those emails in spam. |
+| `MAIL_FROM`, `SMTP_PASSWORD`, `SMTP_HOST`, `SMTP_PORT` | The mailbox the site sends from. **Needed: read "Email" below first.** |
 | `RAZORPAY_WEBHOOK_SECRET` | Optional. See step 5. |
 
 Spaces or line breaks pasted around a value are ignored.
+
+### Email
+
+**What we found (7 Dec 2026).** The email for `rotibankfoundation.org` is on Google (its MX record
+points to Google), and its DNS is managed at GoDaddy. The domain's SPF record lists neither
+Hostinger's mail servers nor Google, and the domain has no DKIM key. Gmail rejects or spams mail
+that passes neither check. So mail sent "from @rotibankfoundation.org" through Hostinger would
+not arrive reliably as things stand. There are two ways that work:
+
+**Route A, recommended (no DNS changes).** Send through a separate Gmail account made just for
+the website, such as a new `…@gmail.com`. It must not be `teamrotibank@gmail.com` itself: Gmail
+keeps mail you send to yourself out of your own inbox.
+
+1. Create the account. Turn on 2-Step Verification for it.
+2. At `myaccount.google.com/apppasswords`, create an App password (16 letters).
+3. In `roti-config.php`: `MAIL_FROM` is that Gmail address and `SMTP_PASSWORD` is the App
+   password. Leave `SMTP_HOST` as `smtp.gmail.com` and `SMTP_PORT` as `465`.
+
+**Route B (sender address on the domain).** Create `website@rotibankfoundation.org` in hPanel →
+Emails. Then, at GoDaddy, the person who manages the domain adds two records:
+
+1. **SPF:** add `include:_spf.mail.hostinger.com` to the existing SPF record (keep what is there).
+2. **DKIM:** add the DKIM record that hPanel → Emails → DNS settings shows.
+
+Do **not** change the MX records or the nameservers: that would cut off the email on Google.
+In `roti-config.php` set `SMTP_HOST` to `smtp.hostinger.com`, `MAIL_FROM` to the new address
+and `SMTP_PASSWORD` to its password.
+
+If the mailbox settings are left empty, PHP `mail()` is used. That is the least reliable way:
+Hostinger limits it to 100 emails a day, and Gmail often puts those emails in spam.
 
 ## 4. Hostinger settings
 
 - **PHP version:** hPanel → Advanced → PHP Configuration. Use PHP 8.1 or newer, with `curl` and
   `mbstring` turned on (both are on by default).
 - **HTTPS:** hPanel → Security → SSL. Install the free certificate, then turn on **Force HTTPS**.
-- **Domain:** if `rotibankfoundation.org` was hosted somewhere else, point its DNS to Hostinger
-  (hPanel → Domains shows the nameservers).
+- **Domain:** the current site already runs on Hostinger, and the domain already points to it.
+  Don't change the nameservers: the domain's DNS at GoDaddy also carries the Google email.
 
 ## 5. Razorpay (optional but recommended)
 
@@ -58,14 +88,17 @@ Spaces or line breaks pasted around a value are ignored.
 
 ## 6. Check it works
 
-1. Open `/give`, give ₹1 and pay. The thank-you page should appear.
-2. Check that `teamrotibank@gmail.com` got two emails: "Donation form…", then "Donation received…".
-3. Fill in the Samachar sign-up (`/samachar#subscribe`) and the volunteer form (`/our-work#volunteer`).
-   Each one should arrive as an email.
-4. Check that `/donations`, `/about-us` and `/roti-samachar` (old WordPress links) open the new pages.
-
-If emails don't arrive, look in Gmail's spam folder first, then fill in `MAIL_FROM` and
-`SMTP_PASSWORD` (step 3).
+1. **Email first.** Fill in the Samachar sign-up (`/samachar#subscribe`) with your own name.
+   - A green "Thank you" means the mail server accepted the email.
+   - A red "This didn't reach us" means it did not. Check `MAIL_FROM` and `SMTP_PASSWORD`. If
+     they are right, ask Hostinger support whether outgoing connections to `smtp.gmail.com` on port
+     465 are open. Port 587 is the other option: set `SMTP_PORT` to `587`.
+2. Check the email is in the **Inbox** of `teamrotibank@gmail.com`, not in Spam. If it is in Spam,
+   mark it "Not spam" once.
+3. Send the volunteer form (`/our-work#volunteer`) and the bank-transfer form (`/give#bank`).
+4. Open `/give`, give ₹1 and pay. The thank-you page should appear, and two emails arrive:
+   "Donation form…", then "Donation received…".
+5. Check that `/donations`, `/about-us` and `/roti-samachar` (old WordPress links) open the new pages.
 
 ## Updating the site later
 

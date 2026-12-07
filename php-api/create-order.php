@@ -36,7 +36,9 @@ if ($status < 200 || $status >= 300 || empty($order['id'])) {
     json_out(['error' => 'Could not start the payment.', 'reason' => clip($order['error']['description'] ?? "Razorpay HTTP $status")], 502);
 }
 
-// The donor's form goes to the team's inbox now; a second email follows from verify-payment once they pay.
+// Answer first so Razorpay opens at once; then the donor's form goes to the team's inbox.
+// A second email follows from verify-payment once they pay.
+respond_then_continue(['order_id' => $order['id'], 'amount' => $order['amount'] ?? $amount * 100, 'currency' => $order['currency'] ?? 'INR', 'key_id' => $keyId]);
 send_mail(
     "Donation form: ₹" . inr($amount) . " from $name (waiting for payment)",
     'A donor filled in the donation form on the website and was taken to Razorpay to pay. If the payment goes through, a second email confirms it.',
@@ -44,4 +46,3 @@ send_mail(
      ['Order ID', $order['id']], ['Status', 'Waiting for payment'], ['Submitted', now_ist()]],
     $email
 );
-json_out(['order_id' => $order['id'], 'amount' => $order['amount'] ?? $amount * 100, 'currency' => $order['currency'] ?? 'INR', 'key_id' => $keyId]);

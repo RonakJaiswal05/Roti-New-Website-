@@ -9,6 +9,12 @@ post_only();
 const EMAIL_RE = '/^[^\s@]+@[^\s@]+\.[^\s@]+$/';
 const MOBILE_RE = '/^[6-9]\d{9}$/';
 $mobile = fn($v) => substr((string) preg_replace('/\D/', '', clip($v, 20)), -10);
+// Keeps the visitor's line breaks: an address becomes "line 1, line 2", a message keeps its lines.
+$lines = function ($v, string $sep, int $n): string {
+    if (is_array($v) || is_object($v)) return '';
+    $out = array_filter(array_map(fn($l) => trim(rtrim(clip($l, 1000), ',')), preg_split('/\r?\n/', (string) $v)), fn($l) => $l !== '');
+    return mb_substr(implode($sep, $out), 0, $n);
+};
 
 $raw = read_json();
 $form = is_string($raw['form'] ?? null) ? $raw['form'] : '';
@@ -22,9 +28,9 @@ $amountDigits = preg_replace('/[^\d.]/', '', clip($raw['amount'] ?? '', 20));
 $d = [
     'name' => clip($raw['name'] ?? '', 120), 'email' => clip($raw['email'] ?? '', 120),
     'whatsapp' => !empty($raw['whatsapp']) ? $mobile($raw['whatsapp']) : '', 'mobile' => $mobile($raw['mobile'] ?? ''),
-    'area' => clip($raw['area'] ?? '', 80), 'when' => clip($raw['when'] ?? '', 60), 'message' => clip($raw['message'] ?? '', 1000),
+    'area' => clip($raw['area'] ?? '', 80), 'when' => clip($raw['when'] ?? '', 60), 'message' => $lines($raw['message'] ?? '', "\n", 1000),
     'utr' => clip($raw['utr'] ?? '', 40), 'amount' => is_numeric($amountDigits) ? (int) round((float) $amountDigits) : 0,
-    'pan' => strtoupper(clip($raw['pan'] ?? '', 10)), 'address' => clip($raw['address'] ?? '', 300),
+    'pan' => strtoupper(clip($raw['pan'] ?? '', 10)), 'address' => $lines($raw['address'] ?? '', ', ', 300),
 ];
 $bad = fn(string $msg) => json_out(['error' => $msg], 400);
 $now = now_ist();

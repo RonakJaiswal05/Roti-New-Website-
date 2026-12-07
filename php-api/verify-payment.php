@@ -18,7 +18,8 @@ if ($o === '' || $p === '' || $s === '' || !hash_equals(hash_hmac('sha256', "$o|
     json_out(['ok' => false, 'error' => 'Payment could not be verified.'], 400);
 }
 
-// Email the team that the payment went through, with the donor's details from the order.
+// Thank the donor at once; then email the team, with the donor's details from the order.
+respond_then_continue(['ok' => true, 'payment_id' => $p]);
 [, $order] = razorpay('GET', 'orders/' . rawurlencode($o));
 [, $pay] = razorpay('GET', 'payments/' . rawurlencode($p));
 $n = is_array($order['notes'] ?? null) ? $order['notes'] : [];
@@ -32,4 +33,3 @@ send_mail(
      ['Payment ID', $p], ['Order ID', $o], ['Paid at', now_ist()]],
     (string) ($n['email'] ?? '')
 );
-json_out(['ok' => true, 'payment_id' => $p]);

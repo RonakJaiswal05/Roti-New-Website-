@@ -545,11 +545,16 @@ return [
     // Where every form and donation is emailed (several addresses: separate with commas)
     'NOTIFY_EMAIL'            => 'teamrotibank@gmail.com',
 
-    // An email account made in hPanel → Emails, e.g. website@rotibankfoundation.org,
-    // and its password. The website sends from it through Hostinger, which reaches Gmail
-    // reliably. Leave both empty to use PHP's mail() instead.
-    'MAIL_FROM'               => '',
-    'SMTP_PASSWORD'           => '',
+    // EMAIL (needed). The website signs in to a mailbox and sends every form through it.
+    // Recommended: a separate Gmail account just for the website. Not teamrotibank@gmail.com
+    // itself: Gmail keeps mail you send to yourself out of your inbox. On that account turn on
+    // 2-Step Verification, then make an App password at myaccount.google.com/apppasswords.
+    'MAIL_FROM'               => '',   // the website's own Gmail address
+    'SMTP_PASSWORD'           => '',   // its 16-letter App password (not the normal password)
+    'SMTP_HOST'               => 'smtp.gmail.com',
+    'SMTP_PORT'               => 465,
+    // Or a Hostinger mailbox such as website@rotibankfoundation.org: SMTP_HOST 'smtp.hostinger.com',
+    // but only after the two DNS records in docs/hostinger.md are added.
 
     // Optional: Razorpay → Settings → Webhooks, the secret you typed there
     'RAZORPAY_WEBHOOK_SECRET' => '',

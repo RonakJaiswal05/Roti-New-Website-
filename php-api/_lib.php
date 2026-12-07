@@ -35,6 +35,24 @@ function json_out(array $body, int $status = 200): void
     exit;
 }
 
+// Sends the JSON answer and closes the connection, so slow work after it (the email) doesn't
+// keep the donor waiting. Works on LiteSpeed (Hostinger) and PHP-FPM; elsewhere it just flushes.
+function respond_then_continue(array $body, int $status = 200): void
+{
+    ignore_user_abort(true);
+    $json = json_encode($body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex');
+    header('Content-Length: ' . strlen($json));
+    header('Connection: close');
+    echo $json;
+    if (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    else { while (ob_get_level() > 0) ob_end_flush(); flush(); }
+}
+
 function post_only(): void
 {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -120,9 +138,10 @@ function send_mail(string $subject, string $intro, array $rows, string $replyTo 
         $text = ($intro !== '' ? $intro . "\n\n" : '') . implode("\n", array_map(fn($r) => $r[0] . ': ' . $r[1], $rows));
 
         $b = 'rb' . bin2hex(random_bytes(8));
-        $subj = '=?UTF-8?B?' . base64_encode(mb_substr(clip($subject, 200), 0, 200)) . '?=';
+        // RFC 2047: encoded and folded, so a long subject with a rupee sign or a Hindi name arrives intact.
+        $subj = mb_encode_mimeheader(clip($subject, 200), 'UTF-8', 'B', "\r\n", 9);
         $headers = [
-            'From: =?UTF-8?B?' . base64_encode('Roti Bank website') . "?= <$from>",
+            "From: Roti Bank website <$from>",
             'MIME-Version: 1.0',
             "Content-Type: multipart/alternative; boundary=\"$b\"",
         ];
@@ -179,7 +198,9 @@ function smtp_send(string $from, array $to, string $msg): bool
         $user = (string) cfg('SMTP_USER', $from);
         $say('AUTH LOGIN', [334]);
         $say(base64_encode($user), [334]);
-        $say(base64_encode((string) cfg('SMTP_PASSWORD')), [235]);
+        $pass = (string) cfg('SMTP_PASSWORD');
+        if (stripos($host, 'gmail.com') !== false) $pass = str_replace(' ', '', $pass); // Google shows App passwords in groups of 4
+        $say(base64_encode($pass), [235]);
         $say("MAIL FROM:<$from>", [250]);
         foreach ($to as $t) $say("RCPT TO:<$t>", [250, 251]);
         $say('DATA', [354]);

@@ -406,10 +406,14 @@
       const j = await r.json().catch(() => ({}));
       if (r.ok) { f.reset(); show(f.dataset.done || "Thank you. It reached our team.", "ok"); }
       else if (r.status === 400 && j.error) show(j.error, "error");
+      // 503: this server doesn't send email (yet). The visitor's own email app takes over, calmly.
+      else if (r.status === 503 && f.dataset.mailto) { show("Your email app should open with your details filled in. Please press send there, and it will reach our team.", "info"); mailtoForm(f); }
       else throw new Error(j.error || `HTTP ${r.status}`);
     } catch {
+      // Never fail silently: say so, and offer the visitor's own email app with everything filled in.
+      show("This didn’t reach us. " + (f.dataset.mailto ? "Your email app should open with your details: please press send there. " : "")
+        + "You can also write to teamrotibank@gmail.com or call +91 86555 80001.", "error");
       if (f.dataset.mailto) mailtoForm(f);
-      else show("This didn’t send. Please write to teamrotibank@gmail.com or call +91 86555 80001.", "error");
     } finally {
       btn.disabled = false; btn.innerHTML = label;
     }

@@ -8,6 +8,8 @@ import { sendMail, mailReady, inr, nowIST } from "./_mail.js";
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const clip = (v, n = 300) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+// Keeps the visitor's line breaks: an address becomes "line 1, line 2", a message keeps its lines.
+const lines = (v, sep, n) => String(v ?? "").split(/\r?\n/).map(l => l.replace(/\s+/g, " ").trim().replace(/,+$/, "").trim()).filter(Boolean).join(sep).slice(0, n);
 const list = (v, n = 6) => (Array.isArray(v) ? v : v ? [v] : []).map(x => clip(x, 60)).filter(Boolean).slice(0, n);
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -72,9 +74,9 @@ export async function POST(request) {
 
   const d = {
     name: clip(raw.name, 120), email: clip(raw.email, 120), whatsapp: raw.whatsapp ? mobile(raw.whatsapp) : "",
-    mobile: mobile(raw.mobile), area: clip(raw.area, 80), help: list(raw.help), when: clip(raw.when, 60), message: clip(raw.message, 1000),
+    mobile: mobile(raw.mobile), area: clip(raw.area, 80), help: list(raw.help), when: clip(raw.when, 60), message: lines(raw.message, "\n", 1000),
     utr: clip(raw.utr, 40), amount: Math.round(Number(String(raw.amount ?? "").replace(/[^\d.]/g, ""))) || 0,
-    pan: clip(raw.pan, 10).toUpperCase(), address: clip(raw.address, 300)
+    pan: clip(raw.pan, 10).toUpperCase(), address: lines(raw.address, ", ", 300)
   };
   const err = form.check(d);
   if (err) return json({ error: err }, 400);
