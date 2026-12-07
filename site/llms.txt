@@ -36,7 +36,7 @@ Every figure below is on the foundation's fact sheet (https://roti-bank-new-webs
 - [Fact sheet · November 2026 (Samachar Issue 93)](https://roti-bank-new-website.vercel.app/fact-sheet): Roti Foundation Mumbai's monthly fact sheet: every figure on the website with its source and date.
 - [Roti Bank Samachar · The archive since May 2019](https://roti-bank-new-website.vercel.app/samachar): The Roti Bank Samachar archive, every issue on our website since May 2019: the meals counter, the schools, the kitchen and the donors who made it happen.
 - [Hunger & Food Waste Watch · India](https://roti-bank-new-website.vercel.app/hunger-watch): Child hunger in India beside the food being wasted, every figure from an official or UN source: GHI 2026, NFHS-6, SOFI 2026, UNEP Food Waste Index and BMC.
-- [Gallery](https://roti-bank-new-website.vercel.app/gallery): Photographs from Roti Foundation Mumbai's kitchen, school meals, community meals, events and partners.
+- [Gallery](https://roti-bank-new-website.vercel.app/gallery): Photographs of Roti Foundation Mumbai's school meals, community meals, events and partners.
 
 ## Contact
 - Phone: +91 86555 80001
