@@ -546,15 +546,14 @@ return [
     'NOTIFY_EMAIL'            => 'teamrotibank@gmail.com',
 
     // EMAIL (needed). The website signs in to a mailbox and sends every form through it.
-    // Recommended: a separate Gmail account just for the website. Not teamrotibank@gmail.com
-    // itself: Gmail keeps mail you send to yourself out of your inbox. On that account turn on
-    // 2-Step Verification, then make an App password at myaccount.google.com/apppasswords.
-    'MAIL_FROM'               => '',   // the website's own Gmail address
-    'SMTP_PASSWORD'           => '',   // its 16-letter App password (not the normal password)
+    // team@rotibankfoundation.org is the Google mailbox the old WordPress site sent from.
+    // Signed in as team@: turn on 2-Step Verification, then make an App password at
+    // myaccount.google.com/apppasswords and paste it below (not the normal password).
+    'MAIL_FROM'               => 'team@rotibankfoundation.org',
+    'SMTP_PASSWORD'           => '',   // the 16-letter App password of team@rotibankfoundation.org
     'SMTP_HOST'               => 'smtp.gmail.com',
     'SMTP_PORT'               => 465,
-    // Or a Hostinger mailbox such as website@rotibankfoundation.org: SMTP_HOST 'smtp.hostinger.com',
-    // but only after the two DNS records in docs/hostinger.md are added.
+    // Don't use teamrotibank@gmail.com here: Gmail keeps mail you send to yourself out of your inbox.
 
     // Optional: Razorpay → Settings → Webhooks, the secret you typed there
     'RAZORPAY_WEBHOOK_SECRET' => '',

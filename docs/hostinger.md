@@ -47,16 +47,24 @@ Spaces or line breaks pasted around a value are ignored.
 points to Google), and its DNS is managed at GoDaddy. The domain's SPF record lists neither
 Hostinger's mail servers nor Google, and the domain has no DKIM key. Gmail rejects or spams mail
 that passes neither check. So mail sent "from @rotibankfoundation.org" through Hostinger would
-not arrive reliably as things stand. There are two ways that work:
+not arrive reliably as things stand.
 
-**Route A, recommended (no DNS changes).** Send through a separate Gmail account made just for
-the website, such as a new `…@gmail.com`. It must not be `teamrotibank@gmail.com` itself: Gmail
-keeps mail you send to yourself out of your own inbox.
+**How the old WordPress site sent email** (from its backup, 8 Dec 2026). The WP Mail SMTP plugin
+sent everything through Google as `team@rotibankfoundation.org`, the domain's own Google mailbox.
+The contact form went to `teamrotibank@gmail.com`, the footer form to `info@rotibankfoundation.org`,
+and new-donation alerts (Charitable with Instamojo) to `contact@rotibankfoundation.org`.
 
-1. Create the account. Turn on 2-Step Verification for it.
-2. At `myaccount.google.com/apppasswords`, create an App password (16 letters).
-3. In `roti-config.php`: `MAIL_FROM` is that Gmail address and `SMTP_PASSWORD` is the App
-   password. Leave `SMTP_HOST` as `smtp.gmail.com` and `SMTP_PORT` as `465`.
+**Route A, recommended (no DNS changes).** Send from the same mailbox, `team@rotibankfoundation.org`,
+through Google's mail server. The old site's emails already arrived this way.
+
+1. Sign in to Google as `team@rotibankfoundation.org`. Turn on 2-Step Verification.
+2. At `myaccount.google.com/apppasswords`, create an App password (16 letters). If Google says
+   App passwords aren't available, the domain's Google Workspace admin has to allow them.
+3. In `roti-config.php`, `MAIL_FROM` is already `team@rotibankfoundation.org`. Paste the App
+   password into `SMTP_PASSWORD`. Leave `SMTP_HOST` as `smtp.gmail.com` and `SMTP_PORT` as `465`.
+
+Don't send from `teamrotibank@gmail.com` itself: Gmail keeps mail you send to yourself out of
+your own inbox.
 
 **Route B (sender address on the domain).** Create `website@rotibankfoundation.org` in hPanel →
 Emails. Then, at GoDaddy, the person who manages the domain adds two records:
