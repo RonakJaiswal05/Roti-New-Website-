@@ -1267,3 +1267,7 @@ html { -webkit-tap-highlight-color: rgba(36, 83, 224, .14); }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .faq details ol { margin: 0 0 .8em; padding-inline-start: 1.3em; }
 .faq details ol li { margin-bottom: .35em; }
+
+/* 80G note above the donation and bank-transfer forms (the client's own wording, in red as on the old site) */
+.pan-note { color: var(--red); font-size: 1.06rem; line-height: 1.55; font-weight: 500; max-width: 66ch; margin: 0 0 22px; text-wrap: pretty; }
+.form .pan-note { margin: 0; font-size: 1rem; }
