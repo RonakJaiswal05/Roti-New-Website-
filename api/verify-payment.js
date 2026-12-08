@@ -42,7 +42,7 @@ async function mailPaid(orderId, paymentId, secret) {
   const n = order.notes || {};
   const paise = pay.amount || order.amount_paid || order.amount;
   await sendMail({
-    subject: `Donation received: ₹${paise ? inr(paise / 100) : "?"} from ${n.donor_name || "a donor"}`,
+    subject: `Roti Bank Foundation - Donation Received From Website - ₹${paise ? inr(paise / 100) : "?"} from ${n.donor_name || "a donor"}`,
     intro: "A donation was paid on the website. These are the details for the 80G receipt.",
     rows: [["Amount", paise ? `₹${inr(paise / 100)}` : ""], ["Meals", n.meals], ["Full name", n.donor_name], ["PAN", n.pan], ["Email", n.email], ["Mobile", n.phone], ["Address", n.address],
       ["Paid by", pay.method], ["Razorpay status", pay.status], ["Payment ID", paymentId], ["Order ID", orderId], ["Paid at", nowIST()]],

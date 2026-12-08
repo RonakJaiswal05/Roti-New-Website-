@@ -40,7 +40,7 @@ if ($status < 200 || $status >= 300 || empty($order['id'])) {
 // A second email follows from verify-payment once they pay.
 respond_then_continue(['order_id' => $order['id'], 'amount' => $order['amount'] ?? $amount * 100, 'currency' => $order['currency'] ?? 'INR', 'key_id' => $keyId]);
 send_mail(
-    "Donation form: ₹" . inr($amount) . " from $name (waiting for payment)",
+    "Roti Bank Foundation - New Donation Form Submission From Website - ₹" . inr($amount) . " from $name (waiting for payment)",
     'A donor filled in the donation form on the website and was taken to Razorpay to pay. If the payment goes through, a second email confirms it.',
     [['Amount', '₹' . inr($amount)], ['Meals', $notes['meals']], ['Full name', $name], ['PAN', $pan], ['Email', $email], ['Mobile', $phone], ['Address', $address],
      ['Order ID', $order['id']], ['Status', 'Waiting for payment'], ['Submitted', now_ist()]],

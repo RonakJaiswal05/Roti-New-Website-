@@ -26,7 +26,7 @@ $n = is_array($order['notes'] ?? null) ? $order['notes'] : [];
 $paise = $pay['amount'] ?? $order['amount_paid'] ?? $order['amount'] ?? 0;
 $amt = $paise ? '₹' . inr($paise / 100) : '';
 send_mail(
-    'Donation received: ' . ($amt ?: '₹?') . ' from ' . ($n['donor_name'] ?? 'a donor'),
+    'Roti Bank Foundation - Donation Received From Website - ' . ($amt ?: '₹?') . ' from ' . ($n['donor_name'] ?? 'a donor'),
     'A donation was paid on the website. These are the details for the 80G receipt.',
     [['Amount', $amt], ['Meals', $n['meals'] ?? ''], ['Full name', $n['donor_name'] ?? ''], ['PAN', $n['pan'] ?? ''], ['Email', $n['email'] ?? ''],
      ['Mobile', $n['phone'] ?? ''], ['Address', $n['address'] ?? ''], ['Paid by', $pay['method'] ?? ''], ['Razorpay status', $pay['status'] ?? ''],

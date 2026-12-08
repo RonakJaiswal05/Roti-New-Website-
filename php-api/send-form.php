@@ -40,13 +40,13 @@ if ($form === 'samachar') {
     if ($d['email'] === '' && $d['whatsapp'] === '') $bad('Please add an email address or a WhatsApp number.');
     if ($d['email'] !== '' && !preg_match(EMAIL_RE, $d['email'])) $bad('Please check the email address.');
     if ($d['whatsapp'] !== '' && !preg_match(MOBILE_RE, $d['whatsapp'])) $bad('Please check the WhatsApp number: 10 digits.');
-    $ok = send_mail("Samachar sign-up: {$d['name']}", 'Someone asked to receive the Roti Bank Samachar every month.',
+    $ok = send_mail("Roti Bank Foundation - New Samachar Sign-up From Website - {$d['name']}", 'Someone asked to receive the Roti Bank Samachar every month.',
         [['Name', $d['name']], ['Email', $d['email']], ['WhatsApp', $d['whatsapp']], ['Signed up', $now]], $d['email']);
 } elseif ($form === 'volunteer') {
     if (mb_strlen($d['name']) < 2) $bad('Please add your name.');
     if (!preg_match(MOBILE_RE, $d['mobile'])) $bad('Please add a 10-digit mobile number.');
     if ($d['email'] !== '' && !preg_match(EMAIL_RE, $d['email'])) $bad('Please check the email address.');
-    $ok = send_mail('Volunteer: ' . $d['name'] . ($d['area'] !== '' ? ", {$d['area']}" : ''), 'Someone signed up to volunteer on the website.',
+    $ok = send_mail('Roti Bank Foundation - New Volunteer Form Submission From Website - ' . $d['name'] . ($d['area'] !== '' ? ", {$d['area']}" : ''), 'Someone signed up to volunteer on the website.',
         [['Name', $d['name']], ['Mobile / WhatsApp', $d['mobile']], ['Email', $d['email']], ['Area or city', $d['area']],
          ['Would like to help with', implode(', ', $help)], ['Available', $d['when']], ['Message', $d['message']], ['Signed up', $now]], $d['email']);
 } else {
@@ -57,7 +57,7 @@ if ($form === 'samachar') {
     if (mb_strlen($d['address']) < 10) $bad('Please add your full address with PIN code.');
     if (!preg_match(MOBILE_RE, $d['mobile'])) $bad('Please add a 10-digit mobile number.');
     if (!preg_match(EMAIL_RE, $d['email'])) $bad('Please add your email, so we can send your receipt.');
-    $ok = send_mail("80G receipt request: bank transfer of ₹" . inr($d['amount']) . " from {$d['name']}",
+    $ok = send_mail("Roti Bank Foundation - New 80G Receipt Request From Website - bank transfer of ₹" . inr($d['amount']) . " from {$d['name']}",
         'A donor who paid by bank transfer asked for their 80G receipt. Match the UTR with the bank statement before issuing it.',
         [['UTR / reference', $d['utr']], ['Amount', '₹' . inr($d['amount'])], ['Full name', $d['name']], ['PAN', $d['pan']], ['Address', $d['address']],
          ['Mobile', $d['mobile']], ['Email', $d['email']], ['Submitted', $now]], $d['email']);

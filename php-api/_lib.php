@@ -127,21 +127,27 @@ function send_mail(string $subject, string $intro, array $rows, string $replyTo 
         $rows = array_values(array_filter($rows, fn($r) => trim((string) ($r[1] ?? '')) !== ''));
         $e = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 
-        $html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#121a33">'
-            . ($intro !== '' ? '<p style="margin:0 0 14px">' . $e($intro) . '</p>' : '')
-            . '<table style="border-collapse:collapse">';
+        // Same look as the old WordPress site's form emails: a white card on grey, each field as a
+        // grey label bar with the answer underneath.
+        $html = '<div style="background:#f2f2f2;padding:28px 10px;font-family:Arial,Helvetica,sans-serif">'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#ffffff;border-collapse:collapse">'
+            . '<tr><td style="padding:26px 24px">'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">';
         foreach ($rows as [$k, $v]) {
-            $html .= '<tr><td style="padding:6px 16px 6px 0;color:#5b6478;vertical-align:top;white-space:nowrap">' . $e($k)
-                . '</td><td style="padding:6px 0;font-weight:bold">' . nl2br($e($v)) . '</td></tr>';
+            $html .= '<tr><td style="background:#f3f3f3;padding:12px 16px;font-size:16px;font-weight:bold;color:#222222">' . $e($k) . '</td></tr>'
+                . '<tr><td style="padding:12px 16px 22px;font-size:16px;line-height:1.6;color:#444444">' . nl2br($e($v)) . '</td></tr>';
         }
-        $html .= '</table><p style="margin:20px 0 0;color:#8a92a6;font-size:12px">Sent by the Roti Foundation Mumbai website.</p></div>';
-        $text = ($intro !== '' ? $intro . "\n\n" : '') . implode("\n", array_map(fn($r) => $r[0] . ': ' . $r[1], $rows));
+        $html .= '</table>'
+            . ($intro !== '' ? '<p style="margin:6px 16px 0;font-size:13px;line-height:1.5;color:#888888">' . $e($intro) . '</p>' : '')
+            . '</td></tr></table>'
+            . '<p style="margin:14px 0 0;text-align:center;font-size:12px;color:#999999">Sent by the Roti Foundation Mumbai website.</p></div>';
+        $text = implode("\n\n", array_map(fn($r) => $r[0] . "\n" . $r[1], $rows)) . ($intro !== '' ? "\n\n" . $intro : '');
 
         $b = 'rb' . bin2hex(random_bytes(8));
         // RFC 2047: encoded and folded, so a long subject with a rupee sign or a Hindi name arrives intact.
         $subj = mb_encode_mimeheader(clip($subject, 200), 'UTF-8', 'B', "\r\n", 9);
         $headers = [
-            "From: Roti Bank website <$from>",
+            "From: Roti Bank Foundation <$from>",
             'MIME-Version: 1.0',
             "Content-Type: multipart/alternative; boundary=\"$b\"",
         ];

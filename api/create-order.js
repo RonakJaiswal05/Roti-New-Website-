@@ -53,7 +53,7 @@ export async function POST(request) {
   }
   // The donor's form goes to the team's inbox now; a second email follows from verify-payment once they pay.
   await sendMail({
-    subject: `Donation form: ₹${inr(amount)} from ${name} (waiting for payment)`,
+    subject: `Roti Bank Foundation - New Donation Form Submission From Website - ₹${inr(amount)} from ${name} (waiting for payment)`,
     intro: "A donor filled in the donation form on the website and was taken to Razorpay to pay. If the payment goes through, a second email confirms it.",
     rows: [["Amount", `₹${inr(amount)}`], ["Meals", notes.meals], ["Full name", name], ["PAN", pan], ["Email", email], ["Mobile", phone], ["Address", address],
       ["Order ID", order.id], ["Status", "Waiting for payment"], ["Submitted", nowIST()]],

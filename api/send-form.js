@@ -26,7 +26,7 @@ const FORMS = {
       : d.whatsapp && !MOBILE.test(d.whatsapp) ? "Please check the WhatsApp number: 10 digits."
       : "",
     mail: d => ({
-      subject: `Samachar sign-up: ${d.name}`,
+      subject: `Roti Bank Foundation - New Samachar Sign-up From Website - ${d.name}`,
       intro: "Someone asked to receive the Roti Bank Samachar every month.",
       rows: [["Name", d.name], ["Email", d.email], ["WhatsApp", d.whatsapp], ["Signed up", nowIST()]],
       replyTo: d.email
@@ -38,7 +38,7 @@ const FORMS = {
       : d.email && !EMAIL.test(d.email) ? "Please check the email address."
       : "",
     mail: d => ({
-      subject: `Volunteer: ${d.name}${d.area ? `, ${d.area}` : ""}`,
+      subject: `Roti Bank Foundation - New Volunteer Form Submission From Website - ${d.name}${d.area ? `, ${d.area}` : ""}`,
       intro: "Someone signed up to volunteer on the website.",
       rows: [["Name", d.name], ["Mobile / WhatsApp", d.mobile], ["Email", d.email], ["Area or city", d.area], ["Would like to help with", d.help.join(", ")],
         ["Available", d.when], ["Message", d.message], ["Signed up", nowIST()]],
@@ -55,7 +55,7 @@ const FORMS = {
       : !EMAIL.test(d.email) ? "Please add your email, so we can send your receipt."
       : "",
     mail: d => ({
-      subject: `80G receipt request: bank transfer of ₹${inr(d.amount)} from ${d.name}`,
+      subject: `Roti Bank Foundation - New 80G Receipt Request From Website - bank transfer of ₹${inr(d.amount)} from ${d.name}`,
       intro: "A donor who paid by bank transfer asked for their 80G receipt. Match the UTR with the bank statement before issuing it.",
       rows: [["UTR / reference", d.utr], ["Amount", `₹${inr(d.amount)}`], ["Full name", d.name], ["PAN", d.pan], ["Address", d.address],
         ["Mobile", d.mobile], ["Email", d.email], ["Submitted", nowIST()]],

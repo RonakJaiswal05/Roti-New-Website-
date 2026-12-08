@@ -24,14 +24,21 @@ export const nowIST = () => new Date().toLocaleString("en-IN", { timeZone: "Asia
 export async function sendMail({ subject, intro = "", rows = [], replyTo }) {
   if (!mailReady()) return { ok: false, skipped: true };
   const to = inboxes();
-  const from = env("NOTIFY_FROM") || "Roti Bank website <onboarding@resend.dev>";
+  const from = env("NOTIFY_FROM") || "Roti Bank Foundation <onboarding@resend.dev>";
   const list = filled(rows);
-  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#121a33">`
-    + (intro ? `<p style="margin:0 0 14px">${esc(intro)}</p>` : "")
-    + `<table style="border-collapse:collapse">`
-    + list.map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#5b6478;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-weight:bold">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")
-    + `</table><p style="margin:20px 0 0;color:#8a92a6;font-size:12px">Sent by the Roti Foundation Mumbai website.</p></div>`;
-  const text = (intro ? intro + "\n\n" : "") + list.map(([k, v]) => `${k}: ${v}`).join("\n");
+  // Same look as the old WordPress site's form emails: a white card on grey, each field as a
+  // grey label bar with the answer underneath.
+  const html = `<div style="background:#f2f2f2;padding:28px 10px;font-family:Arial,Helvetica,sans-serif">`
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;background:#ffffff;border-collapse:collapse">`
+    + `<tr><td style="padding:26px 24px">`
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">`
+    + list.map(([k, v]) => `<tr><td style="background:#f3f3f3;padding:12px 16px;font-size:16px;font-weight:bold;color:#222222">${esc(k)}</td></tr>`
+      + `<tr><td style="padding:12px 16px 22px;font-size:16px;line-height:1.6;color:#444444">${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")
+    + `</table>`
+    + (intro ? `<p style="margin:6px 16px 0;font-size:13px;line-height:1.5;color:#888888">${esc(intro)}</p>` : "")
+    + `</td></tr></table>`
+    + `<p style="margin:14px 0 0;text-align:center;font-size:12px;color:#999999">Sent by the Roti Foundation Mumbai website.</p></div>`;
+  const text = list.map(([k, v]) => `${k}\n${v}`).join("\n\n") + (intro ? "\n\n" + intro : "");
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
