@@ -545,14 +545,13 @@ return [
     // Where every form and donation is emailed (several addresses: separate with commas)
     'NOTIFY_EMAIL'            => 'teamrotibank@gmail.com',
 
-    // EMAIL (needed). The website signs in to a Gmail account and sends every form through it.
-    // Use a new Gmail account made just for the website. On it, turn on 2-Step Verification,
-    // then make an App password at myaccount.google.com/apppasswords and paste it below.
-    'MAIL_FROM'               => '',   // the website's Gmail address
-    'SMTP_PASSWORD'           => '',   // its 16-letter App password (not the normal password)
+    // EMAIL (needed). The website signs in to this Gmail account and sends every form through it.
+    // Tested 8 Dec 2026: emails from teamrotibank@gmail.com to itself land in its Inbox.
+    // The password is an App password (myaccount.google.com/apppasswords), not the normal one.
+    'MAIL_FROM'               => 'teamrotibank@gmail.com',
+    'SMTP_PASSWORD'           => '',   // the 16-letter App password
     'SMTP_HOST'               => 'smtp.gmail.com',
     'SMTP_PORT'               => 465,
-    // Don't use teamrotibank@gmail.com here: Gmail keeps mail you send to yourself out of your inbox.
 
     // Optional: Razorpay → Settings → Webhooks, the secret you typed there
     'RAZORPAY_WEBHOOK_SECRET' => '',

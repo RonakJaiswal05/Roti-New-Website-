@@ -57,17 +57,17 @@ and new-donation alerts (Charitable with Instamojo) to `contact@rotibankfoundati
 The team doesn't have a `team@rotibankfoundation.org` mailbox (checked 8 Dec 2026). Whoever set up
 Google for the domain may still control it.
 
-**Route A, recommended (no DNS changes).** Send through a new Gmail account made just for the
-website, through Google's mail server.
+**Route A, in use (no DNS changes).** The site sends through Google's mail server as
+`teamrotibank@gmail.com`, to `teamrotibank@gmail.com`. Tested 8 Dec 2026 with the real code: all
+eight test emails (every form and both donation emails) arrived in the Primary inbox. Gmail lists
+them as from "me".
 
-1. Create the Gmail account. Turn on 2-Step Verification for it.
-2. At `myaccount.google.com/apppasswords`, create an App password (16 letters).
-3. In `roti-config.php`, put the new Gmail address in `MAIL_FROM` and the App password in
-   `SMTP_PASSWORD`. Leave `SMTP_HOST` as `smtp.gmail.com` and `SMTP_PORT` as `465`.
-
-If someone does have the sign-in for `team@rotibankfoundation.org`, it can be used the same way
-instead. Don't send from `teamrotibank@gmail.com` itself: Gmail keeps mail you send to yourself
-out of your own inbox.
+1. On `teamrotibank@gmail.com`, 2-Step Verification is on and an App password named
+   "Roti website" exists (made 8 Dec 2026).
+2. In `roti-config.php`, `MAIL_FROM` is `teamrotibank@gmail.com` and `SMTP_PASSWORD` is that App
+   password. `SMTP_HOST` is `smtp.gmail.com` and `SMTP_PORT` is `465`.
+3. If the App password is ever deleted or the account's password is changed, make a new App
+   password and put it in `SMTP_PASSWORD`. Otherwise the forms show "This didn't reach us".
 
 **Route B (sender address on the domain).** Create `website@rotibankfoundation.org` in hPanel →
 Emails. Then, at GoDaddy, the person who manages the domain adds two records:
