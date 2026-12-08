@@ -54,17 +54,20 @@ sent everything through Google as `team@rotibankfoundation.org`, the domain's ow
 The contact form went to `teamrotibank@gmail.com`, the footer form to `info@rotibankfoundation.org`,
 and new-donation alerts (Charitable with Instamojo) to `contact@rotibankfoundation.org`.
 
-**Route A, recommended (no DNS changes).** Send from the same mailbox, `team@rotibankfoundation.org`,
-through Google's mail server. The old site's emails already arrived this way.
+The team doesn't have a `team@rotibankfoundation.org` mailbox (checked 8 Dec 2026). Whoever set up
+Google for the domain may still control it.
 
-1. Sign in to Google as `team@rotibankfoundation.org`. Turn on 2-Step Verification.
-2. At `myaccount.google.com/apppasswords`, create an App password (16 letters). If Google says
-   App passwords aren't available, the domain's Google Workspace admin has to allow them.
-3. In `roti-config.php`, `MAIL_FROM` is already `team@rotibankfoundation.org`. Paste the App
-   password into `SMTP_PASSWORD`. Leave `SMTP_HOST` as `smtp.gmail.com` and `SMTP_PORT` as `465`.
+**Route A, recommended (no DNS changes).** Send through a new Gmail account made just for the
+website, through Google's mail server.
 
-Don't send from `teamrotibank@gmail.com` itself: Gmail keeps mail you send to yourself out of
-your own inbox.
+1. Create the Gmail account. Turn on 2-Step Verification for it.
+2. At `myaccount.google.com/apppasswords`, create an App password (16 letters).
+3. In `roti-config.php`, put the new Gmail address in `MAIL_FROM` and the App password in
+   `SMTP_PASSWORD`. Leave `SMTP_HOST` as `smtp.gmail.com` and `SMTP_PORT` as `465`.
+
+If someone does have the sign-in for `team@rotibankfoundation.org`, it can be used the same way
+instead. Don't send from `teamrotibank@gmail.com` itself: Gmail keeps mail you send to yourself
+out of your own inbox.
 
 **Route B (sender address on the domain).** Create `website@rotibankfoundation.org` in hPanel →
 Emails. Then, at GoDaddy, the person who manages the domain adds two records:
